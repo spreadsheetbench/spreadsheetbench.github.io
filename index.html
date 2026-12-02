@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfdf9">
+  <meta name="description" content="Explore SpreadsheetBench, an open benchmark for AI agents working with real-world spreadsheets. Compare model results, explore the datasets, and read the release reports.">
+  <link rel="canonical" href="https://spreadsheetbench.github.io/">
+  <link rel="stylesheet" href="/static/site/site.css?v=38ea7247">
+  <link rel="icon" type="image/svg+xml" href="/static/site/mark.svg">
+  <link rel="stylesheet" href="/static/home/home.css?v=81b6bffb">
+  <script type="module" src="/static/home/home.js?v=11a1983e"></script>
+  <title>SpreadsheetBench · Real-world spreadsheet benchmarks</title>
+</head>
+<body>
+<!-- site-header -->
+<a class="spb-skip" href="#main">Skip to content</a>
+<header class="spb-header">
+  <div class="spb-bar">
+    <a class="spb-brand" href="/"><img src="/static/site/mark.svg" alt="" width="32" height="32">SpreadsheetBench</a>
+    <nav class="spb-nav" aria-label="Main navigation">
+      <a href="/" aria-current="page">Overview</a>
+      <a href="/leaderboard/">Leaderboard</a>
+      <a href="/v1/">Version 1</a>
+      <a href="/v2/">Version 2</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<script src="/static/site/navigation.js?v=8ae5ae07" defer></script>
+<!-- /site-header -->
+<main id="main">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-wrap verified-hero">
+      <p class="verified-release">SpreadsheetBench 2 Verified</p>
+      <h1 id="home-title">How reliably can AI models do <span>real end-to-end <em>spreadsheet work?</em></span></h1>
+      <p class="verified-authors">Renmin University of China, Ant Group, and Aptura AI</p>
+      <nav class="verified-resources" aria-label="SpreadsheetBench 2 Verified resources">
+        <a class="verified-report" href="/blog/spreadsheetbench-2-verified/"><img src="/static/site/paper.svg" width="19" height="19" alt="">Release report</a>
+        <a href="https://github.com/RUCKBReasoning/SpreadsheetBench-2"><img src="/static/site/github.svg" width="20" height="20" alt="">GitHub</a>
+        <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2"><img src="/static/site/huggingface.svg" width="21" height="20" alt="">Dataset</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="home-wrap home-content">
+    <div class="home-updates">
+      <section class="home-rankings" aria-labelledby="rankings-title">
+        <div class="home-heading-line">
+          <h2 id="rankings-title">Leaderboard</h2>
+          <a class="edition-label" href="/leaderboard/?dataset=v2-verified">V2 Verified</a>
+        </div>
+        <p class="section-intro">Overall pass rate on 247 tasks with mini-swe-agent.</p>
+        <ol class="home-chart" id="top-results" aria-label="Leading models by overall pass rate"></ol>
+        <a class="home-text-link" href="/leaderboard/?dataset=v2-verified">View full leaderboard</a>
+      </section>
+
+      <section class="home-blog" aria-labelledby="blog-title">
+        <div class="home-heading-line"><h2 id="blog-title">From the blog</h2><a class="home-text-link" href="/blog/">All posts</a></div>
+        <a class="feature-report" href="/blog/spreadsheetbench-2-verified/">
+          <div class="report-meta-line"><span class="report-type">Release report</span><time datetime="2026-12-02">Dec 2, 2026</time></div>
+          <h3>Introducing<br>SpreadsheetBench 2 <em>Verified</em></h3>
+          <p>How a task-by-task review and a revised grader shaped the new 247-task release.</p>
+          <span class="feature-read">Read the report</span>
+        </a>
+      </section>
+    </div>
+
+    <section class="home-benchmarks" id="benchmarks" aria-labelledby="benchmarks-title">
+      <h2 id="benchmarks-title">The benchmarks</h2>
+      <div class="benchmarks-grid">
+        <article><div class="benchmark-meta">Version 2 <span>321 tasks</span></div><h3><a href="/v2/">Business spreadsheet workflows</a></h3><p>Evaluate multi-step financial modeling, debugging, template completion, and visualization across connected worksheets.</p><a class="home-text-link" href="/v2/">Explore Version 2</a></article>
+        <article><div class="benchmark-meta">Version 1 <span>912 tasks</span></div><h3><a href="/v1/">Real-world spreadsheet manipulation</a></h3><p>Test agents on questions from Excel users, with multiple workbooks per instruction to check how well a solution generalizes.</p><a class="home-text-link" href="/v1/">Explore Version 1</a></article>
+      </div>
+    </section>
+  </div>
+</main>
+<!-- site-footer -->
+<footer class="spb-footer">
+  <div class="spb-foot-inner">
+    <div class="spb-foot-project">
+      <a class="spb-brand" href="/"><img src="/static/site/mark.svg" width="30" height="30" alt="">SpreadsheetBench</a>
+      <a class="spb-contact" href="mailto:spreadsheetbench@gmail.com">Contact: spreadsheetbench@gmail.com</a>
+      <nav class="spb-foot-pages" aria-label="Site pages">
+        <a href="/leaderboard/">Leaderboard</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+    </div>
+    <div class="spb-foot-resources">
+      <nav class="spb-version-links" aria-label="Version 1 resources">
+        <h2>Version 1</h2>
+        <a href="https://openreview.net/pdf?id=KYxzmRLF6i"><img src="/static/site/paper-ink.svg" width="18" height="18" alt="">Paper</a>
+        <a href="https://github.com/RUCKBReasoning/SpreadsheetBench"><img src="/static/site/github.svg" width="18" height="18" alt="">GitHub</a>
+        <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench"><img src="/static/site/huggingface.svg" width="19" height="18" alt="">Dataset</a>
+      </nav>
+      <nav class="spb-version-links" aria-label="Version 2 resources">
+        <h2>Version 2</h2>
+        <a href="https://arxiv.org/abs/2606.29955"><img src="/static/site/paper-ink.svg" width="18" height="18" alt="">Paper</a>
+        <a href="https://github.com/RUCKBReasoning/SpreadsheetBench-2"><img src="/static/site/github.svg" width="18" height="18" alt="">GitHub</a>
+        <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2"><img src="/static/site/huggingface.svg" width="19" height="18" alt="">Dataset</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

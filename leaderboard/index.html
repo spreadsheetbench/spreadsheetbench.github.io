@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard · SpreadsheetBench</title>
+  <meta name="description" content="Compare spreadsheet agents across SpreadsheetBench Full and Verified releases, including model scores, evaluation settings, and task categories.">
+  <link rel="canonical" href="https://spreadsheetbench.github.io/leaderboard/">
+  <link rel="stylesheet" href="/static/site/site.css?v=38ea7247">
+  <link rel="icon" type="image/svg+xml" href="/static/site/mark.svg">
+  <link rel="stylesheet" href="/leaderboard/efficiency-bars.css?v=cb266cc3">
+  <link rel="stylesheet" href="/leaderboard/leaderboard.css?v=ba42ea00">
+  <link rel="stylesheet" href="/leaderboard/score-charts.css?v=01172626">
+  <link rel="stylesheet" href="/leaderboard/comparison-charts.css?v=6eefc313">
+  <link rel="preload" href="/data/leaderboards.json" as="fetch" crossorigin>
+  <script type="module" src="/leaderboard/leaderboard.js?v=31b834c0"></script>
+</head>
+<body>
+<!-- site-header -->
+<a class="spb-skip" href="#main">Skip to content</a>
+<header class="spb-header">
+  <div class="spb-bar">
+    <a class="spb-brand" href="/"><img src="/static/site/mark.svg" alt="" width="32" height="32">SpreadsheetBench</a>
+    <nav class="spb-nav" aria-label="Main navigation">
+      <a href="/">Overview</a>
+      <a href="/leaderboard/" aria-current="page">Leaderboard</a>
+      <a href="/v1/">Version 1</a>
+      <a href="/v2/">Version 2</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<script src="/static/site/navigation.js?v=8ae5ae07" defer></script>
+<!-- /site-header -->
+<main id="main" class="lb-page">
+  <header class="lb-hero">
+    <div class="lb-hero-inner lb-container">
+      <div class="lb-hero-copy">
+        <div class="lb-hero-heading">
+          <h1>Leaderboard</h1>
+          <span id="lb-title" class="lb-hero-edition" hidden></span>
+          <!-- Cached leaderboard scripts still write to this element. -->
+          <span id="lb-description" hidden></span>
+          <a id="lb-reference" class="lb-reference" hidden></a>
+        </div>
+        <p>Compare how well agents complete real spreadsheet tasks, from individual edits to end-to-end business workflows.</p>
+      </div>
+    </div>
+  </header>
+  <div class="lb-container lb-content">
+    <nav id="lb-editions" class="lb-editions" aria-label="Leaderboard edition"></nav>
+    <p id="lb-load" role="status" hidden>Loading rankings…</p>
+    <noscript><p>Enable JavaScript to explore the rankings. The complete records are also available in the <a href="/data/leaderboards.json">dataset catalog</a>.</p></noscript>
+    <section id="lb-results" aria-labelledby="lb-title" hidden>
+      <div class="lb-tools" id="lb-tools">
+        <div class="lb-search">
+          <label class="lb-sr" for="lb-query">Search models, organizations, or harnesses</label>
+          <input type="search" id="lb-query" placeholder="Search models or teams" autocomplete="off" spellcheck="false">
+        </div>
+        <label class="lb-selector" id="lb-harness-filter" hidden>
+          <span class="lb-sr">Harness</span>
+          <select id="lb-harness"></select>
+        </label>
+        <!-- Older cached scripts still bind these controls during startup. -->
+        <div hidden><label id="lb-org-filter"><select id="lb-org" aria-label="Organization"></select></label></div>
+        <label class="lb-selector" id="lb-status-filter" hidden>
+          <span class="lb-sr">Verification status</span>
+          <select id="lb-status">
+            <option value="">All statuses</option>
+            <option value="true">Verified</option>
+            <option value="false">Unverified</option>
+          </select>
+        </label>
+        <span id="lb-count" role="status"></span>
+      </div>
+      <div id="scores" class="lb-view" hidden></div>
+      <div id="ranking" class="lb-view">
+        <div class="lb-table-frame" role="region" aria-labelledby="lb-title" tabindex="0">
+          <table class="lb-table">
+            <caption class="lb-sr" id="lb-caption"></caption>
+            <thead id="lb-head"></thead>
+            <tbody id="lb-body"></tbody>
+          </table>
+        </div>
+        <div class="lb-empty" id="lb-empty" hidden>
+          <p id="lb-empty-message">No matching results.</p>
+          <button id="lb-reset" type="button">Clear filters</button>
+        </div>
+        <div class="lb-table-notes">
+          <p id="lb-note"></p>
+          <a id="lb-download" download>Download JSON</a>
+        </div>
+      </div>
+      <div id="comparisons" class="lb-view" hidden></div>
+    </section>
+  </div>
+</main>
+<!-- site-footer -->
+<footer class="spb-footer">
+  <div class="spb-foot-inner">
+    <div class="spb-foot-project">
+      <a class="spb-brand" href="/"><img src="/static/site/mark.svg" width="30" height="30" alt="">SpreadsheetBench</a>
+      <a class="spb-contact" href="mailto:spreadsheetbench@gmail.com">Contact: spreadsheetbench@gmail.com</a>
+      <nav class="spb-foot-pages" aria-label="Site pages">
+        <a href="/leaderboard/">Leaderboard</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+    </div>
+    <div class="spb-foot-resources">
+      <nav class="spb-version-links" aria-label="Version 1 resources">
+        <h2>Version 1</h2>
+        <a href="https://openreview.net/pdf?id=KYxzmRLF6i"><img src="/static/site/paper-ink.svg" width="18" height="18" alt="">Paper</a>
+        <a href="https://github.com/RUCKBReasoning/SpreadsheetBench"><img src="/static/site/github.svg" width="18" height="18" alt="">GitHub</a>
+        <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench"><img src="/static/site/huggingface.svg" width="19" height="18" alt="">Dataset</a>
+      </nav>
+      <nav class="spb-version-links" aria-label="Version 2 resources">
+        <h2>Version 2</h2>
+        <a href="https://arxiv.org/abs/2606.29955"><img src="/static/site/paper-ink.svg" width="18" height="18" alt="">Paper</a>
+        <a href="https://github.com/RUCKBReasoning/SpreadsheetBench-2"><img src="/static/site/github.svg" width="18" height="18" alt="">GitHub</a>
+        <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2"><img src="/static/site/huggingface.svg" width="19" height="18" alt="">Dataset</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

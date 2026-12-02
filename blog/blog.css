@@ -1,0 +1,232 @@
+.blog-archive {
+  width: min(var(--site-width, 74rem), 92%);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3vw, 2.75rem) clamp(4rem, 8vw, 8rem);
+}
+
+.blog-heading {
+  margin-bottom: clamp(1.1rem, 2.5vw, 2rem);
+  padding-bottom: clamp(0.75rem, 1.6vw, 1.25rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.blog-heading h1,
+.blog-entry h2,
+.blog-graphic strong {
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.blog-heading h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 4.3vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.blog-heading p {
+  margin: 0.5rem 0 0;
+  color: var(--quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.blog-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.blog-entry-copy {
+  grid-column: 2;
+}
+
+.blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.25rem;
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+.blog-meta span {
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--rule);
+}
+
+.blog-entry h2 {
+  margin: 0;
+  max-width: 19ch;
+  font-size: clamp(2.35rem, 3.7vw, 3.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.07;
+}
+
+.blog-entry h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-entry h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.blog-entry h2 em {
+  color: var(--accent);
+}
+
+.blog-entry:has(a:focus-visible) .blog-read,
+.blog-entry:hover .blog-read {
+  background: var(--accent);
+  color: white;
+}
+
+.blog-excerpt {
+  max-width: 46ch;
+  margin: 1rem 0 0;
+  color: var(--text);
+  font-size: 1.06rem;
+  line-height: 1.65;
+}
+
+.blog-byline {
+  margin: 1rem 0 0;
+  color: var(--quiet);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.blog-read {
+  display: inline-block;
+  margin-top: 1.55rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.35rem;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.blog-graphic {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  padding: clamp(2rem, 4.6vw, 4.25rem);
+  overflow: hidden;
+  border-radius: 0.45rem;
+  background-color: #174c39;
+  background-image: linear-gradient(#bcd9bb0e 1px, transparent 1px),
+    linear-gradient(90deg, #bcd9bb0e 1px, transparent 1px);
+  background-size: 1.65rem 1.65rem;
+  color: #edf5e8;
+}
+
+.blog-graphic figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  line-height: 1.2;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+}
+
+.blog-graphic strong {
+  color: inherit;
+  line-height: 1;
+  font-size: clamp(3.7rem, 7.4vw, 6.8rem);
+  letter-spacing: -0.05em;
+  font-variant-numeric: lining-nums;
+}
+
+.blog-bars {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.8rem 0 0;
+}
+
+.blog-bars div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.blog-bars dt {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.blog-bars dd {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  row-gap: 0.4rem;
+  text-align: right;
+  margin: 0;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-bars dd::after {
+  content: "";
+  height: 0.33rem;
+  background: linear-gradient(to right, #b5d9a3 var(--tasks), #456b55 var(--tasks));
+}
+
+@media (max-width: 700px) {
+  .blog-entry {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .blog-entry-copy,
+  .blog-graphic {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .blog-meta {
+    margin-bottom: 0.75rem;
+  }
+
+  .blog-entry h2 {
+    max-width: none;
+    font-size: clamp(1.75rem, 7.8vw, 2.35rem);
+  }
+
+  .blog-excerpt,
+  .blog-byline {
+    margin-top: 0.75rem;
+  }
+
+  .blog-excerpt {
+    font-size: 1rem;
+  }
+
+  .blog-byline {
+    font-size: 0.8125rem;
+  }
+
+  .blog-read {
+    margin-top: 1rem;
+  }
+
+  .blog-graphic {
+    padding: 1.25rem;
+  }
+
+  .blog-bars {
+    gap: 0.7rem;
+    margin-top: 1.15rem;
+  }
+}

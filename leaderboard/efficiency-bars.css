@@ -1,0 +1,136 @@
+/* A dedicated .eb-panels container can show the two charts side by side. */
+@media (min-width: 1180px) {
+  .eb-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+    align-items: start;
+  }
+}
+
+.eb-panel {
+  container-type: inline-size;
+  --eb-column-gap: 0.65rem;
+  --eb-inset: clamp(0.65rem, 1.5vw, 1.1rem);
+  --eb-columns: minmax(9rem, 1.05fr) minmax(6rem, 2fr) 3.7rem 3.7rem;
+  --eb-calls: #87aa95;
+  --eb-errors: #334c3e;
+  --eb-passed: var(--accent);
+  --eb-regression: #af6138;
+  --eb-high: #77a68e;
+  --eb-middle: #b8ccb9;
+  --eb-low: #e4ebe1;
+}
+
+#failure-proximity { --eb-columns: minmax(9rem, 1.05fr) minmax(6rem, 2fr) 6.5rem; }
+
+.eb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  margin: 0;
+  padding: 0.8rem var(--eb-inset);
+  list-style: none;
+  color: var(--quiet);
+  font-size: 0.85rem;
+}
+
+.eb-legend li, .eb-values dt {
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.eb-swatch { width: 0.7rem; height: 0.7rem; flex: none; border-radius: 2px; }
+.eb-panel [data-field="calls"], .eb-turns { background: var(--eb-calls); }
+.eb-panel [data-field="errors"], .eb-errors { background: var(--eb-errors); }
+.eb-panel [data-field="passed"] { background: var(--eb-passed); }
+.eb-panel [data-field="failed_regression_only"] { background: var(--eb-regression); }
+.eb-panel [data-field="failed_modification_90_plus"] { background: var(--eb-high); }
+.eb-panel [data-field="failed_modification_50_to_90"] { background: var(--eb-middle); }
+.eb-panel [data-field="failed_modification_below_50"] { background: var(--eb-low); }
+
+.eb-list { list-style: none; padding: 0; margin: 0; }
+.eb-list > li + li { border-top: 1px solid var(--rule); }
+
+.eb-row {
+  display: grid;
+  grid-template-columns: var(--eb-columns);
+  column-gap: var(--eb-column-gap);
+  align-items: center;
+  padding: 0.5rem var(--eb-inset);
+  line-height: 1.32;
+}
+
+.eb-axis {
+  border-block: 1px solid var(--rule);
+  background: #f2f6ef;
+  color: var(--quiet);
+  font-weight: 570;
+  font-size: 0.82rem;
+}
+
+.eb-scale { display: flex; justify-content: space-between; }
+.eb-model { display: flex; align-items: center; gap: 0.45rem; min-width: 0; color: var(--ink); font-size: 0.92rem; font-weight: 580; overflow-wrap: anywhere; }
+.eb-model img { width: 1.08rem; height: 1.08rem; flex: none; object-fit: contain; }
+
+.eb-numeric { text-align: right; }
+.eb-list .eb-numeric { color: var(--ink); font: 0.87rem/1.35 var(--mono); font-variant-numeric: tabular-nums; }
+.eb-mobile-unit { display: none; }
+
+.eb-track {
+  display: block;
+  position: relative;
+  height: 0.74rem;
+  border-radius: 0.18rem;
+  overflow: hidden;
+  background: #edf2eb;
+}
+
+.eb-turns, .eb-errors { position: absolute; inset: 0 auto 0 0; border-radius: 0.18rem; }
+.eb-stack { display: flex; }
+.eb-segment { display: block; height: 100%; }
+
+.eb-details > summary { cursor: pointer; list-style: none; }
+.eb-details > summary::-webkit-details-marker { display: none; }
+.eb-details > summary:hover, .eb-details[open] > summary { background: #f2f7f0; }
+.eb-details > summary:focus-visible { outline-offset: -2px; }
+.eb-details .eb-model::after {
+  content: '';
+  width: 0.35rem;
+  height: 0.35rem;
+  flex: none;
+  border: solid var(--quiet);
+  border-width: 0 1px 1px 0;
+  transform: translateY(-0.08rem) rotate(45deg);
+}
+.eb-details[open] .eb-model::after { transform: translateY(0.08rem) rotate(225deg); }
+
+.eb-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.3rem;
+  margin: 0;
+  padding: 0.55rem var(--eb-inset) 0.85rem;
+  background: #f7faf5;
+  color: var(--quiet);
+  font-size: 0.83rem;
+}
+.eb-values > div { display: flex; align-items: baseline; gap: 0.4rem; }
+.eb-values dd { margin: 0; color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+@container (max-width: 33rem) {
+  .eb-axis { display: none; }
+  .eb-row:not(.eb-axis) {
+    grid-template-columns: minmax(0, 1fr) 3.7rem 3.7rem;
+    gap: 0.4rem 0.5rem;
+    padding-block: 0.65rem;
+  }
+  #failure-proximity .eb-row:not(.eb-axis) { grid-template-columns: minmax(0, 1fr) 6rem; }
+  .eb-row .eb-track { grid-column: 1 / -1; grid-row: 2; }
+  .eb-model { grid-column: 1; grid-row: 1; }
+  .eb-mobile-unit { display: block; color: var(--quiet); font: 0.75rem/1.25 var(--sans); }
+  .eb-values { display: grid; }
+  .eb-values > div { justify-content: space-between; }
+}

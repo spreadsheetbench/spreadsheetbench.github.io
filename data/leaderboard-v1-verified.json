@@ -1,0 +1,128 @@
+[
+  {
+    "model": "Data Analysis Agent",
+    "organization": "ByteDance Lark Base & NovaBase Team",
+    "url": "https://www.larksuite.com/product/base",
+    "score": 99.25,
+    "date": "2026-09-10"
+  },
+  {
+    "model": "JT-DA-Agent",
+    "organization": "CMCC JIUTIAN",
+    "url": "",
+    "score": 99.25,
+    "date": "2026-09-22"
+  },
+  {
+    "model": "JT AlphaData",
+    "organization": "CMCC JIUTIAN",
+    "url": "",
+    "score": 98.50,
+    "date": "2026-08-14"
+  },
+  {
+    "model": "Qingqiu Agent",
+    "organization": "Kingsoft Office",
+    "url": "https://www.wps.cn/",
+    "score": 98.25,
+    "date": "2026-07-11"
+  },
+  {
+    "model": "WPS AI",
+    "organization": "Kingsoft Office",
+    "url": "https://www.wps.cn/",
+    "score": 96.75,
+    "date": "2026-07-26"
+  },
+  {
+    "model": "arito",
+    "organization": "arito",
+    "url": "https://arito.ai/",
+    "score": 95.5,
+    "date": "2026-07-15"
+  },
+  {
+    "model": "Fundy from Emblem",
+    "organization": "Emblem",
+    "url": "https://www.emblem.pe/",
+    "score": 95.5,
+    "date": "2026-08-12"
+  },
+  {
+    "model": "Tetra-Beta-2",
+    "organization": "DealGlass",
+    "url": "https://dealglass.com/",
+    "score": 94.25,
+    "date": "2026-03-07"
+  },
+  {
+    "model": "GPT for Excel",
+    "organization": "Talarian",
+    "url": "https://talarian.io",
+    "score": 92.5,
+    "date": "2026-05-05"
+  },
+  {
+    "model": "Leni",
+    "organization": "Leni Inc.",
+    "url": "https://leni.co/",
+    "score": 91.25,
+    "date": "2026-04-20"
+  },
+  {
+    "model": "GRID Agent",
+    "organization": "GRID",
+    "url": "https://grid.is/",
+    "score": 91.25,
+    "date": "2026-07-15"
+  },
+  {
+    "model": "Nobie Agent",
+    "organization": "Nobie",
+    "url": "https://www.nobie.com",
+    "score": 91,
+    "date": "2026-01-06"
+  },
+  {
+    "model": "Atoms Agent v0.3",
+    "organization": "Acephalt Inc.",
+    "url": "https://www.acephalt.com/",
+    "score": 90.5,
+    "date": "2026-08-06"
+  },
+  {
+    "model": "Shortcut.ai",
+    "organization": "Shortcut.ai",
+    "url": "https://www.tryshortcut.ai",
+    "score": 86,
+    "date": "2025-12-02"
+  },
+  {
+    "model": "Kyra",
+    "organization": "Vertex Consulting",
+    "url": "https://vertexconsulting.in/",
+    "score": 84.25,
+    "date": "2026-03-06"
+  },
+  {
+    "model": "Catalyst",
+    "organization": "Catalyst",
+    "url": "https://catalyst.samuelolubukun.com/",
+    "score": 82.75,
+    "date": "2026-09-04"
+  },
+  {
+    "model": "Decide Agent",
+    "organization": "Decide AI",
+    "url": "https://www.trydecide.ai",
+    "score": 82.5,
+    "date": "2026-01-29"
+  },
+  {
+    "model": "fabric-rlm (MiniMax M3)",
+    "organization": "Fabric RLM",
+    "url": "https://github.com/pawarbi/fabric-rlm-core",
+    "score": 82.5,
+    "date": "2026-07-26"
+  }
+]

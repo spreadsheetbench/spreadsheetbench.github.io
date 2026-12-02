@@ -1,0 +1,68 @@
+[
+  {
+    "id": "v2-verified",
+    "label": "V2 Verified",
+    "tasks": 247,
+    "file": "leaderboard-v2-verified.json",
+    "additionalFile": "leaderboard-v2-verified-additional.json",
+    "description": "Pass rates for model, harness and reasoning-effort configurations on 247 debugging, financial modeling and template tasks.",
+    "reference": "/v2/",
+    "referenceLabel": "Explore Version 2",
+    "categories": {
+      "Financial model": "Financial model",
+      "Template": "Template",
+      "Debugging": "Debugging"
+    },
+    "chartNotes": {
+      "cost": "Mean API cost per task in USD, calculated at list prices for the full mini-swe-agent runs.",
+      "comparison": "Pass rates on the same 247 tasks. Original runs allowed 50 model calls. The Verified scores show the same run at 50 calls and at completion without a call limit. Gain is measured at the same 50-call budget.",
+      "taskLimits": "The mini-swe-agent runs allow 3 hours per task with no limit on model calls."
+    },
+    "harnessNotes": {
+      "mini-swe-agent": "Each task has a time limit of 3 hours and no limit on model calls.",
+      "Claude Code": "Claude Code 2.1.296 ran without network access, with a 1M-token context window and compaction at 900K.",
+      "Codex": "Codex ran without network access on the three workbook task categories of SPB-v2-verified-1124."
+    },
+    "categoryTasks": {
+      "Financial model": 67,
+      "Template": 81,
+      "Debugging": 99
+    }
+  },
+  {
+    "id": "v2-full",
+    "label": "V2 Full",
+    "tasks": 321,
+    "file": "leaderboard-v2-full.json",
+    "description": "Agents complete expert-designed spreadsheet workflows across four categories. Visualization tasks use a chart-specific grading rubric.",
+    "reference": "/v2/",
+    "referenceLabel": "Explore Version 2",
+    "categories": {
+      "Template": "Template",
+      "Fin.Model": "Financial modeling",
+      "Debug": "Debugging",
+      "Visualization": "Visualization"
+    }
+  },
+  {
+    "id": "v1-verified",
+    "label": "V1 Verified",
+    "tasks": 400,
+    "file": "leaderboard-v1-verified.json",
+    "description": "Overall Pass@1 on the verified subset of real-world spreadsheet instructions, each evaluated against multiple test-case workbooks.",
+    "reference": "/v1/",
+    "referenceLabel": "Explore Version 1",
+    "defaultVerified": true,
+    "categories": {}
+  },
+  {
+    "id": "v1-full",
+    "label": "V1 Full",
+    "tasks": 912,
+    "file": "leaderboard-v1-full.json",
+    "description": "Overall Pass@1 across 912 real-world spreadsheet instructions and 2,729 test-case workbooks.",
+    "reference": "/v1/",
+    "referenceLabel": "Explore Version 1",
+    "categories": {}
+  }
+]
