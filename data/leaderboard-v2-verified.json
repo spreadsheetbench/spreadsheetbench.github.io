@@ -1,0 +1,792 @@
+[
+  {
+    "model": "Fable 5.2",
+    "scaffold": "mini-swe-agent",
+    "organization": "Anthropic",
+    "url": "",
+    "verified": true,
+    "score": 70.04,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 76.77,
+      "Financial model": 73.13,
+      "Template": 59.26
+    },
+    "modification": 94.05,
+    "regression": 99.48,
+    "cost_per_task": 16.418,
+    "minutes_per_task": 35.4,
+    "output_tokens_per_task": 195129,
+    "calls_per_task": 72.94,
+    "tool_calls_per_task": 73.18,
+    "failed_commands_per_task": 0.99,
+    "nonzero_exits_per_task": 2.77,
+    "release_date": "2026-11-09",
+    "original_score": null,
+    "score_at_50_calls": 21.4575,
+    "before_after_by_category": null,
+    "outcomes": {
+      "passed": 173,
+      "failed_regression_only": 10,
+      "failed_modification_90_plus": 34,
+      "failed_modification_50_to_90": 21,
+      "failed_modification_below_50": 9
+    }
+  },
+  {
+    "model": "Sonnet 5.5",
+    "scaffold": "mini-swe-agent",
+    "organization": "Anthropic",
+    "url": "",
+    "verified": true,
+    "score": 64.78,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 68.69,
+      "Financial model": 62.69,
+      "Template": 61.73
+    },
+    "modification": 91.54,
+    "regression": 99.85,
+    "cost_per_task": 4.136,
+    "minutes_per_task": 20.3,
+    "output_tokens_per_task": 157478,
+    "calls_per_task": 72.11,
+    "tool_calls_per_task": 74.29,
+    "failed_commands_per_task": 1.17,
+    "nonzero_exits_per_task": 2.89,
+    "release_date": "2026-09-28",
+    "original_score": 8.502,
+    "score_at_50_calls": 23.8866,
+    "before_after_by_category": {
+      "Debugging": {
+        "original_score": 0.0,
+        "score_at_50_calls": 1.0101,
+        "score": 68.6869
+      },
+      "Financial model": {
+        "original_score": 7.4627,
+        "score_at_50_calls": 11.9403,
+        "score": 62.6866
+      },
+      "Template": {
+        "original_score": 19.7531,
+        "score_at_50_calls": 61.7284,
+        "score": 61.7284
+      }
+    },
+    "outcomes": {
+      "passed": 160,
+      "failed_regression_only": 9,
+      "failed_modification_90_plus": 34,
+      "failed_modification_50_to_90": 30,
+      "failed_modification_below_50": 14
+    }
+  },
+  {
+    "model": "Opus 5.5",
+    "scaffold": "mini-swe-agent",
+    "organization": "Anthropic",
+    "url": "",
+    "verified": true,
+    "score": 63.56,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 65.66,
+      "Financial model": 62.69,
+      "Template": 61.73
+    },
+    "modification": 91.21,
+    "regression": 99.9,
+    "cost_per_task": 4.219,
+    "minutes_per_task": 13.3,
+    "output_tokens_per_task": 82232,
+    "calls_per_task": 45.87,
+    "tool_calls_per_task": 45.89,
+    "failed_commands_per_task": 0.74,
+    "nonzero_exits_per_task": 2.45,
+    "release_date": "2026-09-22",
+    "original_score": 20.2429,
+    "score_at_50_calls": 41.2955,
+    "before_after_by_category": {
+      "Debugging": {
+        "original_score": 4.0404,
+        "score_at_50_calls": 17.1717,
+        "score": 65.6566
+      },
+      "Financial model": {
+        "original_score": 29.8507,
+        "score_at_50_calls": 52.2388,
+        "score": 62.6866
+      },
+      "Template": {
+        "original_score": 32.0988,
+        "score_at_50_calls": 61.7284,
+        "score": 61.7284
+      }
+    },
+    "outcomes": {
+      "passed": 157,
+      "failed_regression_only": 8,
+      "failed_modification_90_plus": 36,
+      "failed_modification_50_to_90": 30,
+      "failed_modification_below_50": 16
+    }
+  },
+  {
+    "model": "Fable 5.1",
+    "scaffold": "mini-swe-agent",
+    "organization": "Anthropic",
+    "url": "",
+    "verified": true,
+    "score": 59.92,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 60.61,
+      "Financial model": 61.19,
+      "Template": 58.02
+    },
+    "modification": 89.19,
+    "regression": 99.89,
+    "cost_per_task": 5.236,
+    "minutes_per_task": 10.4,
+    "output_tokens_per_task": 47722,
+    "calls_per_task": 31.74,
+    "tool_calls_per_task": 31.74,
+    "failed_commands_per_task": 0.48,
+    "nonzero_exits_per_task": 1.77,
+    "release_date": "2026-09-01",
+    "original_score": 27.9352,
+    "score_at_50_calls": 55.8704,
+    "before_after_by_category": {
+      "Debugging": {
+        "original_score": 20.202,
+        "score_at_50_calls": 51.5152,
+        "score": 60.6061
+      },
+      "Financial model": {
+        "original_score": 35.8209,
+        "score_at_50_calls": 59.7015,
+        "score": 61.194
+      },
+      "Template": {
+        "original_score": 30.8642,
+        "score_at_50_calls": 58.0247,
+        "score": 58.0247
+      }
+    },
+    "outcomes": {
+      "passed": 148,
+      "failed_regression_only": 7,
+      "failed_modification_90_plus": 44,
+      "failed_modification_50_to_90": 26,
+      "failed_modification_below_50": 22
+    }
+  },
+  {
+    "model": "Gemini 4 Hydrogen",
+    "scaffold": "mini-swe-agent",
+    "organization": "Google",
+    "url": "",
+    "verified": true,
+    "score": 53.44,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 43.43,
+      "Financial model": 62.69,
+      "Template": 58.02
+    },
+    "modification": 90.05,
+    "regression": 99.76,
+    "cost_per_task": 0.758,
+    "minutes_per_task": 5.9,
+    "output_tokens_per_task": 38603,
+    "calls_per_task": 31.12,
+    "tool_calls_per_task": 31.12,
+    "failed_commands_per_task": 0.91,
+    "nonzero_exits_per_task": 1.93,
+    "release_date": "2026-11-12",
+    "original_score": 22.2672,
+    "score_at_50_calls": 50.2024,
+    "before_after_by_category": {
+      "Debugging": {
+        "original_score": 11.1111,
+        "score_at_50_calls": 35.3535,
+        "score": 43.4343
+      },
+      "Financial model": {
+        "original_score": 34.3284,
+        "score_at_50_calls": 62.6866,
+        "score": 62.6866
+      },
+      "Template": {
+        "original_score": 25.9259,
+        "score_at_50_calls": 58.0247,
+        "score": 58.0247
+      }
+    },
+    "outcomes": {
+      "passed": 132,
+      "failed_regression_only": 14,
+      "failed_modification_90_plus": 45,
+      "failed_modification_50_to_90": 39,
+      "failed_modification_below_50": 17
+    }
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "scaffold": "mini-swe-agent",
+    "organization": "Google",
+    "url": "",
+    "verified": true,
+    "score": 50.2,
+    "date": "2026-12-02",
+    "effort": "xhigh",
+    "subscores": {
+      "Debugging": 32.32,
+      "Financial model": 64.18,
+      "Template": 60.49
+    },
+    "modification": 88.94,
+    "regression": 99.49,
+    "cost_per_task": 5.58,
+    "minutes_per_task": 26.3,
+    "output_tokens_per_task": 82442,
+    "calls_per_task": 43.4,
+    "tool_calls_per_task": 43.4,
+    "failed_commands_per_task": 1.72,
+    "nonzero_exits_per_task": 3.13,
+    "release_date": "2026-11-18",
+    "original_score": 30.7692,
+    "score_at_50_calls": 43.3198,
+    "before_after_by_category": {
+      "Debugging": {
+        "original_score": 26.2626,
+        "score_at_50_calls": 18.1818,
+        "score": 32.3232
+      },
+      "Financial model": {
+        "original_score": 43.2836,
+        "score_at_50_calls": 59.7015,
+        "score": 64.1791
+      },
+      "Template": {
+        "original_score": 25.9259,
+        "score_at_50_calls": 60.4938,
+        "score": 60.4938
+      }
+    },
+    "outcomes": {
+      "passed": 124,
+      "failed_regression_only": 18,
+      "failed_modification_90_plus": 44,
+      "failed_modification_50_to_90": 42,
+      "failed_modification_below_50": 19
+    }
+  },
+  {
+    "model": "HY4",
+    "scaffold": "mini-swe-agent",
+    "organization": "Tencent",
+    "url": "",
+    "verified": true,
+    "score": 50.2,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 47.47,
+      "Financial model": 62.69,
+      "Template": 43.21
+    },
+    "modification": 84.01,
+    "regression": 99.76,
+    "cost_per_task": 0.473,
+    "minutes_per_task": 13.7,
+    "output_tokens_per_task": 50341,
+    "calls_per_task": 47.23,
+    "tool_calls_per_task": 46.21,
+    "failed_commands_per_task": 2.96,
+    "nonzero_exits_per_task": 3.37,
+    "release_date": "2026-11-04",
+    "original_score": null,
+    "score_at_50_calls": 36.0324,
+    "before_after_by_category": null,
+    "outcomes": {
+      "passed": 124,
+      "failed_regression_only": 7,
+      "failed_modification_90_plus": 42,
+      "failed_modification_50_to_90": 43,
+      "failed_modification_below_50": 31
+    }
+  },
+  {
+    "model": "Kimi K3.1 Pro",
+    "scaffold": "mini-swe-agent",
+    "organization": "Moonshot AI",
+    "url": "",
+    "verified": true,
+    "score": 49.39,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 36.36,
+      "Financial model": 59.7,
+      "Template": 56.79
+    },
+    "modification": 82.96,
+    "regression": 99.87,
+    "cost_per_task": 0.877,
+    "minutes_per_task": 8.2,
+    "output_tokens_per_task": 24802,
+    "calls_per_task": 29.3,
+    "tool_calls_per_task": 28.29,
+    "failed_commands_per_task": 2.11,
+    "nonzero_exits_per_task": 2.27,
+    "release_date": null,
+    "original_score": null,
+    "score_at_50_calls": 48.9879,
+    "before_after_by_category": null,
+    "outcomes": {
+      "passed": 122,
+      "failed_regression_only": 4,
+      "failed_modification_90_plus": 47,
+      "failed_modification_50_to_90": 39,
+      "failed_modification_below_50": 35
+    }
+  },
+  {
+    "model": "Haiku 5.5",
+    "scaffold": "mini-swe-agent",
+    "organization": "Anthropic",
+    "url": "",
+    "verified": true,
+    "score": 48.18,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 49.49,
+      "Financial model": 44.78,
+      "Template": 49.38
+    },
+    "modification": 87.64,
+    "regression": 99.79,
+    "cost_per_task": 0.972,
+    "minutes_per_task": 12.9,
+    "output_tokens_per_task": 157184,
+    "calls_per_task": 54.37,
+    "tool_calls_per_task": 54.36,
+    "failed_commands_per_task": 0.8,
+    "nonzero_exits_per_task": 2.3,
+    "release_date": "2026-10-07",
+    "original_score": null,
+    "score_at_50_calls": 28.3401,
+    "before_after_by_category": null,
+    "outcomes": {
+      "passed": 119,
+      "failed_regression_only": 12,
+      "failed_modification_90_plus": 54,
+      "failed_modification_50_to_90": 38,
+      "failed_modification_below_50": 24
+    }
+  },
+  {
+    "model": "Inkling 2 Small",
+    "scaffold": "mini-swe-agent",
+    "organization": "Thinking Machines",
+    "url": "",
+    "verified": true,
+    "score": 44.94,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 30.3,
+      "Financial model": 55.22,
+      "Template": 54.32
+    },
+    "modification": 83.31,
+    "regression": 99.84,
+    "cost_per_task": 0.313,
+    "minutes_per_task": 6.9,
+    "output_tokens_per_task": 50106,
+    "calls_per_task": 48.34,
+    "tool_calls_per_task": 47.37,
+    "failed_commands_per_task": 1.45,
+    "nonzero_exits_per_task": 1.85,
+    "release_date": "2026-11-05",
+    "original_score": null,
+    "score_at_50_calls": 38.0567,
+    "before_after_by_category": null,
+    "outcomes": {
+      "passed": 111,
+      "failed_regression_only": 5,
+      "failed_modification_90_plus": 49,
+      "failed_modification_50_to_90": 52,
+      "failed_modification_below_50": 30
+    }
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "scaffold": "mini-swe-agent",
+    "organization": "OpenAI",
+    "url": "",
+    "verified": true,
+    "score": 44.13,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 18.18,
+      "Financial model": 68.66,
+      "Template": 55.56
+    },
+    "modification": 83.29,
+    "regression": 98.95,
+    "cost_per_task": 1.964,
+    "minutes_per_task": 8.3,
+    "output_tokens_per_task": 23909,
+    "calls_per_task": 20.7,
+    "tool_calls_per_task": 20.7,
+    "failed_commands_per_task": 1.59,
+    "nonzero_exits_per_task": 2.63,
+    "release_date": "2026-11-17",
+    "original_score": 19.0283,
+    "score_at_50_calls": 44.1296,
+    "before_after_by_category": {
+      "Debugging": {
+        "original_score": 3.0303,
+        "score_at_50_calls": 18.1818,
+        "score": 18.1818
+      },
+      "Financial model": {
+        "original_score": 29.8507,
+        "score_at_50_calls": 68.6567,
+        "score": 68.6567
+      },
+      "Template": {
+        "original_score": 29.6296,
+        "score_at_50_calls": 55.5556,
+        "score": 55.5556
+      }
+    },
+    "outcomes": {
+      "passed": 109,
+      "failed_regression_only": 21,
+      "failed_modification_90_plus": 35,
+      "failed_modification_50_to_90": 51,
+      "failed_modification_below_50": 31
+    }
+  },
+  {
+    "model": "DeepSeek V4.1 Flash",
+    "scaffold": "mini-swe-agent",
+    "organization": "DeepSeek",
+    "url": "",
+    "verified": true,
+    "score": 43.72,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 31.31,
+      "Financial model": 56.72,
+      "Template": 48.15
+    },
+    "modification": 82.46,
+    "regression": 99.65,
+    "cost_per_task": 0.167,
+    "minutes_per_task": 15.5,
+    "output_tokens_per_task": 97283,
+    "calls_per_task": 82.68,
+    "tool_calls_per_task": 81.68,
+    "failed_commands_per_task": 2.55,
+    "nonzero_exits_per_task": 3.53,
+    "release_date": null,
+    "original_score": null,
+    "score_at_50_calls": 21.4575,
+    "before_after_by_category": null,
+    "outcomes": {
+      "passed": 108,
+      "failed_regression_only": 8,
+      "failed_modification_90_plus": 47,
+      "failed_modification_50_to_90": 50,
+      "failed_modification_below_50": 34
+    }
+  },
+  {
+    "model": "GLM 5.3 Flash",
+    "scaffold": "mini-swe-agent",
+    "organization": "Zhipu.AI",
+    "url": "",
+    "verified": true,
+    "score": 40.89,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 38.38,
+      "Financial model": 46.27,
+      "Template": 39.51
+    },
+    "modification": 81.44,
+    "regression": 99.72,
+    "cost_per_task": 0.26,
+    "minutes_per_task": 6.5,
+    "output_tokens_per_task": 68871,
+    "calls_per_task": 51.15,
+    "tool_calls_per_task": 52.43,
+    "failed_commands_per_task": 2.45,
+    "nonzero_exits_per_task": 3.99,
+    "release_date": null,
+    "original_score": null,
+    "score_at_50_calls": 29.1498,
+    "before_after_by_category": null,
+    "outcomes": {
+      "passed": 101,
+      "failed_regression_only": 5,
+      "failed_modification_90_plus": 55,
+      "failed_modification_50_to_90": 50,
+      "failed_modification_below_50": 36
+    }
+  },
+  {
+    "model": "Muse Wonder",
+    "scaffold": "mini-swe-agent",
+    "organization": "Meta",
+    "url": "",
+    "verified": true,
+    "score": 40.49,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 20.2,
+      "Financial model": 59.7,
+      "Template": 49.38
+    },
+    "modification": 84.89,
+    "regression": 99.63,
+    "cost_per_task": 2.476,
+    "minutes_per_task": 5.1,
+    "output_tokens_per_task": 35130,
+    "calls_per_task": 45.72,
+    "tool_calls_per_task": 45.72,
+    "failed_commands_per_task": 1.42,
+    "nonzero_exits_per_task": 2.47,
+    "release_date": null,
+    "original_score": null,
+    "score_at_50_calls": 33.1984,
+    "before_after_by_category": null,
+    "outcomes": {
+      "passed": 100,
+      "failed_regression_only": 18,
+      "failed_modification_90_plus": 53,
+      "failed_modification_50_to_90": 51,
+      "failed_modification_below_50": 25
+    }
+  },
+  {
+    "model": "Opus 4.6",
+    "scaffold": "mini-swe-agent",
+    "organization": "Anthropic",
+    "url": "",
+    "verified": true,
+    "score": 39.68,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 23.23,
+      "Financial model": 47.76,
+      "Template": 53.09
+    },
+    "modification": 82.55,
+    "regression": 99.71,
+    "cost_per_task": 1.811,
+    "minutes_per_task": 9.0,
+    "output_tokens_per_task": 31128,
+    "calls_per_task": 21.02,
+    "tool_calls_per_task": 21.02,
+    "failed_commands_per_task": 0.24,
+    "nonzero_exits_per_task": 1.3,
+    "release_date": "2026-02",
+    "original_score": 26.7206,
+    "score_at_50_calls": 39.6761,
+    "before_after_by_category": {
+      "Debugging": {
+        "original_score": 16.1616,
+        "score_at_50_calls": 23.2323,
+        "score": 23.2323
+      },
+      "Financial model": {
+        "original_score": 32.8358,
+        "score_at_50_calls": 47.7612,
+        "score": 47.7612
+      },
+      "Template": {
+        "original_score": 34.5679,
+        "score_at_50_calls": 53.0864,
+        "score": 53.0864
+      }
+    },
+    "outcomes": {
+      "passed": 98,
+      "failed_regression_only": 7,
+      "failed_modification_90_plus": 56,
+      "failed_modification_50_to_90": 54,
+      "failed_modification_below_50": 32
+    }
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "scaffold": "mini-swe-agent",
+    "organization": "OpenAI",
+    "url": "",
+    "verified": true,
+    "score": 39.68,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 9.09,
+      "Financial model": 64.18,
+      "Template": 56.79
+    },
+    "modification": 78.05,
+    "regression": 98.93,
+    "cost_per_task": 0.492,
+    "minutes_per_task": 8.9,
+    "output_tokens_per_task": 23875,
+    "calls_per_task": 19.57,
+    "tool_calls_per_task": 19.57,
+    "failed_commands_per_task": 1.75,
+    "nonzero_exits_per_task": 2.85,
+    "release_date": "2026-11-17",
+    "original_score": 17.8138,
+    "score_at_50_calls": 39.6761,
+    "before_after_by_category": {
+      "Debugging": {
+        "original_score": 1.0101,
+        "score_at_50_calls": 9.0909,
+        "score": 9.0909
+      },
+      "Financial model": {
+        "original_score": 29.8507,
+        "score_at_50_calls": 64.1791,
+        "score": 64.1791
+      },
+      "Template": {
+        "original_score": 28.3951,
+        "score_at_50_calls": 56.7901,
+        "score": 56.7901
+      }
+    },
+    "outcomes": {
+      "passed": 98,
+      "failed_regression_only": 11,
+      "failed_modification_90_plus": 37,
+      "failed_modification_50_to_90": 57,
+      "failed_modification_below_50": 44
+    }
+  },
+  {
+    "model": "GPT-6 Luna",
+    "scaffold": "mini-swe-agent",
+    "organization": "OpenAI",
+    "url": "",
+    "verified": true,
+    "score": 36.84,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 21.21,
+      "Financial model": 40.3,
+      "Template": 53.09
+    },
+    "modification": 76.69,
+    "regression": 98.87,
+    "cost_per_task": 0.052,
+    "minutes_per_task": 8.4,
+    "output_tokens_per_task": 60604,
+    "calls_per_task": 21.68,
+    "tool_calls_per_task": 21.6,
+    "failed_commands_per_task": 1.46,
+    "nonzero_exits_per_task": 2.54,
+    "release_date": "2026-09-22",
+    "original_score": 20.6478,
+    "score_at_50_calls": 36.8421,
+    "before_after_by_category": {
+      "Debugging": {
+        "original_score": 16.1616,
+        "score_at_50_calls": 21.2121,
+        "score": 21.2121
+      },
+      "Financial model": {
+        "original_score": 19.403,
+        "score_at_50_calls": 40.2985,
+        "score": 40.2985
+      },
+      "Template": {
+        "original_score": 27.1605,
+        "score_at_50_calls": 53.0864,
+        "score": 53.0864
+      }
+    },
+    "outcomes": {
+      "passed": 91,
+      "failed_regression_only": 9,
+      "failed_modification_90_plus": 41,
+      "failed_modification_50_to_90": 61,
+      "failed_modification_below_50": 45
+    }
+  },
+  {
+    "model": "Grok 4.7",
+    "scaffold": "mini-swe-agent",
+    "organization": "xAI",
+    "url": "",
+    "verified": true,
+    "score": 32.79,
+    "date": "2026-12-02",
+    "effort": "max",
+    "subscores": {
+      "Debugging": 13.13,
+      "Financial model": 46.27,
+      "Template": 45.68
+    },
+    "modification": 76.69,
+    "regression": 99.52,
+    "cost_per_task": 1.905,
+    "minutes_per_task": 3.8,
+    "output_tokens_per_task": 19989,
+    "calls_per_task": 33.83,
+    "tool_calls_per_task": 35.2,
+    "failed_commands_per_task": 1.23,
+    "nonzero_exits_per_task": 2.35,
+    "release_date": "2026-09-21",
+    "original_score": 17.4089,
+    "score_at_50_calls": 31.9838,
+    "before_after_by_category": {
+      "Debugging": {
+        "original_score": 7.0707,
+        "score_at_50_calls": 12.1212,
+        "score": 13.1313
+      },
+      "Financial model": {
+        "original_score": 25.3731,
+        "score_at_50_calls": 44.7761,
+        "score": 46.2687
+      },
+      "Template": {
+        "original_score": 23.4568,
+        "score_at_50_calls": 45.679,
+        "score": 45.679
+      }
+    },
+    "outcomes": {
+      "passed": 81,
+      "failed_regression_only": 11,
+      "failed_modification_90_plus": 47,
+      "failed_modification_50_to_90": 60,
+      "failed_modification_below_50": 48
+    }
+  }
+]

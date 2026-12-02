@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpreadsheetBench V1 · Overview</title>
+  <!-- share preview -->
+  <link rel="canonical" href="https://spreadsheetbench.github.io/v1/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SpreadsheetBench">
+  <meta property="og:title" content="SpreadsheetBench">
+  <meta property="og:description" content="Towards challenging real-world spreadsheet manipulation: overview and examples.">
+  <meta property="og:url" content="https://spreadsheetbench.github.io/v1/">
+  <meta property="og:image" content="https://spreadsheetbench.github.io/static/images/og-leaderboard.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SpreadsheetBench">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SpreadsheetBench">
+  <meta name="twitter:description" content="Towards challenging real-world spreadsheet manipulation: overview and examples.">
+  <meta name="twitter:image" content="https://spreadsheetbench.github.io/static/images/og-leaderboard.png">
+  <!-- /share preview -->
+  <meta name="description" content="Evaluating LLM Agents' Capabilities in Manipulating Complex, Real-World Spreadsheets">
+  <meta name="theme-color" content="#fbfdf9">
+  <link rel="stylesheet" href="../static/css/site.css">
+  <style>
+    
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../"><span class="sheet-mark" aria-hidden="true"></span>SpreadsheetBench</a>
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-links" aria-label="Open menu"><span class="menu-icon" aria-hidden="true"></span></button>
+      <nav class="site-links" id="site-links" aria-label="Site">
+        <a href="../">Leaderboard</a>
+        <a href="../v2-verified/">V2 Verified</a>
+        <a href="../v2/">V2</a>
+        <a href="../v1/" aria-current="page">V1</a>
+        <a class="ext" href="https://github.com/RUCKBReasoning/SpreadsheetBench-2">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap report">
+    <nav class="report-toc" data-spy aria-label="Contents">
+      <span class="eyebrow">Contents</span>
+      <ol><li><a href="#overview">Overview</a><ol><li><a href="#overview-key-features">Key Features</a></li><li><a href="#overview-evaluation-metrics">Evaluation Metrics</a></li><li><a href="#overview-benchmark-statistics">Benchmark Statistics</a></li></ol></li><li><a href="#example">Example</a></li></ol>
+    </nav>
+    <article class="report-body">
+      <header class="page-head">
+        <span class="eyebrow">Version 1</span>
+        <h1>SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation</h1>
+        <p class="tagline">Evaluating LLM Agents' Capabilities in Manipulating Complex, Real-World Spreadsheets</p>
+        <p class="authors">Zeyao Ma<sup>1</sup>, Bohan Zhang<sup>1</sup>, Jing Zhang<sup>1</sup>, Jifan Yu<sup>2</sup>, Xiaokang Zhang<sup>1</sup>, Xiaohan Zhang<sup>3</sup>, Sijia Luo<sup>1</sup>, Xi Wang<sup>1</sup>, Jie Tang<sup>2</sup></p>
+        <p class="affiliations"><sup>1</sup>Renmin University of China, <sup>2</sup>Tsinghua University, <sup>3</sup>Zhipu.AI</p>
+        <div class="btn-row">
+          <a class="btn" href="https://github.com/RUCKBReasoning/SpreadsheetBench">GitHub →</a>
+          <a class="btn btn-outline" href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench">Dataset →</a>
+          <a class="btn btn-outline" href="https://openreview.net/pdf?id=KYxzmRLF6i">Paper →</a>
+          <a class="btn btn-outline" href="../?board=v1">Leaderboard →</a>
+        </div>
+      </header>
+      <section id="overview" class="section">
+        <h2>Overview</h2>
+        <div class="prose">
+          <p>
+            SpreadsheetBench is a challenging spreadsheet manipulation benchmark that (1) contains 912
+            questions exclusively derived from real-world scenarios, (2) includes spreadsheet files with
+            tabular data in various formats, (3) features a more reliable evaluation metric akin to online
+            judge platforms.
+          </p>
+        </div>
+
+        <figure class="fig">
+          <img src="../static/images/pipeline.png" alt="SpreadsheetBench Automated Pipeline">
+          <figcaption><strong>Figure 1: </strong>The benchmark construction pipeline and OJ-style evaluation of SpreadsheetBench.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="overview-key-features">Key Features</h3>
+          <ol>
+            <li><strong>Real-World Questions: </strong> Built from 912 authentic user questions sourced from online Excel forums, reflecting genuine and complex spreadsheet manipulation needs.</li>
+            <li><strong>Diverse Spreadsheets: </strong> Includes real spreadsheets with intricate structures such as multiple tables, non-standard relational layouts, and abundant non-textual elements, mirroring actual user environments.</li>
+            <li><strong>Robust Evaluation: </strong> Introduces a reliable, online-judge-style evaluation metric using multiple test-case spreadsheets per instruction to assess the generalization and robustness of model-generated solutions.</li>
+          </ol>
+
+          <h3 id="overview-evaluation-metrics">Evaluation Metrics</h3>
+          <p>Overall (Pass@1): The overall accuracy across all 912 questions and 2,729 spreadsheets.</p>
+
+          <h3 id="overview-benchmark-statistics">Benchmark Statistics</h3>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="value">70.48%</div>
+            <div class="label">Top Score (OVERALL)</div>
+          </div>
+          <div class="stat">
+            <div class="value">912</div>
+            <div class="label">Total Tasks</div>
+          </div>
+          <div class="stat">
+            <div class="value">2,729</div>
+            <div class="label">Total Spreadsheets</div>
+          </div>
+        </div>
+      </section>
+      <section id="example" class="section">
+        <h2>Example</h2>
+        <div class="prose">
+          <p>
+            SpreadsheetBench incorporates complex questions based on real-world scenarios and
+            diverse types of tables in spreadsheet files, compared to previous benchmarks. We
+            present four data examples in SpreadsheetBench to illustrate the attributes of
+            real-world problems and the challenging nature of our benchmark.
+          </p>
+        </div>
+
+        <div class="example">
+          <h3>Example 1</h3>
+          <div class="prose">
+            <figure class="fig">
+              <img src="../static/images/example_1.png" alt="Example 1" loading="lazy">
+              <figcaption><strong>Example 1: A cell-level manipulation example question involves manipulating a non-standard relational table (missing header on column D and column E).</strong></figcaption>
+            </figure>
+            <p>
+              This example shows a cell-level manipulation data example which aims to extract a
+              specific part of a text string from a column of cells. The instruction contains
+              the demand of the user and an example manipulating action of the question, which
+              rarely occur in synthetic instructions of the previous benchmarks. Furthermore,
+              the table within the spreadsheet file is a non-standard relational table that
+              lacks a complete table header. The final result is required to be filled in the
+              cells from B3 to B14, which ensure the uniqueness of the answer.
+            </p>
+          </div>
+        </div>
+
+        <div class="example">
+          <h3>Example 2</h3>
+          <div class="prose">
+            <figure class="fig">
+              <img src="../static/images/example_2.png" alt="Example 2" loading="lazy">
+              <figcaption><strong>Example 2: A sheet-level manipulation example question involves manipulating multiple tables in one sheet (first table from A1 to B22; second table from E1 to T22).</strong></figcaption>
+            </figure>
+            <p>
+              This example shows a sheet-level manipulation data example aimed at creating a grid
+              for a duty assignment schedule. The instruction contains the demand of the user,
+              the current formula solution and the error encountered by the user. Besides, the
+              spreadsheet file contains two relational tables in one sheet. The final result
+              should be filled in a two dimensional position (i.e., F2 to T22).
+            </p>
+          </div>
+        </div>
+
+        <div class="example">
+          <h3>Example 3</h3>
+          <div class="prose">
+            <figure class="fig">
+              <img src="../static/images/example_3.png" alt="Example 3" loading="lazy">
+              <figcaption><strong>Example 3: A sheet-level manipulation example question involves manipulating multiple tables on multiple sheets.</strong></figcaption>
+            </figure>
+            <p>
+              This example shows a sheet-level manipulation data example aims to search across
+              sheets based on a sheet name and two dates (i.e., first date and last date). The
+              instruction contains a complex requirements, a detailed explanation, a manipulation
+              example and the error encountered by the user. Moreover, the spreadsheet file
+              contains multiple sheets, including the table to be manipulated (e.g., sheets named
+              BUYING or SALES) and examples of possible answers (e.g., sheets named CASE1 or CASE2).
+              The final result should be inserted into a two-dimensional location on the sheet named SH2.
+            </p>
+          </div>
+        </div>
+
+        <div class="example">
+          <h3>Example 4</h3>
+          <div class="prose">
+            <figure class="fig">
+              <img src="../static/images/example_4.png" alt="Example 4" loading="lazy">
+              <figcaption><strong>Example 4: A test case modified from the question in Example 3.</strong></figcaption>
+            </figure>
+            <p>
+              This example shows a test case modified from the question in Example 3. This test case is
+              constructed following the user's requirements in the instruction. The user expects to obtain
+              a result that will search within a specific sheet name (cell G2). Only the rows with a date
+              falling between the first date (cell C2) and last date (Cell E2) should be returned. Therefore,
+              we modify the value of the sheet name (cell G2) to construct a new test case, as highlighted in
+              yellow. This test case yields search results in the SALES sheet, rather than the original
+              case that searches in the BUYING sheet. The values in the answer position also change, as
+              highlighted in red. By modifying the sheet name, we can alter the sheet that is being searched,
+              enabling a more comprehensive assessment of the solution's effectiveness.
+            </p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="page-footer">
+    <div class="wrap">
+      <div>
+        <h3>SpreadsheetBench</h3>
+        <p>Version 1: <a href="https://openreview.net/pdf?id=KYxzmRLF6i">Paper</a> / <a href="https://github.com/RUCKBReasoning/SpreadsheetBench">GitHub</a> / <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench">Dataset</a></p>
+        <p>Version 2: Paper / GitHub / <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2">Dataset</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>spreadsheetbench@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/site.js"></script>
+</body>
+</html>

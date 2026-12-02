@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpreadsheetBench V2 · Overview</title>
+  <!-- share preview -->
+  <link rel="canonical" href="https://spreadsheetbench.github.io/v2/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SpreadsheetBench">
+  <meta property="og:title" content="SpreadsheetBench 2">
+  <meta property="og:description" content="Evaluating agents on end-to-end business spreadsheet workflows: overview, examples and results.">
+  <meta property="og:url" content="https://spreadsheetbench.github.io/v2/">
+  <meta property="og:image" content="https://spreadsheetbench.github.io/static/images/og-leaderboard.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SpreadsheetBench 2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SpreadsheetBench 2">
+  <meta name="twitter:description" content="Evaluating agents on end-to-end business spreadsheet workflows: overview, examples and results.">
+  <meta name="twitter:image" content="https://spreadsheetbench.github.io/static/images/og-leaderboard.png">
+  <!-- /share preview -->
+  <meta name="description" content="Evaluating LLM Agents' Capabilities in Challenging, Expert-Curated, End-to-End Spreadsheet Tasks">
+  <meta name="theme-color" content="#fbfdf9">
+  <link rel="stylesheet" href="../static/css/site.css">
+  <style>
+    
+    .stat .value a { color: inherit; text-decoration: none; }
+    .fig-row { display: grid; grid-template-columns: 65fr 35fr; gap: 0 1.5rem; align-items: start; }
+    @media (max-width: 760px) { .fig-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../"><span class="sheet-mark" aria-hidden="true"></span>SpreadsheetBench</a>
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-links" aria-label="Open menu"><span class="menu-icon" aria-hidden="true"></span></button>
+      <nav class="site-links" id="site-links" aria-label="Site">
+        <a href="../">Leaderboard</a>
+        <a href="../v2-verified/">V2 Verified</a>
+        <a href="../v2/" aria-current="page">V2</a>
+        <a href="../v1/">V1</a>
+        <a class="ext" href="https://github.com/RUCKBReasoning/SpreadsheetBench-2">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap report">
+    <nav class="report-toc" data-spy aria-label="Contents">
+      <span class="eyebrow">Contents</span>
+      <ol><li><a href="#overview">Overview</a><ol><li><a href="#overview-key-features">Key Features</a></li><li><a href="#overview-task-categories">Task Categories</a></li><li><a href="#overview-evaluation-metrics">Evaluation Metrics</a></li><li><a href="#overview-benchmark-statistics">Benchmark Statistics</a></li><li><a href="#overview-contributors">Contributors</a></li></ol></li><li><a href="#example">Example</a></li><li><a href="#results">Results</a></li></ol>
+    </nav>
+    <article class="report-body">
+      <header class="page-head">
+        <span class="eyebrow">Version 2</span>
+        <h1>SpreadsheetBench 2: Evaluating Agents on End-to-End Business Spreadsheet Workflows</h1>
+        <p class="tagline">Evaluating LLM Agents' Capabilities in Challenging, Expert-Curated, End-to-End Spreadsheet Tasks</p>
+        <p class="affiliations"><sup>1</sup>Renmin University of China, <sup>2</sup><a href="https://www.aptura.ai">Aptura.AI</a>, <sup>3</sup><a href="https://www.afterquery.com/">AfterQuery</a>, <sup>4</sup><a href="https://shortcut.ai/">Shortcut.AI</a></p>
+        <div class="btn-row">
+          <a class="btn" href="https://github.com/RUCKBReasoning/SpreadsheetBench-2">GitHub →</a>
+          <a class="btn btn-outline" href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2">Dataset →</a>
+          <a class="btn btn-outline" href="https://arxiv.org/abs/2606.29955">Paper →</a>
+          <a class="btn btn-outline" href="../?board=v2">Leaderboard →</a>
+        </div>
+      </header>
+      <section id="overview" class="section">
+        <h2>Overview</h2>
+        <div class="prose">
+          <p>
+            SpreadsheetBench 2 is a benchmark for evaluating agents on end-to-end business spreadsheet workflows.
+            Unlike existing benchmarks that focus on isolated manipulations, SpreadsheetBench 2 requires agents to
+            (1) complete workflow-level goals through multi-step coordinated operations,
+            (2) perform cross-sheet reasoning within complex multi-sheet workbooks,
+            (3) produce deliverable-level outcomes including structured models, repaired spreadsheets, and accurate visualizations.
+          </p>
+        </div>
+
+        <figure class="fig">
+          <img src="../static/images/v2-intro.png" alt="SpreadsheetBench 2 Overview">
+          <figcaption><strong>Figure 1: </strong>Overview of SpreadsheetBench 2 task categories.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3 id="overview-key-features">Key Features</h3>
+          <ol>
+            <li><strong>End-to-End Workflows: </strong> Tasks are designed as self-contained, multi-stage objectives requiring sequences of coordinated spreadsheet operations, rather than atomic formula generation or local edits.</li>
+            <li><strong>Professional Financial Domain: </strong> Covers real business scenarios including generation with multi-statement integration, systematic error debugging across 10 error types, and data visualization.</li>
+            <li><strong>Complex Workbook Structures: </strong> Tasks involve workbooks with numerous sheets per question and require extensive cell modifications—debugging tasks require hundreds of cell edits on average, and financial modeling tasks require over a thousand.</li>
+          </ol>
+
+          <h3 id="overview-task-categories">Task Categories</h3>
+          <p>
+            SpreadsheetBench 2 includes 321 tasks. Tasks are organized into three primary categories that mirror the lifecycle of professional spreadsheet usage:
+          </p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h4>Financial Modeling/Template:</h4>
+            <p>Constructing structured spreadsheet artifacts including template completion and multi-step modeling scenarios.</p>
+          </div>
+          <div class="card">
+            <h4>Debugging:</h4>
+            <p>Identifying and correcting logical, structural, or reference errors in existing spreadsheets.</p>
+          </div>
+          <div class="card">
+            <h4>Visualization:</h4>
+            <p>Transforming tabular data into charts and pivot-based summaries for analysis and presentation.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <h3 id="overview-evaluation-metrics">Evaluation Metrics</h3>
+          <p><strong>Financial Modeling &amp; Template &amp; Debugging:</strong> A task is considered correct only when all required cell modifications are accurate and all unchanged cells remain unmodified. The final answer must exactly match the ground truth answer.</p>
+          <p><strong>Visualization:</strong> Each task has a reference answer with a checklist of assertions. A Vision-Language Model (VLM) evaluates the generated chart image against each assertion, producing PASS/FAIL judgments. The chart evaluation score is computed as: Acc = Passed Assertions / Total Assertions. A score above 70 is considered correct.</p>
+
+          <h3 id="overview-benchmark-statistics">Benchmark Statistics</h3>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="value"><a href="../?board=v2">34.89%</a></div>
+            <div class="label">Top Score (OVERALL)</div>
+          </div>
+          <div class="stat">
+            <div class="value">11.8</div>
+            <div class="label">Average Sheets</div>
+          </div>
+          <div class="stat">
+            <div class="value">593.5</div>
+            <div class="label">Average Modified Cells</div>
+          </div>
+        </div>
+
+        <div class="prose">
+          <h3 id="overview-contributors">Contributors</h3>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h4>Renmin University of China:</h4>
+            <p>Jian Zhu, Yuzheng Zhang, Zeyao Ma, Bohan Zhang, Jing Zhang</p>
+          </div>
+          <div class="card">
+            <h4>Aptura.AI:</h4>
+            <p><a href="mailto:armin@aptura.ai">Armin Schoepf</a>, <a href="mailto:daniel@aptura.ai">Daniel Woloch</a></p>
+          </div>
+          <div class="card">
+            <h4>AfterQuery:</h4>
+            <p>Sam Jacob, Siddharth Nagisetty, Abhiram Chundru, Jean Lin, Spencer Mateega</p>
+          </div>
+          <div class="card">
+            <h4>Shortcut.AI:</h4>
+            <p>Robert Yang, Nico Christie, Peter Wang, Richard Pham</p>
+          </div>
+        </div>
+      </section>
+      <section id="example" class="section">
+        <h2>Example</h2>
+
+        <div class="example">
+          <h3>Example 1</h3>
+          <div class="prose">
+            <div class="instruction">
+              Instruction: Complete the financial model based on the provided assumptions. Ensure the existing structure, layout, and formatting of the model are preserved throughout the process.
+              In the Financials sheet, calculate CAGR for both historical and forecast periods for Revenue, EBITDA, EBIT, PAT, and Total Assets. In the Assumptions sheet, calculate Average Days Inventory for 2014F–2018F based on prior two years' average, reducing by 0.5 days from 2015F–2018F, then derive forecasted inventories. In the Ratio Analysis sheet, calculate Total Asset Turnover, then calculate EV/EBITDA. In the Valuation sheet, calculate Terminal Value.
+            </div>
+            <figure class="fig">
+              <img src="../static/images/v2-financial_modeling.jpg" alt="Example 1" loading="lazy">
+              <figcaption><strong>Example 1: Financial Modeling.</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="example">
+          <h3>Example 2</h3>
+          <div class="prose">
+            <div class="instruction">
+              Instruction: Please audit and fix this file thoroughly. Errors may include but are not limited to: formula logic errors or inconsistencies, hardcoded values that should be formulas, broken cell references, data validation issues, potential calculation errors, inconsistent formatting or naming conventions, best practice violations, and any other issues that could affect accuracy or maintainability.
+            </div>
+            <figure class="fig">
+              <img src="../static/images/v2-debugging.jpg" alt="Example 2" loading="lazy">
+              <figcaption><strong>Example 2: Debugging.</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="example">
+          <h3>Example 3</h3>
+          <div class="prose">
+            <div class="instruction">
+              Instruction: Create 2 Earnings Per Share charts using the provided dataset in the Surprise sheet (rows 50-71). The first chart is a multi-series combo chart shown by quarter. The primary Y-axis tracks EPS values and the secondary Y-axis tracks Price. Title the chart "Quarterly Price Impact Analysis" at the top center. Display 4 series: Differential (as overlay floating bars spanning from Mean to After Event for each period), After Event (line), Mean (Estimated Value) (markers only), and Price (line on secondary axis). The second chart is a diverging vertical column chart showing Price Impact (%) by quarter, titled "Earnings Per Share: Actual vs. Estimated Performance" at the top center. Both charts should display quarters from Q3 2020 to Q3 2025 on the X-axis.
+            </div>
+            <figure class="fig">
+              <img src="../static/images/v2-Visualization.png" alt="Example 3" loading="lazy">
+              <figcaption><strong>Example 3: Visualization.</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="results" class="section">
+        <h2>Results</h2>
+
+        <div class="prose">
+          <p><strong>Table 1:</strong> Performance of open- and closed-source models across the four SpreadsheetBench 2 task categories. <strong>Modif.</strong> reports the average fraction of target cells whose computed values match the golden file. <strong>Acc.</strong> reports the fraction of tasks for which every output cell matches the golden file; for Visualization tasks, it instead denotes the average rubric pass rate, i.e., the fraction of expert-designed criteria satisfied per task. The Overall column aggregates all applicable tasks for each metric.</p>
+        </div>
+
+        <figure class="fig">
+          <img src="../static/images/main_results.png" alt="Main results on SpreadsheetBench 2 across task categories and overall scores" loading="lazy">
+          <figcaption><strong>Table 1:</strong> Main results across task categories.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p><strong>Figure 2:</strong> Performance on a representative 30-example subset spanning Financial Modeling, Debugging, and Visualization tasks. We compare models under our agent scaffold with four LLM-based spreadsheet products. The results show that these spreadsheet products do not outperform scaffolded models; among the spreadsheet products, Claude for Excel achieves the strongest performance.</p>
+          <p><strong>Table 2:</strong> Scaffold evaluation with GLM-5 as the fixed backbone on a 50-sample subset. We compare our SWE-agent-based scaffold with three general-purpose coding-agent scaffolds, using the same <strong>Modif.</strong> and <strong>Acc.</strong> metrics as in Table 1.</p>
+        </div>
+
+        <div class="fig-row">
+          <figure class="fig">
+            <img src="../static/images/subset_score.png" alt="Overall performance scores across representative models and spreadsheet products" loading="lazy">
+            <figcaption><strong>Figure 2:</strong> Performance on the representative subset.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="../static/images/scaffold.png" alt="Agent scaffold comparison with modification and accuracy scores" loading="lazy">
+            <figcaption><strong>Table 2:</strong> Agent scaffold comparison.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="page-footer">
+    <div class="wrap">
+      <div>
+        <h3>SpreadsheetBench</h3>
+        <p>Version 1: <a href="https://openreview.net/pdf?id=KYxzmRLF6i">Paper</a> / <a href="https://github.com/RUCKBReasoning/SpreadsheetBench">GitHub</a> / <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench">Dataset</a></p>
+        <p>Version 2: Paper / GitHub / <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2">Dataset</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>spreadsheetbench@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/site.js"></script>
+</body>
+</html>
