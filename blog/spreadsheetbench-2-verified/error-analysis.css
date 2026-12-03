@@ -1,0 +1,10 @@
+.hm-model-title {
+  display: flex;
+  align-items: baseline;
+  gap: .32rem;
+  max-width: 100%;
+}
+.hm-model-title img { flex: none; align-self: flex-start; object-fit: contain; }
+.hm-model-title .hm-row-name { min-width: 0; }
+.hm-model-effort { display: inline-block; white-space: nowrap; font-weight: 500; color: var(--quiet); }
+.case-panel .case-text { margin: .9rem 0; font-size: .88rem; line-height: 1.68; color: var(--text); }

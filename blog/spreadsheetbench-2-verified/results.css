@@ -1,0 +1,21 @@
+.results-main .lb-table { min-width: 48rem; }
+.results-main .lb-table .col-model { width: 14.8rem; }
+.results-main .lb-table .col-harness { min-width: 7rem; text-align: left; font-size: .82rem; color: var(--quiet); }
+.results-main .lb-table thead th {
+  padding-block: .8rem;
+  vertical-align: middle;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.results-main .sort-btn { align-items: center; gap: .4rem; min-height: 2.5rem; }
+.results-main .sort-btn > span:first-child { white-space: nowrap; }
+.results-main .sort-icon { align-self: center; opacity: .55; }
+.results-main .results-header-lines { display: grid; justify-items: end; line-height: 1.35; }
+.results-main .model-name { display: flex; align-items: center; gap: .45rem; white-space: normal; }
+.results-main .model-name > img { flex: none; object-fit: contain; }
+.results-main .results-effort { display: inline-block; white-space: nowrap; font-size: .92em; font-weight: 500; color: var(--quiet); }
+.results-main .lb-track { width: 2.8rem; }
+.results-main .lb-val { min-width: 3.6rem; }
+.results .results-cohort-note { margin-top: .8rem; color: var(--quiet); font-size: .9rem; }
+.results .results-more { margin-top: .65rem; }
+.results-more a { font-weight: 600; }

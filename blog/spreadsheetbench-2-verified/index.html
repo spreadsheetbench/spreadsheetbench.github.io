@@ -1,0 +1,2087 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The SpreadsheetBench 2 Verified release report explains why and how we fixed the dataset, how we made grading reliable, frontier model results and analysis, and what the benchmark can tell you about your agent.">
+  <meta name="theme-color" content="#fbfdf9">
+  <title>Introducing SpreadsheetBench 2 Verified</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="/static/site/site.css?v=38ea7247">
+  <link rel="stylesheet" href="/static/organization-icons/byline.css?v=048408f4">
+  <link rel="icon" type="image/svg+xml" href="/static/site/mark.svg">
+  <link rel="canonical" href="https://spreadsheetbench.github.io/blog/spreadsheetbench-2-verified/">
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #fbfdf9;
+  --ink: #192d25;
+  --text: #36483f;
+  --quiet: #50675b;
+  --rule: #d5e0d6;
+  --accent: #166749;
+  --warm: #b56537;
+  --serif: "Crimson Text", "Iowan Old Style", "Baskerville", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --header-height: 4.15rem;
+  font: 100%/1.7 var(--sans);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--text); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .23em; }
+a:hover { color: #0c4934; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button { cursor: pointer; color: var(--ink); font: inherit; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { z-index: 50; position: fixed; top: .5rem; left: .5rem; padding: .4rem .8rem; background: white; transform: translateY(-180%); }
+.skip:focus { transform: none; }
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(251,253,249,.97); border-bottom: 1px solid var(--rule);
+}
+.header-inner {
+  width: min(82rem, 92%); min-height: var(--header-height); margin: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.4rem;
+}
+.wordmark { display: inline-flex; align-items: center; gap: .64rem; font-family: var(--serif); font-weight: 650; font-size: 1.36rem; letter-spacing: -.035em; }
+.wordmark, .site-links a { color: var(--ink); text-decoration: none; white-space: nowrap; }
+.sheet-mark { width: 1.23rem; height: 1.4rem; border: 1.7px solid currentColor; color: var(--accent); border-radius: 2px; position: relative; }
+.sheet-mark::before { content:""; position: absolute; inset: 28% 0 0; border-top: 1.5px solid currentColor; background: linear-gradient(90deg, transparent 41%, currentColor 41% 47%, transparent 47%); }
+.site-links { display: flex; align-items: center; gap: clamp(.9rem, 2.5vw, 2.2rem); }
+.site-links a { position: relative; padding: .35rem .05rem; color: var(--quiet); font-size: .85rem; font-weight: 560; }
+.site-links a[aria-current], .site-links a:hover { color: var(--accent); }
+.site-links a[aria-current]::after { content:""; position: absolute; bottom: -.08rem; left: 0; right: 0; height: 2px; background: currentColor; }
+.site-links a:last-child { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+#menu-toggle, .drawer-close, .menu-shade { display: none; }
+.frontispiece {
+  text-align: center; padding: clamp(3.2rem, 6.8vw, 6.3rem) 1.15rem clamp(2.7rem, 5.6vw, 5.3rem);
+  background: radial-gradient(ellipse at 41% 0%, #d8eadb 0%, transparent 65%),
+              linear-gradient(180deg,#e9f3e8 0%,#f4f9ef 72%,var(--paper) 100%);
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: var(--header-height);
+}
+.frontispiece h1 { color: var(--ink); font: 540 clamp(2.4rem,4.7vw,4.55rem)/1.12 var(--serif); letter-spacing: -.048em; text-wrap: balance; }
+.benchmark-name { white-space: nowrap; }
+.frontispiece em { color: var(--accent); font-weight: 500; }
+.frontispiece .subtitle { margin: .95rem auto 0; color: #45614e; font-size: clamp(1rem,1.65vw,1.32rem); letter-spacing: .045em; }
+.report-meta { display: grid; justify-items: center; gap: .6rem; margin: 1.55rem auto 0; font-size: .89rem; color: var(--ink); }
+.report-meta time { color: var(--quiet); }
+.report-resources { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: .95rem; margin-top: 1rem; font-size: .9rem; }
+.report-resources > span { color: var(--quiet); }
+.report-resources img { vertical-align: -.2em; margin-inline-end: .12em; }
+.read-layout {
+  width: min(92%, 82rem); margin: 0 auto;
+  display: grid; grid-template-columns: minmax(13.5rem, 15.5rem) minmax(0, 50rem) minmax(0, 1fr);
+  column-gap: clamp(1.85rem, 3vw, 3.25rem); align-items: start;
+  padding-block: clamp(2.7rem, 4.8vw, 4.6rem) 3rem;
+}
+.report-sidebar {
+  grid-column: 1; justify-self: stretch; width: 100%; max-width: 15.5rem;
+  position: sticky; top: calc(var(--header-height) + 2rem);
+  max-height: calc(100dvh - var(--header-height) - 3rem); overflow-y: auto;
+  scrollbar-width: thin;
+}
+.toc-heading {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: .75rem; margin-bottom: .95rem;
+  border-bottom: 1px solid var(--rule);
+}
+.toc-heading span {
+  color: var(--quiet); font-size: .72rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.toc-list, .toc-sublist { padding: 0; list-style: none; }
+.toc-list { display: flex; flex-direction: column; gap: .42rem; }
+.toc-link {
+  display: grid; grid-template-columns: 1.15rem minmax(0, 1fr); column-gap: .5rem;
+  align-items: baseline;
+  padding: .3rem .35rem .3rem .7rem;
+  border-left: 2px solid transparent;
+  color: var(--ink); font-size: .855rem; font-weight: 600; line-height: 1.42;
+  text-decoration: none;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+.toc-link .toc-num {
+  color: var(--quiet); font-size: .74rem; font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.toc-link:hover { color: var(--accent); background: #eef5ec; border-radius: 0 3px 3px 0; }
+.toc-link:hover .toc-num { color: var(--accent); }
+.toc-link[aria-current],
+.toc-group.is-active-group > .toc-link {
+  border-left-color: var(--ink);
+  color: var(--ink);
+}
+.toc-link[aria-current] .toc-num,
+.toc-group.is-active-group > .toc-link .toc-num {
+  color: var(--ink); font-weight: 650;
+}
+.toc-subwrap {
+  display: grid; grid-template-rows: 1fr;
+  transition: grid-template-rows .2s ease, opacity .18s ease;
+}
+.toc-subinner { min-height: 0; overflow: hidden; }
+.js .toc-group:not(.is-active-group) > .toc-subwrap {
+  grid-template-rows: 0fr; opacity: 0; visibility: hidden; pointer-events: none;
+}
+.js .toc-group.is-active-group > .toc-subwrap {
+  grid-template-rows: 1fr; opacity: 1; visibility: visible; pointer-events: auto;
+}
+.toc-sublist {
+  margin: .22rem 0 .32rem .95rem;
+  padding-left: .85rem;
+  border-left: 1px solid var(--rule);
+  display: flex; flex-direction: column; gap: .2rem;
+}
+.toc-sublink {
+  display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); column-gap: .4rem;
+  align-items: baseline;
+  position: relative;
+  padding: .24rem .35rem;
+  color: var(--quiet); font-size: .805rem; font-weight: 450; line-height: 1.42;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: color .15s ease, background-color .15s ease;
+}
+.toc-sublink .toc-num {
+  color: var(--quiet); font-size: .73rem; font-weight: 450;
+  font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+.toc-sublink:hover { color: var(--accent); background: #eef5ec; }
+.toc-sublink:hover .toc-num { color: var(--accent); }
+.toc-sublink[aria-current] { color: var(--accent); font-weight: 600; }
+.toc-sublink[aria-current] .toc-num { color: var(--accent); font-weight: 600; }
+.toc-sublink[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: calc(-.85rem - 1.5px);
+  top: .26rem;
+  bottom: .26rem;
+  width: 2px;
+  background: var(--accent);
+}
+.report { grid-column: 2; min-width: 0; }
+.opening, .chapter, .chapter h3[id] { scroll-margin-top: calc(var(--header-height) + 1.25rem); }
+.chapter-content { font-size: clamp(1rem,1.2vw,1.075rem); line-height: 1.95; overflow-wrap: anywhere; }
+.chapter-content p + p { margin-top: .95rem; }
+.chapter { margin-top: clamp(2.3rem,4.5vw,4.25rem); padding-top: clamp(2rem,3.1vw,2.8rem); border-top: 1px solid var(--rule); }
+.opening h2, .chapter h2 { margin-bottom: 1.05rem; font: 650 clamp(1.65rem,2.6vw,2.23rem)/1.45 var(--serif); color: var(--ink); text-wrap: balance; }
+.chapter h3 { margin: 1.7rem 0 .48rem; font: 650 clamp(1.19rem,1.7vw,1.44rem)/1.5 var(--serif); color: var(--ink); }
+.heading-num { font-variant-numeric: tabular-nums; margin-right: .22em; }
+.detail-list { padding-left: 1.25rem; }
+.detail-list li { margin-top: .6rem; padding-left: .13rem; }
+.chapter-content p + .detail-list { margin-top: .85rem; }
+.chapter-content .detail-list + p { margin-top: 1.05rem; }
+.detail-list li::marker { color: var(--accent); font-size: .82em; }
+.chapter-content strong, .detail-list strong { color: var(--ink); }
+code { padding: .1rem .26rem; background: #eef4ea; border-radius: 2px; color: #27573f; font: .84em var(--mono); }
+
+/* Tables */
+.table-frame { margin: 1.3rem 0; border-top: 2px solid #52705a; border-bottom: 1px solid #a1b3a1; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.62; }
+th, td { padding: .72rem .78rem; text-align: left; }
+thead th { border-bottom: 1px solid #b4c6b4; color: #2e4b36; background: #edf4eb; font-weight: 600; }
+tbody tr + tr { border-top: 1px solid var(--rule); }
+tbody th { font-weight: 450; color: var(--text); }
+.num-table thead th:not(:first-child), .num-table td { text-align: right; }
+.num-table td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.final-result { color: var(--accent); background: #e5f3e5; }
+.final-result th, .final-result td { font-weight: 700; color: var(--accent); }
+
+/* Inline progress bars in validation table */
+.bar-cell { display: inline-flex; align-items: center; justify-content: flex-end; gap: .55rem; min-width: 11.5rem; }
+.mini-track { width: 4.9rem; height: .48rem; background: #e4ede5; border-radius: 999px; overflow: hidden; flex: none; }
+.mini-fill { display: block; height: 100%; background: #6b9a7f; border-radius: 999px; }
+.final-result .mini-fill { background: var(--accent); }
+.pct-label { min-width: 3.1rem; text-align: right; font-variant-numeric: tabular-nums; }
+.delta-pill {
+  display: inline-block; min-width: 2.35rem; text-align: center;
+  padding: .05rem .34rem; border-radius: 999px;
+  font-size: .74rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: #e9f3eb; color: var(--accent);
+}
+.delta-pill.delta-empty { visibility: hidden; }
+
+/* Component 1: Original vs. Verified side-by-side comparison matrix */
+.compare-matrix { margin: 1.55rem 0 1.75rem; }
+.cm-caption { margin-bottom: .75rem; font-size: .92rem; color: var(--quiet); }
+.cm-grid {
+  display: grid; grid-template-columns: minmax(8.2rem, 10.6rem) minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: .9rem; align-items: stretch;
+}
+.cm-head-label {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: .5rem .35rem .75rem 0; font-size: .8rem; line-height: 1.45; color: var(--quiet);
+}
+.cm-head-label strong { color: var(--ink); font-size: .84rem; font-weight: 620; }
+.cm-head {
+  background: #fff; border: 1px solid var(--rule); border-bottom-color: #c5d4c7;
+  border-radius: 8px 8px 0 0; padding: .82rem .95rem;
+  display: flex; flex-direction: column; gap: .16rem;
+}
+.cm-head-orig { border-top: 3px solid var(--warm); }
+.cm-head-ver { border-top: 3px solid var(--accent); }
+.cm-head strong { color: var(--ink); font-size: .9rem; font-weight: 650; line-height: 1.35; }
+.cm-head span { color: var(--quiet); font-size: .78rem; line-height: 1.35; }
+.cm-row { display: contents; }
+.cm-dim {
+  padding: .9rem .45rem .9rem 0; border-top: 1px solid #e4ece5;
+  display: flex; flex-direction: column; gap: .2rem;
+}
+.cm-dim strong { color: var(--ink); font-size: .85rem; font-weight: 620; line-height: 1.4; }
+.cm-dim span { color: var(--quiet); font-size: .75rem; line-height: 1.35; }
+.cm-cell {
+  background: #fff; border-inline: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: .85rem .95rem; font-size: .875rem; line-height: 1.6;
+  display: flex; flex-direction: column; justify-content: space-between; gap: .55rem;
+}
+.cm-cell p { margin: 0; }
+.cm-row-tinted .cm-orig { background: #fdf6f0; }
+.cm-row-tinted .cm-ver { background: #eff7f1; }
+.cm-row:last-child .cm-cell { border-radius: 0 0 8px 8px; }
+.diff-box {
+  padding: .48rem .6rem; border-radius: 5px;
+  background: rgba(255,255,255,.86); border: 1px solid #d9e2da;
+  font: .735rem/1.55 var(--mono);
+  display: flex; flex-direction: column; gap: .18rem;
+  overflow-wrap: anywhere;
+}
+.diff-neg { color: #7e3d1a; }
+.diff-pos { color: #12583d; }
+
+/* Component 2: Dataset Curation Funnel + Category Retention Card */
+.funnel-card {
+  margin: 1.55rem 0 1.25rem; padding: 1.25rem 1.35rem;
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+}
+.card-kicker {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem;
+  margin-bottom: .95rem;
+}
+.card-kicker strong { color: var(--ink); font-size: .92rem; font-weight: 650; }
+.card-kicker span { color: var(--quiet); font-size: .78rem; }
+.funnel-flow {
+  display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center; gap: .4rem;
+}
+.funnel-step {
+  padding: .68rem .5rem; text-align: center;
+  background: #f7faf6; border: 1px solid var(--rule); border-radius: 6px;
+}
+.funnel-step.funnel-final {
+  background: #eaf5ec; border-color: #8cc09e;
+}
+.funnel-num {
+  display: block; font: 650 1.5rem/1.15 var(--serif); color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.funnel-final .funnel-num { color: var(--accent); }
+.funnel-label { display: block; margin-top: .18rem; font-size: .74rem; color: var(--quiet); line-height: 1.25; }
+.funnel-drop {
+  display: flex; flex-direction: column; align-items: center; gap: .12rem;
+  font-size: .7rem; line-height: 1.2; color: var(--quiet); text-align: center; padding-inline: .1rem;
+}
+.drop-badge {
+  display: inline-block; padding: .08rem .36rem; border-radius: 999px;
+  background: #fdf1e8; color: #8c441c; font-weight: 650; font-variant-numeric: tabular-nums;
+}
+.funnel-divider { border: 0; border-top: 1px solid var(--rule); margin: 1.15rem 0 1rem; }
+.ret-legend { display: inline-flex; align-items: center; gap: .85rem; font-size: .75rem; color: var(--quiet); }
+.ret-legend i { display: inline-block; width: .68rem; height: .68rem; border-radius: 2px; vertical-align: -.1em; margin-right: .26rem; }
+.legend-ver { background: var(--accent); }
+.legend-rem { background: #d4e0d6; }
+.ret-list { display: flex; flex-direction: column; gap: .62rem; }
+.ret-row {
+  display: grid; grid-template-columns: 9.8rem minmax(0, 1fr) 8.4rem;
+  align-items: center; column-gap: .9rem; font-size: .86rem;
+}
+.ret-name { color: var(--ink); font-weight: 560; }
+.ret-bar-wrap { position: relative; height: .72rem; background: #f3f7f3; border-radius: 999px; overflow: hidden; }
+.ret-orig { position: absolute; inset: 0 auto 0 0; background: #d4e0d6; border-radius: 999px; }
+.ret-ver { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 999px; }
+.ret-row.ret-removed .ret-orig { background: repeating-linear-gradient(-45deg, #e7d8cc, #e7d8cc 4px, #f5ebe3 4px, #f5ebe3 8px); }
+.ret-meta { display: flex; justify-content: flex-end; align-items: baseline; gap: .42rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ret-counts { color: var(--ink); font-weight: 600; font-size: .84rem; }
+.ret-pct { color: var(--quiet); font-size: .76rem; min-width: 3.3rem; text-align: right; }
+.ret-row.ret-removed .ret-pct { color: #8c441c; font-weight: 560; }
+.ret-total {
+  margin-top: .85rem; padding-top: .72rem; border-top: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem;
+  font-size: .85rem; color: var(--quiet);
+}
+.ret-total strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.ret-total .accent-val { color: var(--accent); }
+
+/* Component 3A: Verified Grader Specification Card */
+.spec-card {
+  margin: 1.05rem 0 1.45rem; padding: 1.15rem 1.35rem .35rem;
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+}
+.spec-card-title { color: var(--ink); font-size: .95rem; font-weight: 650; margin-bottom: .75rem; }
+.spec-rows { display: flex; flex-direction: column; }
+.spec-row {
+  display: grid; grid-template-columns: 9.75rem minmax(0, 1fr); column-gap: 1.1rem;
+  padding: .78rem 0; border-top: 1px solid var(--rule);
+}
+.spec-row dt { color: var(--quiet); font-size: .85rem; font-weight: 560; line-height: 1.6; }
+.spec-row dd { color: var(--text); font-size: .93rem; line-height: 1.72; }
+.spec-row.spec-boundary { border-top-style: dashed; background: #fafcf9; margin-inline: -1.35rem; padding-inline: 1.35rem; border-radius: 0 0 8px 8px; }
+.spec-row.spec-boundary dt { color: #7e3d1a; }
+
+/* Section 6: Model Results & Analysis */
+.preview-banner {
+  margin: .35rem 0 1.35rem; padding: .68rem .95rem;
+  background: #fef2f2; border: 1px dashed #dc2626; border-radius: 6px;
+  font-size: .85rem; line-height: 1.58; color: #b91c1c; font-weight: 500;
+  display: flex; align-items: baseline; gap: .6rem;
+}
+.preview-tag {
+  flex: none; padding: .1rem .46rem; border-radius: 3px;
+  background: #dc2626; color: #fff;
+  font: 650 .7rem/1.35 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* Draggable horizontally scrollable wide tables */
+.scroll-table-shell { position: relative; margin: 1.15rem 0 .55rem; }
+.scroll-table-bar {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem;
+  margin-bottom: .45rem;
+}
+.scroll-table-title { color: var(--ink); font-size: .88rem; font-weight: 620; }
+.scroll-hint {
+  display: none; align-items: center; gap: .3rem;
+  font-size: .74rem; color: var(--quiet); user-select: none;
+}
+.scroll-table-shell.has-overflow .scroll-hint { display: inline-flex; }
+.scroll-viewport { position: relative; }
+.scroll-viewport::before, .scroll-viewport::after {
+  content: ""; position: absolute; top: 2px; bottom: 1px; width: 2.1rem;
+  pointer-events: none; z-index: 4; opacity: 0; transition: opacity .18s ease;
+}
+.scroll-viewport::before {
+  left: 0; background: linear-gradient(90deg, rgba(251,253,249,.9), rgba(251,253,249,0));
+}
+.scroll-viewport::after {
+  right: 0; background: linear-gradient(270deg, rgba(251,253,249,.96), rgba(251,253,249,0));
+}
+.scroll-table-shell.can-scroll-right .scroll-viewport::after { opacity: 1; }
+.table-frame.drag-scroll {
+  margin: 0; overflow-x: auto; cursor: grab;
+  scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+}
+.table-frame.drag-scroll.is-dragging { cursor: grabbing; user-select: none; }
+.lb-table, .eff-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+}
+.lb-table { font-size: .86rem; }
+.eff-table { font-size: .835rem; }
+.lb-table th, .lb-table td { padding: .62rem .6rem; vertical-align: middle; }
+.eff-table th, .eff-table td { padding: .62rem .58rem; vertical-align: middle; }
+.lb-table tbody tr:not(:last-child) > th,
+.lb-table tbody tr:not(:last-child) > td,
+.eff-table tbody tr:not(:last-child) > th,
+.eff-table tbody tr:not(:last-child) > td {
+  border-bottom: 1px solid var(--rule);
+}
+.lb-table thead th, .eff-table thead th {
+  font-size: .77rem; line-height: 1.32; letter-spacing: .01em; vertical-align: bottom;
+}
+.eff-table thead th { white-space: nowrap; }
+.lb-table .col-model, .eff-table .col-model {
+  text-align: left; vertical-align: middle; line-height: 1.3;
+  padding-left: .8rem; padding-right: .72rem;
+  background: var(--paper);
+  border-right: 1px solid #e3ece4;
+}
+.lb-table .col-model { width: 12.6rem; }
+.eff-table .col-model { width: 11.8rem; }
+.lb-table thead .col-model, .eff-table thead .col-model { background: #edf4eb; vertical-align: bottom; }
+.lb-table tbody tr:hover td, .lb-table tbody tr:hover th.col-model,
+.eff-table tbody tr:hover td, .eff-table tbody tr:hover th.col-model { background: #f4faf4; }
+.lb-table tbody tr.top-row td, .lb-table tbody tr.top-row th.col-model { background: #ecf6ed; }
+.sort-hint { font-size: .74rem; color: var(--quiet); }
+.sort-btn {
+  display: inline-flex; align-items: flex-end; justify-content: flex-end; gap: .26rem;
+  width: 100%; padding: 0; border: 0; background: transparent;
+  color: inherit; font: inherit; text-align: right; cursor: pointer;
+  transition: color .14s ease;
+}
+.sort-btn:hover { color: var(--accent); }
+.sort-btn[aria-pressed="true"] { color: var(--accent); font-weight: 680; }
+.sort-icon {
+  display: inline-block; width: .75rem; text-align: center; flex: none;
+  font-size: .72rem; line-height: 1.25; opacity: .36;
+  transition: opacity .14s ease, color .14s ease;
+}
+.sort-btn:hover .sort-icon { opacity: .78; }
+.sort-btn[aria-pressed="true"] .sort-icon { opacity: 1; color: var(--accent); }
+.lb-table td.is-sorted-col { background-image: linear-gradient(rgba(22, 103, 73, .035), rgba(22, 103, 73, .035)); }
+.model-name { display: block; color: var(--ink); font-weight: 640; font-size: .85rem; line-height: 1.28; white-space: nowrap; }
+.model-meta {
+  display: flex; align-items: center; gap: .28rem; margin-top: .2rem;
+  font-size: .71rem; line-height: 1.2; color: var(--quiet); white-space: nowrap;
+}
+.meta-sep { opacity: .5; }
+.meta-effort {
+  display: inline-block; padding: .04rem .32rem; border-radius: 3px;
+  font: 580 .65rem/1.3 var(--mono);
+  background: #eef3ee; color: #3d5447; border: 1px solid #d7e2d8;
+}
+.meta-effort.effort-peak { background: #e3f2e7; color: var(--accent); border-color: #b4d7bf; }
+.best-val { font-weight: 700; color: var(--accent); }
+.lb-bar-cell { display: inline-flex; align-items: center; justify-content: flex-end; gap: .5rem; }
+.lb-val { display: inline-block; min-width: 3.55rem; text-align: right; font-variant-numeric: tabular-nums; }
+.lb-track { width: 3.6rem; height: .44rem; background: #e3ece4; border-radius: 999px; overflow: hidden; flex: none; }
+.lb-fill { display: block; height: 100%; background: #74a388; border-radius: 999px; }
+.top-row .lb-fill { background: var(--accent); }
+.pass-fail-split { display: inline-flex; align-items: baseline; gap: .25rem; }
+.pf-pass { color: var(--accent); font-weight: 600; }
+.pf-sep { color: #9ab0a1; }
+.pf-fail { color: #8c441c; font-weight: 560; }
+.table-note { margin: .45rem 0 1.45rem; font-size: .79rem; line-height: 1.6; color: var(--quiet); }
+
+/* Interactive Pareto Scatter Plot Card */
+.pareto-card {
+  margin: 1.15rem 0 1.55rem; padding: 1.2rem 1.3rem 1.05rem;
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+}
+.pareto-head {
+  display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .75rem;
+  margin-bottom: .7rem;
+}
+.pareto-title strong { display: block; color: var(--ink); font-size: .95rem; font-weight: 650; line-height: 1.35; }
+.pareto-title span { display: block; margin-top: .14rem; color: var(--quiet); font-size: .78rem; line-height: 1.35; }
+.metric-tabs {
+  display: inline-flex; padding: .18rem; border-radius: 6px;
+  background: #f1f6f1; border: 1px solid var(--rule); gap: .16rem;
+}
+.metric-tab {
+  padding: .28rem .66rem; border: 0; border-radius: 4px; background: transparent;
+  color: var(--quiet); font-size: .77rem; font-weight: 560; line-height: 1.3;
+  transition: background-color .14s ease, color .14s ease;
+}
+.metric-tab:hover { color: var(--ink); }
+.metric-tab.is-active { background: #fff; color: var(--accent); font-weight: 640; box-shadow: 0 1px 2px rgba(25,45,37,.08); }
+.pareto-stage { position: relative; }
+.pareto-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pareto-svg text { font-family: var(--sans); }
+.pareto-svg .pt-label {
+  paint-order: stroke;
+  stroke: #fbfdf9;
+  stroke-width: 3.4px;
+  stroke-linejoin: round;
+  transition: opacity .14s ease;
+}
+.pareto-svg .pt-guide { opacity: 0; transition: opacity .12s ease; pointer-events: none; }
+.pareto-svg.is-hovering .pt-guide.is-visible { opacity: 1; }
+.pareto-point { cursor: pointer; transition: opacity .14s ease; }
+.pareto-point:focus { outline: none; }
+.pareto-svg.is-hovering .pareto-point { opacity: .28; }
+.pareto-svg.is-hovering .pareto-point.is-active { opacity: 1; }
+.pareto-point .pt-mark { transition: transform .14s ease, stroke-width .14s ease; transform-box: fill-box; transform-origin: center; }
+.pareto-point:hover .pt-mark, .pareto-point:focus .pt-mark, .pareto-point.is-active .pt-mark { transform: scale(1.24); stroke-width: 2.3; }
+.chart-tooltip {
+  position: absolute; z-index: 6; pointer-events: none;
+  min-width: 12.2rem; padding: .58rem .72rem;
+  background: rgba(25, 45, 37, .96); color: #f4f9f4; border-radius: 6px;
+  font-size: .76rem; line-height: 1.5; box-shadow: 0 8px 20px rgba(25,45,37,.22);
+  opacity: 0; transform: translateY(4px); transition: opacity .12s ease, transform .12s ease;
+}
+.chart-tooltip.is-visible { opacity: 1; transform: none; }
+.chart-tooltip strong { display: block; font-size: .8rem; color: #fff; margin-bottom: .15rem; }
+.chart-tooltip .tt-sub { display: block; color: #b9d3c3; font-size: .71rem; margin-bottom: .32rem; }
+.chart-tooltip .tt-grid { display: grid; grid-template-columns: auto 1fr; gap: .08rem .65rem; font-variant-numeric: tabular-nums; }
+.chart-tooltip .tt-grid span:nth-child(odd) { color: #b9d3c3; }
+.chart-tooltip .tt-grid span:nth-child(even) { text-align: right; font-weight: 600; color: #fff; }
+.pareto-legend {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem;
+  margin-top: .35rem; font-size: .75rem; color: var(--quiet);
+}
+.pareto-legend-items { display: inline-flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.leg-dot { display: inline-block; width: .58rem; height: .58rem; vertical-align: -.08em; margin-right: .36rem; }
+.leg-dot.leg-claude { border-radius: 50%; background: var(--accent); }
+.leg-dot.leg-codex { width: .5rem; height: .5rem; border-radius: 1.5px; background: var(--warm); transform: rotate(45deg); vertical-align: -.04em; margin-right: .42rem; }
+
+/* 6.4 Interactive Debugging Heatmap */
+.heatmap-card {
+  margin: 1.25rem 0 1.65rem; padding: 1.12rem 1.05rem 1.05rem;
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+}
+.hm-head {
+  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: .7rem 1rem;
+  margin-bottom: .88rem;
+}
+.hm-title strong { display: block; color: var(--ink); font-size: .95rem; font-weight: 650; line-height: 1.35; }
+.hm-title span { display: block; margin-top: .12rem; color: var(--quiet); font-size: .77rem; line-height: 1.38; }
+.hm-scale {
+  display: inline-flex; align-items: center; gap: .42rem;
+  font-size: .71rem; color: var(--quiet); font-variant-numeric: tabular-nums;
+}
+.hm-scale-bar {
+  width: 6.8rem; height: .5rem; border-radius: 999px;
+  background: linear-gradient(90deg, #f7efea 0%, #e4efe6 20%, #b7dcc2 40%, #63ad82 60%, #247a52 80%, #0d4d35 100%);
+  border: 1px solid rgba(25, 45, 37, .12);
+}
+.hm-stage { position: relative; }
+.hm-scroll { overflow: visible; padding: .1rem 0 .25rem; }
+.hm-grid {
+  display: grid; width: 100%;
+  grid-template-columns: fit-content(11rem) repeat(10, minmax(0, 1fr)) 4px minmax(2.85rem, 3.25rem);
+  gap: 3px; align-items: stretch;
+}
+.hm-corner {
+  display: flex; align-items: flex-end; padding: 0 .3rem .34rem .25rem;
+  font-size: .69rem; font-weight: 620; color: var(--quiet); letter-spacing: .04em; text-transform: uppercase;
+}
+.hm-col-head {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  padding: .24rem .08rem .32rem; border-radius: 5px; text-align: center;
+  color: var(--ink); font-size: .66rem; font-weight: 600; line-height: 1.18;
+  overflow-wrap: normal; word-break: keep-all;
+  transition: background-color .14s ease, color .14s ease;
+}
+.hm-col-head small { display: block; margin-top: .1rem; font-size: .61rem; font-weight: 500; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.hm-col-head.hm-col-overall { color: var(--accent); background: #f2f8f3; }
+.hm-col-head.is-hot { background: #e3f2e7; color: var(--accent); }
+.hm-col-head.is-hot small { color: var(--accent); }
+.hm-row-label {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .12rem;
+  padding: .22rem .4rem .22rem .34rem; border-radius: 5px;
+  background: #fbfdf9;
+  transition: background-color .14s ease, color .14s ease;
+}
+.hm-row-label.is-hot { background: #e7f4ea; }
+.hm-row-name { max-width: 100%; color: var(--ink); font-size: .74rem; font-weight: 630; line-height: 1.18; overflow-wrap: anywhere; }
+.hm-row-label.is-hot .hm-row-name { color: var(--accent); }
+.hm-row-eff {
+  padding: .02rem .26rem; border-radius: 3px; flex: none;
+  font: 560 .6rem/1.28 var(--mono);
+  background: #eef3ee; color: #3d5447; border: 1px solid #d7e2d8;
+}
+.hm-row-eff.is-peak { background: #e3f2e7; color: var(--accent); border-color: #b4d7bf; }
+.hm-cell {
+  position: relative; min-height: 2.4rem; border: 0; border-radius: 5px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  font: 640 .73rem/1 var(--sans); font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform .16s cubic-bezier(.22,1,.36,1), box-shadow .16s ease, opacity .14s ease;
+}
+.hm-cell.hm-overall-cell { font-size: .71rem; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(22, 103, 73, .22); }
+.hm-grid.is-hovering .hm-cell { opacity: .66; }
+.hm-grid.is-hovering .hm-cell.is-cross { opacity: .94; }
+.hm-grid.is-hovering .hm-cell.is-active {
+  opacity: 1; z-index: 5;
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 7px 16px rgba(18, 62, 43, .26), 0 0 0 2px #fff, 0 0 0 3.5px var(--accent);
+}
+.hm-cell:focus-visible { outline: none; }
+.hm-divider { grid-column: 1 / -1; height: 1px; background: var(--rule); margin: .2rem 0; }
+.hm-avg-label {
+  display: flex; align-items: center; padding: .2rem .38rem .2rem .34rem;
+  font-size: .71rem; font-weight: 620; color: var(--quiet);
+  background: #fff;
+}
+.hm-avg-cell {
+  height: 1.88rem; border: 1px solid #e2ebe3; border-radius: 5px; background: #f6faf6;
+  display: flex; align-items: center; justify-content: center; padding: 0;
+  font: 600 .68rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--ink);
+  cursor: pointer; transition: background-color .14s ease, border-color .14s ease, transform .14s ease;
+}
+.hm-avg-cell:hover, .hm-avg-cell:focus-visible {
+  background: #e7f4ea; border-color: var(--accent); color: var(--accent);
+  transform: translateY(-1px); outline: none;
+}
+.hm-avg-cell.hm-overall-avg { background: #eaf4ec; border-color: #bfd8c6; color: var(--accent); font-weight: 700; }
+.hm-tooltip {
+  position: absolute; z-index: 12; pointer-events: none;
+  min-width: 13.8rem; max-width: 16.5rem; padding: .65rem .78rem;
+  background: rgba(25, 45, 37, .96); color: #f4f9f4; border-radius: 7px;
+  font-size: .76rem; line-height: 1.48; box-shadow: 0 10px 24px rgba(18, 45, 34, .26);
+  opacity: 0; transform: translateY(4px); transition: opacity .12s ease, transform .12s ease;
+}
+.hm-tooltip.is-visible { opacity: 1; transform: none; }
+.hm-tooltip strong { display: block; font-size: .81rem; color: #fff; }
+.hm-tooltip .hm-tt-sub { display: block; color: #b9d3c3; font-size: .71rem; margin: .08rem 0 .38rem; }
+.hm-tooltip .hm-tt-grid { display: grid; grid-template-columns: auto 1fr; gap: .12rem .75rem; font-variant-numeric: tabular-nums; }
+.hm-tooltip .hm-tt-grid span:nth-child(odd) { color: #b9d3c3; }
+.hm-tooltip .hm-tt-grid span:nth-child(even) { text-align: right; font-weight: 620; color: #fff; }
+.hm-tt-pos { color: #8ee4b5 !important; }
+.hm-tt-neg { color: #f4b792 !important; }
+.hm-takeaway {
+  margin-top: .85rem; padding: .62rem .85rem; border-radius: 6px;
+  background: #f4f9f4; border-left: 3px solid var(--accent);
+  font-size: .84rem; line-height: 1.58; color: var(--text);
+}
+.hm-takeaway strong { color: var(--ink); }
+
+/* 6.4 Interactive 5-Case Failure Trajectory Explorer */
+.cases-explorer { margin: 1.55rem 0 1.65rem; }
+.cases-bar {
+  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: .6rem 1rem;
+  margin-bottom: .75rem;
+}
+.cases-bar-title strong { display: block; color: var(--ink); font-size: .95rem; font-weight: 650; line-height: 1.35; }
+.cases-bar-title span { display: block; margin-top: .1rem; color: var(--quiet); font-size: .78rem; line-height: 1.38; }
+.cases-mode-tabs {
+  display: inline-flex; padding: .18rem; border-radius: 6px;
+  background: #f1f6f1; border: 1px solid var(--rule); gap: .16rem;
+}
+.cases-mode-btn {
+  padding: .24rem .62rem; border: 0; border-radius: 4px; background: transparent;
+  color: var(--quiet); font-size: .75rem; font-weight: 560; line-height: 1.3;
+  transition: background-color .14s ease, color .14s ease;
+}
+.cases-mode-btn:hover { color: var(--ink); }
+.cases-mode-btn.is-active { background: #fff; color: var(--accent); font-weight: 640; box-shadow: 0 1px 2px rgba(25,45,37,.08); }
+.case-tabs {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem;
+  margin-bottom: .85rem;
+}
+.case-tab {
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: .36rem;
+  padding: .62rem .68rem; border-radius: 7px; text-align: left;
+  background: #f6faf6; border: 1px solid var(--rule); border-top: 2.5px solid transparent;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.case-tab:hover { background: #fff; border-color: #b7ccbc; transform: translateY(-1px); }
+.case-tab.is-active {
+  background: #fff; border-color: #b9d2c0; border-top-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(25, 45, 37, .07);
+}
+.case-cat-pill {
+  display: inline-block; padding: .06rem .38rem; border-radius: 3px;
+  font: 620 .64rem/1.35 var(--sans); letter-spacing: .03em; text-transform: uppercase;
+}
+.cat-dbg { background: #e3f2e7; color: #166749; }
+.cat-fm { background: #f8ece3; color: #9c4d21; }
+.cat-tpl { background: #e8f0f6; color: #2b5478; }
+.case-tab-title { color: var(--ink); font-size: .78rem; font-weight: 640; line-height: 1.3; }
+.case-tab-meta { color: var(--quiet); font-size: .69rem; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.cases-explorer.is-all .case-tabs { display: none; }
+.case-panels { display: flex; flex-direction: column; gap: 1rem; }
+.case-panel {
+  display: none; padding: 1.15rem 1.25rem 1.1rem;
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+}
+.case-panel.is-active, .cases-explorer.is-all .case-panel { display: block; animation: caseFade .18s ease; }
+@keyframes caseFade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.case-panel-head {
+  display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .6rem 1rem;
+  padding-bottom: .82rem; border-bottom: 1px solid #e6eee7;
+}
+.case-panel-title-wrap { display: flex; flex-direction: column; gap: .26rem; }
+.case-panel-kicker { display: flex; align-items: center; flex-wrap: wrap; gap: .42rem; font-size: .75rem; color: var(--quiet); }
+.case-panel-title { color: var(--ink); font: 650 1.02rem/1.35 var(--serif); margin: 0; }
+.case-stats { display: flex; flex-wrap: wrap; gap: .4rem; }
+.case-stat {
+  padding: .2rem .52rem; border-radius: 5px; background: #f4f8f4; border: 1px solid #dce6dd;
+  font-size: .73rem; line-height: 1.35; color: var(--quiet); font-variant-numeric: tabular-nums;
+}
+.case-stat strong { color: var(--ink); font-weight: 650; }
+.case-stat.stat-warn { background: #fdf5ef; border-color: #ebd0bc; color: #8c441c; }
+.case-stat.stat-warn strong { color: #8c441c; }
+.traj-steps {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem;
+  margin: .9rem 0;
+}
+.traj-step {
+  padding: .68rem .78rem; border-radius: 6px;
+  background: #f8fbf8; border: 1px solid #e3ece4;
+  font-size: .81rem; line-height: 1.54; color: var(--text);
+}
+.traj-step.step-miss { background: #fdf6f0; border-color: #ecd3c1; }
+.traj-step-tag {
+  display: flex; align-items: center; justify-content: space-between; gap: .35rem;
+  margin-bottom: .28rem; font-size: .7rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--accent);
+}
+.traj-step.step-miss .traj-step-tag { color: #9c4d21; }
+.traj-step-num { font-family: var(--mono); font-weight: 560; color: var(--quiet); text-transform: none; letter-spacing: 0; }
+.case-evidence {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem;
+  margin-bottom: .85rem;
+}
+.ev-box {
+  padding: .62rem .75rem; border-radius: 6px; border: 1px solid #e3ece4; background: #fbfdf9;
+  font-size: .79rem; line-height: 1.52;
+}
+.ev-box.ev-fail { background: #fff9f5; border-color: #edd5c4; }
+.ev-box.ev-pass { background: #f4faf5; border-color: #c8dfce; }
+.ev-label {
+  display: block; margin-bottom: .3rem; font-size: .68rem; font-weight: 680;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.ev-fail .ev-label { color: #9c4d21; }
+.ev-pass .ev-label { color: var(--accent); }
+.ev-lines { display: flex; flex-direction: column; gap: .24rem; font-family: var(--mono); font-size: .73rem; line-height: 1.45; }
+.ev-fail .ev-lines { color: #8c441c; }
+.ev-pass .ev-lines { color: #166749; }
+.ev-note { margin-top: .32rem; font-size: .77rem; color: var(--text); font-family: var(--sans); }
+.case-insight {
+  padding: .62rem .82rem; border-radius: 6px;
+  background: #f4f9f4; border-left: 3px solid var(--accent);
+  font-size: .83rem; line-height: 1.58; color: var(--text);
+}
+.case-insight strong { color: var(--ink); }
+.cases-nav {
+  display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+  margin-top: .75rem; font-size: .78rem; color: var(--quiet);
+}
+.cases-explorer.is-all .cases-nav { display: none; }
+.cases-nav-btns { display: inline-flex; gap: .4rem; }
+.cases-nav-btn {
+  padding: .28rem .68rem; border-radius: 5px;
+  background: #fff; border: 1px solid var(--rule); color: var(--ink);
+  font-size: .76rem; font-weight: 560; transition: background-color .14s ease, border-color .14s ease;
+}
+.cases-nav-btn:hover { background: #f2f8f3; border-color: #acc6b4; color: var(--accent); }
+
+.page-footer { padding: 1.1rem max(4.5%, calc((100% - 82rem)/2)) 1.6rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 1rem; align-items: center; color: var(--quiet); font-size: .85rem; }
+@media (max-width: 1170px) {
+  .read-layout { width: 90%; grid-template-columns: 14.25rem minmax(0,1fr); column-gap: 2.25rem; }
+}
+@media (max-width: 850px) {
+  :root { --header-height: 3.7rem; }
+  .header-inner { width: 92%; gap: .9rem; }
+  .site-links { margin-left: auto; }
+  .read-layout { display: block; width: min(91%,44rem); }
+  .report-sidebar { position: static; width: 100%; max-width: none; max-height: none; margin-bottom: 2rem; }
+  .js #menu-toggle, .js .drawer-close { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; height: 2.5rem; background: none; border: 1px solid var(--rule); border-radius: .3rem; font-size: 1.15rem; }
+  .js #menu-toggle { order: -1; flex: none; }
+  .menu-icon { width: .96rem; height: .7rem; border-block: 1.5px solid; position: relative; }
+  .menu-icon::before { content:""; position:absolute; left:0; right:0; top:42%; border-top:1.5px solid; }
+  .js .report-sidebar { position: fixed; z-index: 25; inset: 0 auto 0 0; width: min(19.5rem,86vw); max-width: none; max-height: none; margin: 0; padding: 1.3rem; background: var(--paper); visibility: hidden; transform: translateX(-101%); }
+  .js .drawer-open .report-sidebar { visibility: visible; transform: none; }
+  .drawer-open { overflow: hidden; }
+  .drawer-open .menu-shade { display: block; position: fixed; inset: 0; z-index: 20; background: #192d2466; }
+  .drawer-open .toc-link { padding-block: .52rem; }
+  .drawer-open .toc-sublink { padding-block: .44rem; }
+}
+@media (max-width: 720px) {
+  .cm-head-label, .cm-head { display: none; }
+  .cm-grid { display: flex; flex-direction: column; gap: .9rem; }
+  .cm-row { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; }
+  .cm-dim { padding: .7rem .9rem; border-top: 0; border-bottom: 1px solid var(--rule); background: #f4f8f4; }
+  .cm-cell { border-inline: 0; border-radius: 0 !important; }
+  .cm-cell:last-child { border-bottom: 0; }
+  .cm-cell::before { content: attr(data-col); display: block; font-size: .7rem; font-weight: 650; text-transform: uppercase; letter-spacing: .07em; }
+  .cm-orig::before { color: var(--warm); }
+  .cm-ver::before { color: var(--accent); }
+  .funnel-flow { grid-template-columns: 1fr; gap: .45rem; }
+  .funnel-drop { flex-direction: row; justify-content: center; gap: .4rem; padding-block: .1rem; }
+  .ret-row { grid-template-columns: 1fr auto; row-gap: .28rem; }
+  .ret-bar-wrap { grid-column: 1 / -1; order: 3; }
+  .spec-row { grid-template-columns: 1fr; row-gap: .22rem; }
+  .hm-scroll { overflow-x: auto; scrollbar-width: thin; }
+  .hm-grid { min-width: 41rem; }
+  .case-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .traj-steps, .case-evidence { grid-template-columns: 1fr; }
+}
+@media (max-width: 580px) {
+  :root { --header-height: 5.6rem; }
+  .header-inner { display: grid; grid-template-columns: auto 1fr; gap: 0 .7rem; padding: .3rem 0 .4rem; }
+  .wordmark { font-size: 1.1rem; }
+  .site-links { grid-column: 1 / -1; justify-self: start; margin: 0; gap: 1.25rem; }
+  .site-links a { font-size: .78rem; padding-block: .2rem; }
+  .frontispiece { padding-block: 2.8rem 2.6rem; }
+  .frontispiece h1 { font-size: clamp(2rem,8.2vw,3.2rem); }
+  .read-layout { width: calc(100% - 2.2rem); padding-top: 2rem; }
+  table { font-size: .84rem; } th, td { padding: .55rem .42rem; }
+  .mini-track { display: none; }
+  .bar-cell { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .toc-subwrap { transition: none; }
+}
+@media print {
+  .site-header,.report-sidebar,.menu-shade,.page-footer,.skip { display: none !important; }
+  .read-layout,.report { display: block; width: 100%; max-width: none; }
+  .frontispiece { background: white; padding: 1rem 0; }
+  body { background: white; }
+  .opening h2,.chapter h2,.chapter h3 { break-after: avoid; }
+  .table-frame,.funnel-card,.spec-card,.compare-matrix,.pareto-card,.heatmap-card,.case-panel { break-inside: avoid; }
+  .case-panel { display: block !important; margin-bottom: .9rem; }
+  .case-tabs,.cases-nav,.cases-mode-tabs { display: none !important; }
+}
+  </style>
+  <link rel="stylesheet" href="/blog/report.css">
+  <link rel="stylesheet" href="/blog/spreadsheetbench-2-verified/results.css?v=56b41498">
+  <link rel="stylesheet" href="/blog/spreadsheetbench-2-verified/before-after.css?v=7786b988">
+  <link rel="stylesheet" href="/blog/spreadsheetbench-2-verified/efficiency.css?v=7c728dcb">
+  <link rel="stylesheet" href="/blog/spreadsheetbench-2-verified/error-analysis.css?v=d47df191">
+</head>
+
+<body>
+  <a class="skip" href="#overview">Skip to article</a>
+  <div class="site-header">
+    <!-- site-header -->
+<header class="spb-header">
+  <div class="spb-bar">
+    <a class="spb-brand" href="/"><img src="/static/site/mark.svg" alt="" width="32" height="32">SpreadsheetBench</a>
+    <nav class="spb-nav" aria-label="Main navigation">
+      <a href="/">Overview</a>
+      <a href="/leaderboard/?dataset=v2-verified">Leaderboard</a>
+      <a href="/v1/">Version 1</a>
+      <a href="/v2/">Version 2</a>
+      <a href="/blog/" aria-current="location">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<script src="/static/site/navigation.js?v=8ae5ae07" defer></script>
+<!-- /site-header -->
+    <div class="report-tools">
+      <div class="report-tools-inner">
+        <nav class="report-crumbs" aria-label="Breadcrumb">
+          <a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Introducing SpreadsheetBench 2 Verified</span>
+        </nav>
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="report-sidebar" aria-label="Open table of contents"><span class="menu-icon" aria-hidden="true"></span>Contents</button>
+      </div>
+    </div>
+  </div>
+  <main>
+    <header class="frontispiece" id="top">
+      <h1>Introducing <span class="benchmark-name">SpreadsheetBench 2</span> <em>Verified</em></h1>
+      <div class="report-meta">
+        <p class="org-byline">
+          <span><img src="/static/organization-icons/renmin-university.png" width="24" height="24" alt="">Renmin University of China</span>
+          <span><img src="/static/organization-icons/ant-group.svg" width="24" height="24" alt="">LingAF, Ant Group</span>
+          <span><img src="/static/organization-icons/aptura-ai.svg" width="24" height="24" alt="">Aptura AI</span>
+        </p>
+        <time datetime="2026-12-03">December 3, 2026</time>
+      </div>
+      <div class="report-resources" aria-label="Release resources">
+        <a href="#top"><img src="/static/site/paper-ink.svg" width="16" height="16" alt="">Blog</a>
+        <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOSIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDk1IDg4IiBmaWxsPSJub25lIj4KCTxwYXRoIGZpbGw9IiNGRkQyMUUiIGQ9Ik00Ny4yMSA3Ni41YTM0Ljc1IDM0Ljc1IDAgMSAwIDAtNjkuNSAzNC43NSAzNC43NSAwIDAgMCAwIDY5LjVaIiAvPgoJPHBhdGgKCQlmaWxsPSIjRkY5RDBCIgoJCWQ9Ik04MS45NiA0MS43NWEzNC43NSAzNC43NSAwIDEgMC02OS41IDAgMzQuNzUgMzQuNzUgMCAwIDAgNjkuNSAwWm0tNzMuNSAwYTM4Ljc1IDM4Ljc1IDAgMSAxIDc3LjUgMCAzOC43NSAzOC43NSAwIDAgMS03Ny41IDBaIgoJLz4KCTxwYXRoCgkJZmlsbD0iIzNBM0I0NSIKCQlkPSJNNTguNSAzMi4zYzEuMjguNDQgMS43OCAzLjA2IDMuMDcgMi4zOGE1IDUgMCAxIDAtNi43Ni0yLjA3Yy42MSAxLjE1IDIuNTUtLjcyIDMuNy0uMzJaTTM0Ljk1IDMyLjNjLTEuMjguNDQtMS43OSAzLjA2LTMuMDcgMi4zOGE1IDUgMCAxIDEgNi43Ni0yLjA3Yy0uNjEgMS4xNS0yLjU2LS43Mi0zLjctLjMyWiIKCS8+Cgk8cGF0aAoJCWZpbGw9IiNGRjMyM0QiCgkJZD0iTTQ2Ljk2IDU2LjI5YzkuODMgMCAxMy04Ljc2IDEzLTEzLjI2IDAtMi4zNC0xLjU3LTEuNi00LjA5LS4zNi0yLjMzIDEuMTUtNS40NiAyLjc0LTguOSAyLjc0LTcuMTkgMC0xMy02Ljg4LTEzLTIuMzhzMy4xNiAxMy4yNiAxMyAxMy4yNloiCgkvPgoJPHBhdGgKCQlmaWxsPSIjM0EzQjQ1IgoJCWZpbGwtcnVsZT0iZXZlbm9kZCIKCQlkPSJNMzkuNDMgNTRhOC43IDguNyAwIDAgMSA1LjMtNC40OWMuNC0uMTIuODEuNTcgMS4yNCAxLjI4LjQuNjguODIgMS4zNyAxLjI0IDEuMzcuNDUgMCAuOS0uNjggMS4zMy0xLjM1LjQ1LS43Ljg5LTEuMzggMS4zMi0xLjI1YTguNjEgOC42MSAwIDAgMSA1IDQuMTdjMy43My0yLjk0IDUuMS03Ljc0IDUuMS0xMC43IDAtMi4zNC0xLjU3LTEuNi00LjA5LS4zNmwtLjE0LjA3Yy0yLjMxIDEuMTUtNS4zOSAyLjY3LTguNzcgMi42N3MtNi40NS0xLjUyLTguNzctMi42N2MtMi42LTEuMjktNC4yMy0yLjEtNC4yMy4yOSAwIDMuMDUgMS40NiA4LjA2IDUuNDcgMTAuOTdaIgoJCWNsaXAtcnVsZT0iZXZlbm9kZCIKCS8+Cgk8cGF0aAoJCWZpbGw9IiNGRjlEMEIiCgkJZD0iTTcwLjcxIDM3YTMuMjUgMy4yNSAwIDEgMCAwLTYuNSAzLjI1IDMuMjUgMCAwIDAgMCA2LjVaTTI0LjIxIDM3YTMuMjUgMy4yNSAwIDEgMCAwLTYuNSAzLjI1IDMuMjUgMCAwIDAgMCA2LjVaTTE3LjUyIDQ4Yy0xLjYyIDAtMy4wNi42Ni00LjA3IDEuODdhNS45NyA1Ljk3IDAgMCAwLTEuMzMgMy43NiA3LjEgNy4xIDAgMCAwLTEuOTQtLjNjLTEuNTUgMC0yLjk1LjU5LTMuOTQgMS42NmE1LjggNS44IDAgMCAwLS44IDcgNS4zIDUuMyAwIDAgMC0xLjc5IDIuODJjLS4yNC45LS40OCAyLjguOCA0Ljc0YTUuMjIgNS4yMiAwIDAgMC0uMzcgNS4wMmMxLjAyIDIuMzIgMy41NyA0LjE0IDguNTIgNi4xIDMuMDcgMS4yMiA1Ljg5IDIgNS45MSAyLjAxYTQ0LjMzIDQ0LjMzIDAgMCAwIDEwLjkzIDEuNmM1Ljg2IDAgMTAuMDUtMS44IDEyLjQ2LTUuMzQgMy44OC01LjY5IDMuMzMtMTAuOS0xLjctMTUuOTItMi43Ny0yLjc4LTQuNjItNi44Ny01LTcuNzctLjc4LTIuNjYtMi44NC01LjYyLTYuMjUtNS42MmE1LjcgNS43IDAgMCAwLTQuNiAyLjQ2Yy0xLTEuMjYtMS45OC0yLjI1LTIuODYtMi44MkE3LjQgNy40IDAgMCAwIDE3LjUyIDQ4Wm0wIDRjLjUxIDAgMS4xNC4yMiAxLjgyLjY1IDIuMTQgMS4zNiA2LjI1IDguNDMgNy43NiAxMS4xOC41LjkyIDEuMzcgMS4zMSAyLjE0IDEuMzEgMS41NSAwIDIuNzUtMS41My4xNS0zLjQ4LTMuOTItMi45My0yLjU1LTcuNzItLjY4LTguMDEuMDgtLjAyLjE3LS4wMi4yNC0uMDIgMS43IDAgMi40NSAyLjkzIDIuNDUgMi45M3MyLjIgNS41MiA1Ljk4IDkuM2MzLjc3IDMuNzcgMy45NyA2LjggMS4yMiAxMC44My0xLjg4IDIuNzUtNS40NyAzLjU4LTkuMTYgMy41OC0zLjgxIDAtNy43My0uOS05LjkyLTEuNDYtLjExLS4wMy0xMy40NS0zLjgtMTEuNzYtNyAuMjgtLjU0Ljc1LS43NiAxLjM0LS43NiAyLjM4IDAgNi43IDMuNTQgOC41NyAzLjU0LjQxIDAgLjctLjE3LjgzLS42Ljc5LTIuODUtMTIuMDYtNC4wNS0xMC45OC04LjE3LjItLjczLjcxLTEuMDIgMS40NC0xLjAyIDMuMTQgMCAxMC4yIDUuNTMgMTEuNjggNS41My4xMSAwIC4yLS4wMy4yNC0uMS43NC0xLjIuMzMtMi4wNC00LjktNS4yLTUuMjEtMy4xNi04Ljg4LTUuMDYtNi44LTcuMzMuMjQtLjI2LjU4LS4zOCAxLS4zOCAzLjE3IDAgMTAuNjYgNi44MiAxMC42NiA2LjgyczIuMDIgMi4xIDMuMjUgMi4xYy4yOCAwIC41Mi0uMS42OC0uMzguODYtMS40Ni04LjA2LTguMjItOC41Ni0xMS4wMS0uMzQtMS45LjI0LTIuODUgMS4zMS0yLjg1WiIKCS8+Cgk8cGF0aAoJCWZpbGw9IiNGRkQyMUUiCgkJZD0iTTM4LjYgNzYuNjljMi43NS00LjA0IDIuNTUtNy4wNy0xLjIyLTEwLjg0LTMuNzgtMy43Ny01Ljk4LTkuMy01Ljk4LTkuM3MtLjgyLTMuMi0yLjY5LTIuOWMtMS44Ny4zLTMuMjQgNS4wOC42OCA4LjAxIDMuOTEgMi45My0uNzggNC45Mi0yLjI5IDIuMTctMS41LTIuNzUtNS42Mi05LjgyLTcuNzYtMTEuMTgtMi4xMy0xLjM1LTMuNjMtLjYtMy4xMyAyLjIuNSAyLjc5IDkuNDMgOS41NSA4LjU2IDExLS44NyAxLjQ3LTMuOTMtMS43MS0zLjkzLTEuNzFzLTkuNTctOC43MS0xMS42Ni02LjQ0Yy0yLjA4IDIuMjcgMS41OSA0LjE3IDYuOCA3LjMzIDUuMjMgMy4xNiA1LjY0IDQgNC45IDUuMi0uNzUgMS4yLTEyLjI4LTguNTMtMTMuMzYtNC40LTEuMDggNC4xMSAxMS43NyA1LjMgMTAuOTggOC4xNS0uOCAyLjg1LTkuMDYtNS4zOC0xMC43NC0yLjE4LTEuNyAzLjIxIDExLjY1IDYuOTggMTEuNzYgNy4wMSA0LjMgMS4xMiAxNS4yNSAzLjQ5IDE5LjA4LTIuMTJaIgoJLz4KCTxwYXRoCgkJZmlsbD0iI0ZGOUQwQiIKCQlkPSJNNzcuNCA0OGMxLjYyIDAgMy4wNy42NiA0LjA3IDEuODdhNS45NyA1Ljk3IDAgMCAxIDEuMzMgMy43NiA3LjEgNy4xIDAgMCAxIDEuOTUtLjNjMS41NSAwIDIuOTUuNTkgMy45NCAxLjY2YTUuOCA1LjggMCAwIDEgLjggNyA1LjMgNS4zIDAgMCAxIDEuNzggMi44MmMuMjQuOS40OCAyLjgtLjggNC43NGE1LjIyIDUuMjIgMCAwIDEgLjM3IDUuMDJjLTEuMDIgMi4zMi0zLjU3IDQuMTQtOC41MSA2LjEtMy4wOCAxLjIyLTUuOSAyLTUuOTIgMi4wMWE0NC4zMyA0NC4zMyAwIDAgMS0xMC45MyAxLjZjLTUuODYgMC0xMC4wNS0xLjgtMTIuNDYtNS4zNC0zLjg4LTUuNjktMy4zMy0xMC45IDEuNy0xNS45MiAyLjc4LTIuNzggNC42My02Ljg3IDUuMDEtNy43Ny43OC0yLjY2IDIuODMtNS42MiA2LjI0LTUuNjJhNS43IDUuNyAwIDAgMSA0LjYgMi40NmMxLTEuMjYgMS45OC0yLjI1IDIuODctMi44MkE3LjQgNy40IDAgMCAxIDc3LjQgNDhabTAgNGMtLjUxIDAtMS4xMy4yMi0xLjgyLjY1LTIuMTMgMS4zNi02LjI1IDguNDMtNy43NiAxMS4xOGEyLjQzIDIuNDMgMCAwIDEtMi4xNCAxLjMxYy0xLjU0IDAtMi43NS0xLjUzLS4xNC0zLjQ4IDMuOTEtMi45MyAyLjU0LTcuNzIuNjctOC4wMWExLjU0IDEuNTQgMCAwIDAtLjI0LS4wMmMtMS43IDAtMi40NSAyLjkzLTIuNDUgMi45M3MtMi4yIDUuNTItNS45NyA5LjNjLTMuNzggMy43Ny0zLjk4IDYuOC0xLjIyIDEwLjgzIDEuODcgMi43NSA1LjQ3IDMuNTggOS4xNSAzLjU4IDMuODIgMCA3LjczLS45IDkuOTMtMS40Ni4xLS4wMyAxMy40NS0zLjggMTEuNzYtNy0uMjktLjU0LS43NS0uNzYtMS4zNC0uNzYtMi4zOCAwLTYuNzEgMy41NC04LjU3IDMuNTQtLjQyIDAtLjcxLS4xNy0uODMtLjYtLjgtMi44NSAxMi4wNS00LjA1IDEwLjk3LTguMTctLjE5LS43My0uNy0xLjAyLTEuNDQtMS4wMi0zLjE0IDAtMTAuMiA1LjUzLTExLjY4IDUuNTMtLjEgMC0uMTktLjAzLS4yMy0uMS0uNzQtMS4yLS4zNC0yLjA0IDQuODgtNS4yIDUuMjMtMy4xNiA4LjktNS4wNiA2LjgtNy4zMy0uMjMtLjI2LS41Ny0uMzgtLjk4LS4zOC0zLjE4IDAtMTAuNjcgNi44Mi0xMC42NyA2Ljgycy0yLjAyIDIuMS0zLjI0IDIuMWEuNzQuNzQgMCAwIDEtLjY4LS4zOGMtLjg3LTEuNDYgOC4wNS04LjIyIDguNTUtMTEuMDEuMzQtMS45LS4yNC0yLjg1LTEuMzEtMi44NVoiCgkvPgoJPHBhdGgKCQlmaWxsPSIjRkZEMjFFIgoJCWQ9Ik01Ni4zMyA3Ni42OWMtMi43NS00LjA0LTIuNTYtNy4wNyAxLjIyLTEwLjg0IDMuNzctMy43NyA1Ljk3LTkuMyA1Ljk3LTkuM3MuODItMy4yIDIuNy0yLjljMS44Ni4zIDMuMjMgNS4wOC0uNjggOC4wMS0zLjkyIDIuOTMuNzggNC45MiAyLjI4IDIuMTcgMS41MS0yLjc1IDUuNjMtOS44MiA3Ljc2LTExLjE4IDIuMTMtMS4zNSAzLjY0LS42IDMuMTMgMi4yLS41IDIuNzktOS40MiA5LjU1LTguNTUgMTEgLjg2IDEuNDcgMy45Mi0xLjcxIDMuOTItMS43MXM5LjU4LTguNzEgMTEuNjYtNi40NGMyLjA4IDIuMjctMS41OCA0LjE3LTYuOCA3LjMzLTUuMjMgMy4xNi01LjYzIDQtNC45IDUuMi43NSAxLjIgMTIuMjgtOC41MyAxMy4zNi00LjQgMS4wOCA0LjExLTExLjc2IDUuMy0xMC45NyA4LjE1LjggMi44NSA5LjA1LTUuMzggMTAuNzQtMi4xOCAxLjY5IDMuMjEtMTEuNjUgNi45OC0xMS43NiA3LjAxLTQuMzEgMS4xMi0xNS4yNiAzLjQ5LTE5LjA4LTIuMTJaIgoJLz4KPC9zdmc+Cg==" width="19" height="18" alt="Hugging Face"> Data</a>
+        <a href="https://github.com/RUCKBReasoning/SpreadsheetBench-2"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBkPSJNNi43NjYgMTEuMzI4Yy0yLjA2My0uMjUtMy41MTYtMS43MzQtMy41MTYtMy42NTYgMC0uNzgxLjI4MS0xLjYyNS43NS0yLjE4OC0uMjAzLS41MTUtLjE3Mi0xLjYwOS4wNjMtMi4wNjIuNjI1LS4wNzggMS40NjguMjUgMS45NjguNzAzLjU5NC0uMTg3IDEuMjE5LS4yODEgMS45ODUtLjI4MS43NjUgMCAxLjM5LjA5NCAxLjk1My4yNjUuNDg0LS40MzcgMS4zNDQtLjc2NSAxLjk2OS0uNjg3LjIxOC40MjIuMjUgMS41MTUuMDQ2IDIuMDQ3LjUuNTkzLjc2NiAxLjM5Ljc2NiAyLjIwMyAwIDEuOTIyLTEuNDUzIDMuMzc1LTMuNTQ3IDMuNjQuNTMxLjM0NC44OSAxLjA5NC44OSAxLjk1NHYxLjYyNWMwIC40NjguMzkxLjczNC44Ni41NDdDMTMuNzgxIDE0LjM1OSAxNiAxMS41MyAxNiA4LjAzIDE2IDMuNjEgMTIuNDA2IDAgNy45ODQgMCAzLjU2MyAwIDAgMy42MSAwIDguMDMxYTcuODggNy44OCAwIDAgMCA1LjE3MiA3LjQyMmMuNDIyLjE1Ni44MjgtLjEyNS44MjgtLjU0N3YtMS4yNWMtLjIxOS4wOTQtLjUuMTU2LS43NS4xNTYtMS4wMzEgMC0xLjY0LS41NjItMi4wNzgtMS42MDktLjE3Mi0uNDIyLS4zNi0uNjcyLS43MTktLjcxOS0uMTg3LS4wMTUtLjI1LS4wOTMtLjI1LS4xODcgMC0uMTg4LjMxMy0uMzI4LjYyNS0uMzI4LjQ1MyAwIC44NDQuMjgxIDEuMjUuODYuMzEzLjQ1Mi42NC42NTUgMS4wMzEuNjU1cy42NDEtLjE0IDEtLjVjLjI2Ni0uMjY1LjQ3LS41LjY1Ny0uNjU2Ii8+PC9zdmc+Cg==" width="17" height="17" alt="GitHub"> Code</a>
+      </div>
+    </header>
+    <div class="menu-shade" aria-hidden="true"></div>
+    <div class="read-layout">
+      <aside id="report-sidebar" class="report-sidebar" aria-label="Table of contents">
+        <div class="toc-heading"><span id="toc-title">Contents</span><button type="button" class="drawer-close" aria-label="Close table of contents">×</button></div>
+        <nav class="section-nav" id="report-nav" aria-labelledby="toc-title">
+          <ol class="toc-list">
+            <li class="toc-group is-active-group">
+              <a class="toc-link" href="#overview" aria-current="location"><span class="toc-num">1</span><span class="toc-label">Overview</span></a>
+            </li>
+            <li class="toc-group">
+              <a class="toc-link" href="#updates"><span class="toc-num">2</span><span class="toc-label">Key updates</span></a>
+            </li>
+            <li class="toc-group">
+              <a class="toc-link" href="#issues"><span class="toc-num">3</span><span class="toc-label">Why we fixed the dataset</span></a>
+            </li>
+            <li class="toc-group">
+              <a class="toc-link" href="#revisions"><span class="toc-num">4</span><span class="toc-label">How we fixed the dataset</span></a>
+              <div class="toc-subwrap"><div class="toc-subinner"><ol class="toc-sublist">
+                <li><a class="toc-sublink" href="#revisions-visualization"><span class="toc-num">4.1</span><span class="toc-label">Removing the 24 Data Visualization tasks</span></a></li>
+                <li><a class="toc-sublink" href="#revisions-files"><span class="toc-num">4.2</span><span class="toc-label">Fixing golden and input files</span></a></li>
+                <li><a class="toc-sublink" href="#revisions-instructions"><span class="toc-num">4.3</span><span class="toc-label">Clarifying task instructions</span></a></li>
+                <li><a class="toc-sublink" href="#revisions-screening"><span class="toc-num">4.4</span><span class="toc-label">Checking validity and screening for difficulty</span></a></li>
+              </ol></div></div>
+            </li>
+            <li class="toc-group">
+              <a class="toc-link" href="#evaluation"><span class="toc-num">5</span><span class="toc-label">How we made grading reliable and hard to game</span></a>
+              <div class="toc-subwrap"><div class="toc-subinner"><ol class="toc-sublist">
+                <li><a class="toc-sublink" href="#evaluation-checks"><span class="toc-num">5.1</span><span class="toc-label">Standardizing recalculation and cell-level checks</span></a></li>
+                <li><a class="toc-sublink" href="#evaluation-validation"><span class="toc-num">5.2</span><span class="toc-label">Testing the grader with known solutions</span></a></li>
+                <li><a class="toc-sublink" href="#evaluation-safeguards"><span class="toc-num">5.3</span><span class="toc-label">Keeping the answer out of reach</span></a></li>
+              </ol></div></div>
+            </li>
+            <li class="toc-group">
+              <a class="toc-link" href="#results"><span class="toc-num">6</span><span class="toc-label">Model results and analysis</span></a>
+              <div class="toc-subwrap"><div class="toc-subinner"><ol class="toc-sublist">
+                <li><a class="toc-sublink" href="#results-leaderboard"><span class="toc-num">6.1</span><span class="toc-label">Frontier model performance</span></a></li>
+                <li><a class="toc-sublink" href="#before-after"><span class="toc-num">6.2</span><span class="toc-label">Before and after on the same tasks</span></a></li>
+                <li><a class="toc-sublink" href="#results-efficiency"><span class="toc-num">6.3</span><span class="toc-label">Step, latency, and token efficiency</span></a></li>
+                <li><a class="toc-sublink" href="#results-errors"><span class="toc-num">6.4</span><span class="toc-label">Error analysis and case studies</span></a></li>
+              </ol></div></div>
+            </li>
+            <li class="toc-group">
+              <a class="toc-link" href="#takeaways"><span class="toc-num">7</span><span class="toc-label">What SpreadsheetBench 2 Verified can tell you about your agent</span></a>
+            </li>
+          </ol>
+        </nav>
+      </aside>
+      <article class="report" aria-label="Release report">
+      <section class="opening" id="overview" tabindex="-1" aria-labelledby="overview-heading">
+        <h2 id="overview-heading"><span class="heading-num">1</span> Overview</h2>
+        <div class="chapter-content">
+<p>In June 2026, we introduced SpreadsheetBench 2 to test how well agents handle multi-step financial spreadsheet tasks. Its 321 tasks draw on real financial spreadsheets and span financial modeling, template completion, debugging, and data visualization. A single task can require an agent to trace a calculation across several worksheets before deciding which cells to edit.</p>
+
+<p>Since then, many teams have adopted SpreadsheetBench 2 as part of their model evaluations. Moonshot AI, for example, published scores in its <a href="https://arxiv.org/html/2607.24653v2">Kimi K3</a> technical report, and the Ant Ling team used the benchmark to evaluate <a href="https://developer.ant-ling.com/zh-CN/blogs/ling-3.0-flash-fin">Ling-3.0-flash-Fin</a>. As more teams ran the tasks, we heard from users about problems they had encountered with the instructions and the grader.</p>
+
+<p>To make the benchmark more reliable for the community, we partnered with Ant Group and Aptura AI on a task-by-task review. Over the course of a month, a team of about 20 people checked the instructions, input files, and golden solutions and revised the grading procedure. Some issues surfaced when we checked the instructions against the data. The instructions for <code>Debugging_04_03</code>, for example, specified the wrong fiscal year. Others surfaced during grading. A submission with the right formulas could still fail if it and the golden file had different cached values or used different recalculation settings. A third group surfaced only when we read the agents' work: input files kept traces of how they were built, such as a saved cursor on an answer cell, that let an agent find or check an answer without doing the work.</p>
+
+<p>Today we are releasing <strong>SpreadsheetBench 2 Verified</strong>, with <strong>247</strong> tasks across three categories (99 Debugging, 67 Financial Modeling, and 81 Template), after removing the 24 original Data Visualization tasks and filtering out invalid or overly easy tasks. We used the revised benchmark to re-evaluate frontier models. This report covers the issues we found in the original benchmark, how we revised the dataset, the grader and the run environment, updated model results, and what the verified benchmark measures.</p>
+        </div>
+      </section>
+
+    <section class="chapter updates" id="updates" tabindex="-1" aria-labelledby="updates-heading">
+      <h2 id="updates-heading"><span class="heading-num">2</span> Key updates</h2>
+      <div class="chapter-content">
+<ul class="detail-list">
+<li><strong>Dataset Quality.</strong> We removed the 24 original Data Visualization tasks, reviewed all 297 tasks across the remaining three categories, corrected input and golden files, clarified ambiguous instructions, and dropped 50 tasks that were invalid or too easy.</li>
+<li><strong>Evaluation Method.</strong> We standardized formula recalculation, refined the cell-level checks, and reran frontier models on the revised tasks.</li>
+<li><strong>Run Environment.</strong> The agent now runs without root rights and with network access limited to the model API, and every input file is cleaned of traces of how it was built.</li>
+<li><strong>Website Update.</strong> The redesigned site makes it easier to find evaluation resources, submit results, and report problems.</li>
+</ul>
+      </div>
+    </section>
+
+    <section class="chapter issues" id="issues" tabindex="-1" aria-labelledby="issues-heading">
+      <h2 id="issues-heading"><span class="heading-num">3</span> Why we fixed the dataset</h2>
+      <div class="chapter-content">
+<p>As more teams evaluated frontier agents on SpreadsheetBench 2, our task-by-task review surfaced two main sources of scoring noise. First, a subset of instructions diverged from their golden files, making the expected edits ambiguous; in the debugging tasks, the reference spreadsheets also retained pre-existing errors alongside the intended fault, so an agent that fixed those extra issues could be penalized. Second, because cell blanking and fault injection were originally applied programmatically at scale, they did not always reflect each spreadsheet’s specific financial context. We repaired the first kind throughout the dataset. For the second we repaired what broke a task and left what only made it easier or harder.</p>
+
+<p>Debugging tasks show how these cases arise in practice. This category injects ten fault types into spreadsheets: <code>Double Counting</code>, <code>Embedded Hardcodes</code>, <code>Errors</code>, <code>Inconsistent Color</code>, <code>Incorrect Average</code>, <code>Cross-Sheet References</code>, <code>Incorrect Index-Match</code>, <code>Incorrect Sign</code>, <code>Relative vs. Absolute References</code>, and <code>Unit Mismatch</code>. Each of the ten underlying models is shared by ten tasks. The biggest change was to the models themselves: we corrected the real errors in each golden file and carried every correction into all ten inputs, so that an input now differs from its golden only by the planted fault. Three further patterns stood out during review:</p>
+
+<ul class="detail-list">
+<li><strong>Formula-shape cues in double-counting tasks.</strong> Some double-counting faults followed the pattern <code>=SUM(range) + item_in_range</code>, allowing strong models to locate the fault from formula syntax alone without checking the underlying schedule. These planted faults are unchanged in Verified. We removed the cues that did not belong to the fault itself, such as planted formulas written in a different style from the author's.</li>
+<li><strong>Zero-value cells in double-counting tasks.</strong> Real financial models often contain zero-valued template or placeholder cells. When programmatic injection double-counted one of these cells, the formula changed while the evaluated output stayed the same, so value-based grading cannot tell a fixed cell from an unfixed one. Such cells remain and count neither for nor against a submission.</li>
+<li><strong>Reference shifts under Errors injection.</strong> In Excel, deleting a row shifts lower rows upward while automatically updating formula bindings; during programmatic generation, however, row deletions could leave downstream references misaligned. Similarly, removing a referenced cell normally turns only that reference into <code>#REF!</code> (such as <code>=B2 + #REF!</code>), whereas automated injection sometimes turned wider formula blocks into <code>#REF!</code>, making the original expressions hard to recover unambiguously. We kept the planted deletions, told the agent where a restored row belongs in the four tasks where the position was open, removed <code>#REF!</code> errors from the golden files, and narrowed the scored ranges to cells an agent can recover.</li>
+</ul>
+
+<p>Partial blanking also created opportunities for local pattern extrapolation. In financial modeling, blanking or fault injection is most informative when it spans an entire historical or forecast period of a metric (along with its derived lines), mirroring how an analyst builds or rebuilds a schedule from scratch. When only isolated cells within a series are blanked, strong agents can often infer the missing formula from adjacent periods instead of reasoning from the financial structure. We did not re-blank these tasks. The difficulty screen in section 4.4 removes the ones that small models solve every time, and 31 of the 46 tasks it removed are Financial Modeling tasks.</p>
+      </div>
+    </section>
+
+    <section class="chapter revisions" id="revisions" tabindex="-1" aria-labelledby="revisions-heading">
+      <h2 id="revisions-heading"><span class="heading-num">4</span> How we fixed the dataset</h2>
+      <div class="chapter-content">
+<p>Starting from the 321 tasks in the original SpreadsheetBench 2, we first removed the 24 Data Visualization tasks and then examined the instructions, input spreadsheet, golden spreadsheet, and scored cell ranges across all 297 tasks in the remaining three categories. In total, we revised 65 of the 127 golden files along with their accompanying input files and task instructions, removed tasks that were invalid or too easy, and finalized a release of 247 tasks.</p>
+
+<h3 id="revisions-visualization" tabindex="-1"><span class="heading-num">4.1</span> Removing the 24 Data Visualization tasks</h3>
+
+<p>We removed all 24 Data Visualization tasks from the original benchmark, leaving 297 tasks across Debugging, Financial Modeling, and Template for review. These 24 charting tasks lacked real financial context and did not reflect how charts are built in financial analysis. We excluded them from Verified and plan to rebuild the visualization split in future versions of SpreadsheetBench.</p>
+
+<h3 id="revisions-files" tabindex="-1"><span class="heading-num">4.2</span> Fixing golden and input files</h3>
+
+<p>Tasks from the same project often share a golden spreadsheet, making golden files our primary focus during remediation. Across the dataset, we corrected misaligned cell references, filled in missing results, and replaced hardcoded values with formulas wherever a task called for a calculation. We also turned sensitivity tables that had been pasted as values into live data tables, and we now ship the native Excel files. In the final release, 188 tasks use one of the golden files we revised.</p>
+
+<p>Shared defects also had to be fixed in both the golden and input files. Within the scored ranges, the grader compares the input with the golden file to identify the edits an agent is expected to make. If both files contain an unrelated error and we fix it only in the golden file, the resulting difference becomes an extra edit the grader expects from the agent. For debugging tasks, we corrected shared formula errors, broken references, and mislabeled cells in both files while preserving the fault each task asks the agent to diagnose. Beyond the cleaning described in 5.3, we updated the input files for 163 tasks in the release, and we changed the scored ranges of 49 tasks, mostly so that cells the instruction never asks for are no longer graded.</p>
+
+<figure class="compare-matrix" aria-label="Representative golden and input spreadsheet fixes comparing Original SpreadsheetBench 2 and SpreadsheetBench 2 Verified">
+  <figcaption class="cm-caption">Representative golden and input spreadsheet fixes</figcaption>
+  <div class="cm-grid">
+    <div class="cm-head-label">
+      <strong>Defect category</strong>
+      <span>Scope &amp; examples</span>
+    </div>
+    <div class="cm-head cm-head-orig">
+      <strong>Original SpreadsheetBench 2</strong>
+      <span>Unrepaired spreadsheet</span>
+    </div>
+    <div class="cm-head cm-head-ver">
+      <strong>SpreadsheetBench 2 Verified</strong>
+      <span>Corrected &amp; aligned files</span>
+    </div>
+
+    <div class="cm-row cm-row-tinted">
+      <div class="cm-dim">
+        <strong>Shared formula &amp; unit errors</strong>
+        <span>Input &amp; Golden</span>
+      </div>
+      <div class="cm-cell cm-orig" data-col="Original SpreadsheetBench 2">
+        <p>Both files carried wrong period references, mis-scaled parameters, or invalid aggregations.</p>
+        <div class="diff-box">
+          <span class="diff-neg">− Financial_Model_14_03: Q4 EBIT margin = 4.90% (full-year)</span>
+          <span class="diff-neg">− Debugging_08 (all ten tasks): tax rate stored as 17.63 (100×)</span>
+          <span class="diff-neg">− Template_16_11: avg area = 3,575 sq ft (sum of avgs)</span>
+        </div>
+      </div>
+      <div class="cm-cell cm-ver" data-col="SpreadsheetBench 2 Verified">
+        <p>Corrected formulas and underlying units consistently in both Input and Golden spreadsheets.</p>
+        <div class="diff-box">
+          <span class="diff-pos">+ Financial_Model_14_03: Q4 EBIT margin → 5.49% (Q4-only)</span>
+          <span class="diff-pos">+ Debugging_08: tax rate → 0.1763</span>
+          <span class="diff-pos">+ Template_16_11: avg area → 883.91 sq ft (total/units)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cm-row">
+      <div class="cm-dim">
+        <strong>Golden defects &amp; stray diffs</strong>
+        <span>Golden / Background</span>
+      </div>
+      <div class="cm-cell cm-orig" data-col="Original SpreadsheetBench 2">
+        <p>Golden files had wrong row references, omitted requested totals, or differed on text labels.</p>
+        <div class="diff-box">
+          <span class="diff-neg">− Financial_Model_04_01: debt/equity ratio divided by total assets</span>
+          <span class="diff-neg">− Template_05_01: Golden asset &amp; liability totals blank</span>
+          <span class="diff-neg">− Debugging_10_02: 6 labels had (-) only in Golden</span>
+        </div>
+      </div>
+      <div class="cm-cell cm-ver" data-col="SpreadsheetBench 2 Verified">
+        <p>Fixed shared Golden formulas while leaving Input blank where required; pre-aligned background labels.</p>
+        <div class="diff-box">
+          <span class="diff-pos">+ Financial_Model_04_01: divides by total equity, in the shared golden and its inputs</span>
+          <span class="diff-pos">+ Template_05_01: sum formulas added in Golden (100, 35)</span>
+          <span class="diff-pos">+ Debugging_10_02: 6 labels aligned in the inputs; formula fault kept</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cm-row cm-row-tinted">
+      <div class="cm-dim">
+        <strong>Wrong model definitions or leaked answers</strong>
+        <span>Input</span>
+      </div>
+      <div class="cm-cell cm-orig" data-col="Original SpreadsheetBench 2">
+        <p>Input omitted base facts required for derivation, or pre-filled cells the prompt asked agents to solve.</p>
+        <div class="diff-box">
+          <span class="diff-neg">− Debugging_02_08: working capital left out interest payable</span>
+          <span class="diff-neg">− Financial_Model_08_01: 142 target cells pre-filled</span>
+        </div>
+      </div>
+      <div class="cm-cell cm-ver" data-col="SpreadsheetBench 2 Verified">
+        <p>Supplied required facts in Input &amp; Golden; cleared pre-filled answers from Input only.</p>
+        <div class="diff-box">
+          <span class="diff-pos">+ Debugging_02_08: added 246, 267 &amp; updated DCF!H24 in the golden and all ten inputs</span>
+          <span class="diff-pos">+ Financial_Model_08_01: cleared 142 cells from Input</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<h3 id="revisions-instructions" tabindex="-1"><span class="heading-num">4.3</span> Clarifying task instructions</h3>
+
+<p>A fiscal year, a calculation convention, or the placement of a restored row can change what the grader accepts. We revised 48 task instructions to align each prompt with its spreadsheet. Most changes add a short qualifier, such as a fiscal year, a calculation convention or where a restored row goes. A few correct a prompt that contradicted the workbook or remove a request that was never graded, such as a chart. No change gives a result.</p>
+
+<figure class="compare-matrix" aria-label="Representative task instruction and convention fixes comparing Original SpreadsheetBench 2 and SpreadsheetBench 2 Verified">
+  <figcaption class="cm-caption">Representative task instruction and convention fixes</figcaption>
+  <div class="cm-grid">
+    <div class="cm-head-label">
+      <strong>Clarification type</strong>
+      <span>Scope &amp; examples</span>
+    </div>
+    <div class="cm-head cm-head-orig">
+      <strong>Original SpreadsheetBench 2</strong>
+      <span>Ambiguous or mismatched query</span>
+    </div>
+    <div class="cm-head cm-head-ver">
+      <strong>SpreadsheetBench 2 Verified</strong>
+      <span>Explicit &amp; aligned query</span>
+    </div>
+
+    <div class="cm-row cm-row-tinted">
+      <div class="cm-dim">
+        <strong>Fiscal year &amp; row placement</strong>
+        <span>Query</span>
+      </div>
+      <div class="cm-cell cm-orig" data-col="Original SpreadsheetBench 2">
+        <p>Prompts cited the wrong fiscal year or left restoration placement unspecified for deleted rows.</p>
+        <div class="diff-box">
+          <span class="diff-neg">− Debugging_04_03: asked for FY2019 (sheet uses FY2020)</span>
+          <span class="diff-neg">− Four deleted-row tasks (06_03, 07_03, 08_03, 09_03): restoration row position unspecified</span>
+        </div>
+      </div>
+      <div class="cm-cell cm-ver" data-col="SpreadsheetBench 2 Verified">
+        <p>Aligned fiscal periods with spreadsheet data and specified exact structural restoration rules.</p>
+        <div class="diff-box">
+          <span class="diff-pos">+ Debugging_04_03: updated prompt to FY2020</span>
+          <span class="diff-pos">+ Same four tasks: must restore rows to original positions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cm-row">
+      <div class="cm-dim">
+        <strong>Target metric &amp; check mismatch</strong>
+        <span>Query vs. Input / Golden</span>
+      </div>
+      <div class="cm-cell cm-orig" data-col="Original SpreadsheetBench 2">
+        <p>Prompts named a metric already filled in Input or described a different reconciliation check than Golden.</p>
+        <div class="diff-box">
+          <span class="diff-neg">− Financial_Model_14_01: asked EBITDA vs. blank PAT Margin</span>
+          <span class="diff-neg">− Financial_Model_14_01: cash check mismatched Golden</span>
+        </div>
+      </div>
+      <div class="cm-cell cm-ver" data-col="SpreadsheetBench 2 Verified">
+        <p>Aligned prompt targets with the blanked rows and matched the exact reconciliation rule graded in Golden.</p>
+        <div class="diff-box">
+          <span class="diff-pos">+ Financial_Model_14_01: prompt aligned to PAT Margin</span>
+          <span class="diff-pos">+ Financial_Model_14_01: same-period cash reconciliation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cm-row cm-row-tinted">
+      <div class="cm-dim">
+        <strong>Unstated calculation convention</strong>
+        <span>Parameter labels in the workbook</span>
+      </div>
+      <div class="cm-cell cm-orig" data-col="Original SpreadsheetBench 2">
+        <p>Key parameter periods were omitted, leaving ambiguity over whether annual rates needed conversion.</p>
+        <div class="diff-box">
+          <span class="diff-neg">− Template_02_04: rate labeled generically (annual vs. qtr)</span>
+        </div>
+      </div>
+      <div class="cm-cell cm-ver" data-col="SpreadsheetBench 2 Verified">
+        <p>Made the compounding period explicit in both spreadsheets while keeping formula derivation as the task.</p>
+        <div class="diff-box">
+          <span class="diff-pos">+ Template_02_04: labeled "Interest Rate (Quarterly)"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<h3 id="revisions-screening" tabindex="-1"><span class="heading-num">4.4</span> Checking validity and screening for difficulty</h3>
+
+<p>We removed four tasks during manual review: <code>Debugging_06_07</code>, <code>Financial_Model_03_02</code>, <code>Financial_Model_07_02</code> and <code>Template_06_07</code>. In <code>Debugging_06_07</code>, for example, the planted errors sat in a scenario branch that the model never selects, so fixing them left every calculated value unchanged. In <code>Financial_Model_03_02</code>, the golden spreadsheet contained a calculation error that could not be repaired without rebuilding the task.</p>
+
+<p>We ran GPT-6-luna, Claude Haiku 5.5, and DeepSeek V4.1 Flash on each of the remaining 293 tasks. Each model made four attempts per task. We excluded a task only if all 12 attempts passed. Forty-six tasks met this criterion, leaving <strong>247 tasks</strong> in the Verified release.</p>
+
+<figure class="funnel-card" aria-label="Dataset filtering funnel from 321 original tasks to 247 Verified tasks and per-category retention">
+  <div class="card-kicker">
+    <strong>Dataset curation funnel</strong>
+    <span>From 321 original tasks to 247 Verified tasks</span>
+  </div>
+  <div class="funnel-flow">
+    <div class="funnel-step">
+      <span class="funnel-num">321</span>
+      <span class="funnel-label">Original (4 categories)</span>
+    </div>
+    <div class="funnel-drop">
+      <span class="drop-badge">−24</span>
+      <span>Visualization</span>
+    </div>
+    <div class="funnel-step">
+      <span class="funnel-num">297</span>
+      <span class="funnel-label">Reviewed (3 categories)</span>
+    </div>
+    <div class="funnel-drop">
+      <span class="drop-badge">−4</span>
+      <span>Invalid</span>
+    </div>
+    <div class="funnel-step">
+      <span class="funnel-num">293</span>
+      <span class="funnel-label">Valid tasks</span>
+    </div>
+    <div class="funnel-drop">
+      <span class="drop-badge">−46</span>
+      <span>12/12 pass</span>
+    </div>
+    <div class="funnel-step funnel-final">
+      <span class="funnel-num">247</span>
+      <span class="funnel-label">Verified release</span>
+    </div>
+  </div>
+  <hr class="funnel-divider">
+  <div class="card-kicker">
+    <strong>Category retention (Original → Verified)</strong>
+    <span class="ret-legend"><span><i class="legend-ver"></i>Verified</span><span><i class="legend-rem"></i>Filtered / removed</span></span>
+  </div>
+  <div class="ret-list">
+    <div class="ret-row">
+      <span class="ret-name">Debugging</span>
+      <div class="ret-bar-wrap" aria-hidden="true"><span class="ret-orig" style="width:100%"></span><span class="ret-ver" style="width:99%"></span></div>
+      <span class="ret-meta"><span class="ret-counts">100 → 99</span><span class="ret-pct">99%</span></span>
+    </div>
+    <div class="ret-row">
+      <span class="ret-name">Template</span>
+      <div class="ret-bar-wrap" aria-hidden="true"><span class="ret-orig" style="width:97%"></span><span class="ret-ver" style="width:81%"></span></div>
+      <span class="ret-meta"><span class="ret-counts">97 → 81</span><span class="ret-pct">84%</span></span>
+    </div>
+    <div class="ret-row">
+      <span class="ret-name">Financial Modeling</span>
+      <div class="ret-bar-wrap" aria-hidden="true"><span class="ret-orig" style="width:100%"></span><span class="ret-ver" style="width:67%"></span></div>
+      <span class="ret-meta"><span class="ret-counts">100 → 67</span><span class="ret-pct">67%</span></span>
+    </div>
+    <div class="ret-row ret-removed">
+      <span class="ret-name">Data Visualization</span>
+      <div class="ret-bar-wrap" aria-hidden="true"><span class="ret-orig" style="width:24%"></span></div>
+      <span class="ret-meta"><span class="ret-counts">24 → 0</span><span class="ret-pct">Removed</span></span>
+    </div>
+  </div>
+  <div class="ret-total">
+    <span>Total benchmark tasks</span>
+    <strong>321 → <span class="accent-val">247</span> (77% of the original 321, 83% of the 297 reviewed)</strong>
+  </div>
+</figure>
+      </div>
+    </section>
+
+    <section class="chapter evaluation" id="evaluation" tabindex="-1" aria-labelledby="evaluation-heading">
+      <h2 id="evaluation-heading"><span class="heading-num">5</span> How we made grading reliable and hard to game</h2>
+      <div class="chapter-content">
+<p>Comparable scores depend on consistent recalculation. The XLSX grader checks whether an agent made the requested edits and preserved the other cells in the scored ranges. A correct formula can still yield a different value from the one in the golden file if one file retains a cached result or if a circular calculation stops before its values converge. We revised how the grader recalculates spreadsheets, compares cells, and reports failures.</p>
+
+<h3 id="evaluation-checks" tabindex="-1"><span class="heading-num">5.1</span> Standardizing recalculation and cell-level checks</h3>
+
+<div class="spec-card" role="region" aria-label="Verified XLSX grader specification">
+  <div class="spec-card-title">Verified XLSX grader specification</div>
+  <dl class="spec-rows">
+    <div class="spec-row">
+      <dt>Recalculation</dt>
+      <dd>Copies of the input, golden, and submitted spreadsheets are stripped of cached formula values and recalculated with one pinned LibreOffice build (26.8.1) and the same iteration settings. The original evaluation step recalculated only the submission, in one pass, with whichever LibreOffice was installed; the README asked users to recalculate the input and golden files themselves. Circular dependencies (such as debt–interest–cash loops) are recalculated in repeated full passes, up to 1,000, until no value moves by more than <code>1e-7</code>; a workbook that has not settled by then counts as a failed recalculation. Excel what-if data tables substitute each scenario input set in turn and pass when definitions match or recalculated values agree within tolerance.</dd>
+    </div>
+    <div class="spec-row">
+      <dt>Numeric tolerance</dt>
+      <dd>Distinguishes Booleans from numbers and compares dates via Excel serial values. When one side is exactly zero, we tightened the absolute tolerance from <code>0.01</code> to <code>1e-6</code>, so that answering <code>0%</code> against a <code>0.8%</code> reference growth rate (an 80 bps miss) is rejected. Two values that are both smaller than <code>1e-6</code> in magnitude count as equal, so floating-point residue such as <code>-1.6e-08</code> against <code>-1.8e-08</code> no longer fails. General non-zero values retain a <code>1%</code> relative tolerance.</dd>
+    </div>
+    <div class="spec-row">
+      <dt>Formula checks</dt>
+      <dd>Relative/absolute reference tasks verify exact <code>$</code> anchor placement (distinguishing <code>=C1</code> from <code>=$C$1</code>) on the cells where the planted fault is a missing or misplaced anchor. Hardcode-removal tasks accept equivalent dynamic formulas—for example, repairing <code>=C1*(1-0.2)</code> to either <code>=C1*(1-D1)</code> or <code>=C1-C1*D1</code> passes—provided the result matches, the planted constant is gone, and the formula still refers to cells (entering a hardcoded <code>80</code> fails).</dd>
+    </div>
+    <div class="spec-row">
+      <dt>Failure &amp; diagnostics</dt>
+      <dd>If the input or golden file fails recalculation, the task is marked ungraded; if a submission fails recalculation, the reason is logged and it scores zero. Each failed cell check records the rule, compared values, and formulas, with optional upstream dependency tracing to attribute cascading errors to their root edit.</dd>
+    </div>
+    <div class="spec-row spec-boundary">
+      <dt>Known boundaries</dt>
+      <dd>A blank cell still matches a reference value that rounds to zero at two decimals, in every category; we inherited this rule from the original grader. Unchanged cells are checked only inside each task's scored ranges, and a submission passes when at least 99.8% of them are preserved, also as in the original. Grading compares values, so a submission that types in correct numbers where the task expects formulas can pass outside the hardcode-removal tasks. We plan to tighten mandatory-cell, key-output and formula-presence checks in future versions.</dd>
+    </div>
+  </dl>
+</div>
+
+<h3 id="evaluation-validation" tabindex="-1"><span class="heading-num">5.2</span> Testing the grader with known solutions</h3>
+
+<p>Before changing the dataset, we constructed a golden submission for each of the 297 original tasks in the three categories. We started with the input an agent would receive and applied the edits from the golden file. We then graded those same 297 submissions under four configurations, all on the same pinned image.</p>
+
+<div class="table-frame"><table class="num-table" aria-label="Golden submissions accepted under each grading configuration">
+<thead><tr><th scope="col">Recalculation and grading configuration</th><th scope="col">Accepted</th><th scope="col">Pass rate</th></tr></thead>
+<tbody>
+<tr>
+  <th scope="row">Original scripts, with only the submissions recalculated</th>
+  <td>233 / 297</td>
+  <td><span class="bar-cell"><span class="mini-track" aria-hidden="true"><span class="mini-fill" style="width:78.5%"></span></span><span class="pct-label">78.5%</span><span class="delta-pill delta-empty" aria-hidden="true"></span></span></td>
+</tr>
+<tr>
+  <th scope="row">Original scripts, with the input and golden files also recalculated as directed in the original README</th>
+  <td>266 / 297</td>
+  <td><span class="bar-cell"><span class="mini-track" aria-hidden="true"><span class="mini-fill" style="width:89.6%"></span></span><span class="pct-label">89.6%</span><span class="delta-pill">+33</span></span></td>
+</tr>
+<tr>
+  <th scope="row">Verified recalculation with the original grader</th>
+  <td>290 / 297</td>
+  <td><span class="bar-cell"><span class="mini-track" aria-hidden="true"><span class="mini-fill" style="width:97.6%"></span></span><span class="pct-label">97.6%</span><span class="delta-pill">+24</span></span></td>
+</tr>
+<tr class="final-result">
+  <th scope="row">Verified recalculation with the Verified grader</th>
+  <td>297 / 297</td>
+  <td><span class="bar-cell"><span class="mini-track" aria-hidden="true"><span class="mini-fill" style="width:100%"></span></span><span class="pct-label">100.0%</span><span class="delta-pill">+7</span></span></td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Once all three files were included in recalculation, the Verified procedure raised the number of accepted submissions from 266 to 290. Most of those 24 additional passes involved circular calculations whose values had yet to converge. The revised cell checks accounted for the final seven passes. All seven had previously failed because of rounding differences near zero. As a separate check, we submitted each input file without making any edits. The grader rejected all 297. We repeated both checks on the final task files: the golden submission passes and the unedited input fails on every released task.</p>
+
+<h3 id="evaluation-safeguards" tabindex="-1"><span class="heading-num">5.3</span> Keeping the answer out of reach</h3>
+
+<p>A reliable grader is of little use if an agent can find the answer without doing the task. The original harness already kept the golden file away from the agent: only the task's input file is mounted into its container. Verified changes three things. The agent no longer runs as root and can reach only the model API. Its input is always called <code>input.xlsx</code>; in the original release each Debugging input was named after its fault, for example <code>Double Counting_input.xlsx</code>, while the prompt left the fault open. And every input was cleaned of traces of how it was built: in 42 of the 63 released Financial Modeling inputs we could open from the original release, a saved cursor sat on a cell the agent was asked to fill. We reset cursors and, in Financial Modeling and Template, removed formats left on cleared cells.</p>
+
+<p>We then read the trajectories of our own runs. No run reached the grader, a golden file or the network. Sensitivity tables pasted as numbers record what the finished model produces, and several models rebuilt their answer until it matched. In three Financial Modeling models these are now live data tables, which recalculate from the agent's own work.</p>
+      </div>
+    </section>
+
+    <section class="chapter results" id="results" tabindex="-1" aria-labelledby="results-heading">
+      <h2 id="results-heading"><span class="heading-num">6</span> Model results and analysis</h2>
+      <div class="chapter-content">
+<h3 id="results-leaderboard" tabindex="-1"><span class="heading-num">6.1</span> Frontier model performance</h3>
+
+<p>The table shows results for eight models on the 247 Verified tasks. Overall pass rate aggregates Debugging (99 tasks), Financial Modeling (67), and Template (81).</p>
+
+<p><code>Fable 5.2 (max)</code> leads at 70.04% with mini-swe-agent, followed by <code>Sonnet 5.5 (max)</code> at 64.78% with mini-swe-agent and <code>Opus 5.5 (max)</code> at 64.37% with Claude Code.</p>
+
+<div class="scroll-table-shell results-main">
+  <div class="scroll-table-bar">
+    <span class="scroll-table-title">Frontier model results on 247 Verified tasks</span>
+    <span class="sort-hint">Select a score column to sort</span>
+  </div>
+  <div class="scroll-viewport">
+    <div class="table-frame" tabindex="0" role="region" aria-label="Representative model and harness results">
+      <table class="num-table lb-table" id="lb-table" aria-label="Frontier model performance across representative configurations">
+        <thead><tr>
+          <th scope="col" class="col-model">Model · Effort</th>
+          <th scope="col" class="col-harness">Harness</th>
+          <th scope="col" aria-sort="descending"><button type="button" class="sort-btn" data-sort="overall" aria-pressed="true"><span>Overall</span><span class="sort-icon" aria-hidden="true">↓</span></button></th>
+          <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="dbg" aria-pressed="false"><span>Debugging</span><span class="sort-icon" aria-hidden="true">↕</span></button></th>
+          <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="fm" aria-pressed="false"><span class="results-header-lines"><span>Financial</span> <span>modeling</span></span><span class="sort-icon" aria-hidden="true">↕</span></button></th>
+          <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="tpl" aria-pressed="false"><span>Template</span><span class="sort-icon" aria-hidden="true">↕</span></button></th>
+        </tr></thead>
+        <tbody>
+          <tr class="top-row" data-overall="70.04" data-dbg="76.77" data-fm="73.13" data-tpl="59.26">
+            <th scope="row" class="col-model"><span class="model-name"><img src="/static/model-icons/claude-color.svg" width="18" height="18" alt=""><span>Fable 5.2 <span class="results-effort">(max)</span></span></span></th>
+            <td class="col-harness">mini-swe-agent</td>
+            <td data-col="overall" class="is-sorted-col" title="70.04% (173/247 tasks passed)"><span class="lb-bar-cell"><span class="lb-track" aria-hidden="true"><span class="lb-fill" style="width:70.04%"></span></span><span class="lb-val">70.04%</span></span></td>
+            <td data-col="dbg" title="76.77% (76/99 tasks passed)">76.77%</td>
+            <td data-col="fm" title="73.13% (49/67 tasks passed)">73.13%</td>
+            <td data-col="tpl" title="59.26% (48/81 tasks passed)">59.26%</td>
+          </tr>
+          <tr data-overall="64.78" data-dbg="68.69" data-fm="62.69" data-tpl="61.73">
+            <th scope="row" class="col-model"><span class="model-name"><img src="/static/model-icons/claude-color.svg" width="18" height="18" alt=""><span>Sonnet 5.5 <span class="results-effort">(max)</span></span></span></th>
+            <td class="col-harness">mini-swe-agent</td>
+            <td data-col="overall" class="is-sorted-col" title="64.78% (160/247 tasks passed)"><span class="lb-bar-cell"><span class="lb-track" aria-hidden="true"><span class="lb-fill" style="width:64.78%"></span></span><span class="lb-val">64.78%</span></span></td>
+            <td data-col="dbg" title="68.69% (68/99 tasks passed)">68.69%</td>
+            <td data-col="fm" title="62.69% (42/67 tasks passed)">62.69%</td>
+            <td data-col="tpl" title="61.73% (50/81 tasks passed)">61.73%</td>
+          </tr>
+          <tr data-overall="64.37" data-dbg="60.61" data-fm="71.64" data-tpl="62.96">
+            <th scope="row" class="col-model"><span class="model-name"><img src="/static/model-icons/claude-color.svg" width="18" height="18" alt=""><span>Opus 5.5 <span class="results-effort">(max)</span></span></span></th>
+            <td class="col-harness">Claude Code</td>
+            <td data-col="overall" class="is-sorted-col" title="64.37% (159/247 tasks passed)"><span class="lb-bar-cell"><span class="lb-track" aria-hidden="true"><span class="lb-fill" style="width:64.37%"></span></span><span class="lb-val">64.37%</span></span></td>
+            <td data-col="dbg" title="60.61% (60/99 tasks passed)">60.61%</td>
+            <td data-col="fm" title="71.64% (48/67 tasks passed)">71.64%</td>
+            <td data-col="tpl" title="62.96% (51/81 tasks passed)">62.96%</td>
+          </tr>
+          <tr data-overall="53.44" data-dbg="43.43" data-fm="62.69" data-tpl="58.02">
+            <th scope="row" class="col-model"><span class="model-name"><img src="/static/model-icons/gemini-color.svg" width="18" height="18" alt=""><span>Gemini 4 Hydrogen <span class="results-effort">(xhigh)</span></span></span></th>
+            <td class="col-harness">mini-swe-agent</td>
+            <td data-col="overall" class="is-sorted-col" title="53.44% (132/247 tasks passed)"><span class="lb-bar-cell"><span class="lb-track" aria-hidden="true"><span class="lb-fill" style="width:53.44%"></span></span><span class="lb-val">53.44%</span></span></td>
+            <td data-col="dbg" title="43.43% (43/99 tasks passed)">43.43%</td>
+            <td data-col="fm" title="62.69% (42/67 tasks passed)">62.69%</td>
+            <td data-col="tpl" title="58.02% (47/81 tasks passed)">58.02%</td>
+          </tr>
+          <tr data-overall="50.20" data-dbg="43.43" data-fm="55.22" data-tpl="54.32">
+            <th scope="row" class="col-model"><span class="model-name"><img src="/static/model-icons/kimi-color.svg" width="18" height="18" alt=""><span>Kimi K3.1 Pro <span class="results-effort">(max)</span></span></span></th>
+            <td class="col-harness">Claude Code</td>
+            <td data-col="overall" class="is-sorted-col" title="50.20% (124/247 tasks passed)"><span class="lb-bar-cell"><span class="lb-track" aria-hidden="true"><span class="lb-fill" style="width:50.2%"></span></span><span class="lb-val">50.20%</span></span></td>
+            <td data-col="dbg" title="43.43% (43/99 tasks passed)">43.43%</td>
+            <td data-col="fm" title="55.22% (37/67 tasks passed)">55.22%</td>
+            <td data-col="tpl" title="54.32% (44/81 tasks passed)">54.32%</td>
+          </tr>
+          <tr data-overall="44.94" data-dbg="46.46" data-fm="37.31" data-tpl="49.38">
+            <th scope="row" class="col-model"><span class="model-name"><img src="/static/model-icons/deepseek-color.svg" width="18" height="18" alt=""><span>DeepSeek V4.1 Flash-1017 <span class="results-effort">(max)</span></span></span></th>
+            <td class="col-harness">Claude Code</td>
+            <td data-col="overall" class="is-sorted-col" title="44.94% (111/247 tasks passed)"><span class="lb-bar-cell"><span class="lb-track" aria-hidden="true"><span class="lb-fill" style="width:44.94%"></span></span><span class="lb-val">44.94%</span></span></td>
+            <td data-col="dbg" title="46.46% (46/99 tasks passed)">46.46%</td>
+            <td data-col="fm" title="37.31% (25/67 tasks passed)">37.31%</td>
+            <td data-col="tpl" title="49.38% (40/81 tasks passed)">49.38%</td>
+          </tr>
+          <tr data-overall="44.13" data-dbg="18.18" data-fm="68.66" data-tpl="55.56">
+            <th scope="row" class="col-model"><span class="model-name"><img src="/static/model-icons/openai.svg" width="18" height="18" alt=""><span>GPT-6.2 Astra <span class="results-effort">(max)</span></span></span></th>
+            <td class="col-harness">mini-swe-agent</td>
+            <td data-col="overall" class="is-sorted-col" title="44.13% (109/247 tasks passed)"><span class="lb-bar-cell"><span class="lb-track" aria-hidden="true"><span class="lb-fill" style="width:44.13%"></span></span><span class="lb-val">44.13%</span></span></td>
+            <td data-col="dbg" title="18.18% (18/99 tasks passed)">18.18%</td>
+            <td data-col="fm" title="68.66% (46/67 tasks passed)">68.66%</td>
+            <td data-col="tpl" title="55.56% (45/81 tasks passed)">55.56%</td>
+          </tr>
+          <tr data-overall="32.79" data-dbg="13.13" data-fm="46.27" data-tpl="45.68">
+            <th scope="row" class="col-model"><span class="model-name"><img src="/static/model-icons/grok.svg" width="18" height="18" alt=""><span>Grok 4.7 <span class="results-effort">(xhigh)</span></span></span></th>
+            <td class="col-harness">mini-swe-agent</td>
+            <td data-col="overall" class="is-sorted-col" title="32.79% (81/247 tasks passed)"><span class="lb-bar-cell"><span class="lb-track" aria-hidden="true"><span class="lb-fill" style="width:32.79%"></span></span><span class="lb-val">32.79%</span></span></td>
+            <td data-col="dbg" title="13.13% (13/99 tasks passed)">13.13%</td>
+            <td data-col="fm" title="46.27% (31/67 tasks passed)">46.27%</td>
+            <td data-col="tpl" title="45.68% (37/81 tasks passed)">45.68%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<p class="results-cohort-note">The mini-swe-agent runs allow <strong>3 hours</strong> per task with no limit on model calls. The efficiency measurements and fault-category analysis below use mini-swe-agent results.</p>
+<p class="results-more"><a href="/leaderboard/?dataset=v2-verified#ranking">See the full leaderboard for more models and harness configurations.</a></p>
+
+<h3 id="before-after" tabindex="-1"><span class="heading-num">6.2</span> Before and after on the same tasks</h3>
+
+<p>Five models have results on both the original and Verified versions of the same 247 tasks using mini-swe-agent. The original evaluation allowed 50 model calls per task. In the Verified runs, the harness saved the workbook after 50 calls or when the run finished, whichever came first. Each run could continue without a call limit, and the model was never told about the cutoff.</p>
+
+<figure class="paired-results" aria-labelledby="paired-results-caption">
+  <figcaption id="paired-results-caption">Pass rates on the same 247 tasks</figcaption>
+  <table class="paired-table" role="table" aria-labelledby="paired-results-caption">
+    <thead>
+      <tr>
+        <th scope="col">Model</th>
+        <th scope="col" aria-hidden="true"><span class="paired-axis"><span>0%</span><span>40%</span><span>80%</span></span></th>
+        <th scope="col"><span class="paired-stage"><i class="paired-dot paired-original" aria-hidden="true"></i>Original</span>50 calls</th>
+        <th scope="col"><span class="paired-stage"><i class="paired-dot paired-capped" aria-hidden="true"></i>Verified</span>50 calls</th>
+        <th scope="col"><span class="paired-stage"><i class="paired-dot paired-final" aria-hidden="true"></i>Verified</span>No limit</th>
+        <th scope="col">Gain at<br>50 calls</th>
+      </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <th scope="row"><span class="paired-name"><img src="/static/model-icons/claude-color.svg" alt="" width="17" height="17">Sonnet 5.5</span></th>
+      <td class="paired-plot-cell" aria-hidden="true"><div class="paired-plot" style="--original: 10.6275%; --capped: 29.85825%; --final: 80.975%;"><i class="paired-segment"></i><i class="paired-segment paired-extended"></i><i class="paired-dot paired-original" aria-hidden="true"></i><i class="paired-dot paired-final" aria-hidden="true"></i><i class="paired-dot paired-capped" aria-hidden="true"></i></div></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-original" aria-hidden="true"></i>Original<br>50 calls</span><span class="paired-value" title="Original, 50 calls · 8.502%">8.50%</span></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-capped" aria-hidden="true"></i>Verified<br>50 calls</span><span class="paired-value" title="Verified, 50 calls · 23.8866%">23.89%</span></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-final" aria-hidden="true"></i>Verified<br>No limit</span><span class="paired-value" title="Verified, no limit · 64.78%">64.78%</span></td>
+      <td class="paired-change"><span class="paired-mobile-label" aria-hidden="true">Gain<br>at 50 calls</span><span class="paired-value" title="Gain at 50 calls · +15.3846 percentage points">+15.38 pp</span></td>
+    </tr>
+    <tr>
+      <th scope="row"><span class="paired-name"><img src="/static/model-icons/claude-color.svg" alt="" width="17" height="17">Opus 5.5</span></th>
+      <td class="paired-plot-cell" aria-hidden="true"><div class="paired-plot" style="--original: 25.303625%; --capped: 51.619375%; --final: 79.45%;"><i class="paired-segment"></i><i class="paired-segment paired-extended"></i><i class="paired-dot paired-original" aria-hidden="true"></i><i class="paired-dot paired-final" aria-hidden="true"></i><i class="paired-dot paired-capped" aria-hidden="true"></i></div></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-original" aria-hidden="true"></i>Original<br>50 calls</span><span class="paired-value" title="Original, 50 calls · 20.2429%">20.24%</span></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-capped" aria-hidden="true"></i>Verified<br>50 calls</span><span class="paired-value" title="Verified, 50 calls · 41.2955%">41.30%</span></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-final" aria-hidden="true"></i>Verified<br>No limit</span><span class="paired-value" title="Verified, no limit · 63.56%">63.56%</span></td>
+      <td class="paired-change"><span class="paired-mobile-label" aria-hidden="true">Gain<br>at 50 calls</span><span class="paired-value" title="Gain at 50 calls · +21.0526 percentage points">+21.05 pp</span></td>
+    </tr>
+    <tr>
+      <th scope="row"><span class="paired-name"><img src="/static/model-icons/gemini-color.svg" alt="" width="17" height="17">Gemini 4 Hydrogen</span></th>
+      <td class="paired-plot-cell" aria-hidden="true"><div class="paired-plot" style="--original: 27.8340%; --capped: 62.7530%; --final: 66.80%;"><i class="paired-segment"></i><i class="paired-segment paired-extended"></i><i class="paired-dot paired-original" aria-hidden="true"></i><i class="paired-dot paired-final" aria-hidden="true"></i><i class="paired-dot paired-capped" aria-hidden="true"></i></div></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-original" aria-hidden="true"></i>Original<br>50 calls</span><span class="paired-value" title="Original, 50 calls · 22.2672%">22.27%</span></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-capped" aria-hidden="true"></i>Verified<br>50 calls</span><span class="paired-value" title="Verified, 50 calls · 50.2024%">50.20%</span></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-final" aria-hidden="true"></i>Verified<br>No limit</span><span class="paired-value" title="Verified, no limit · 53.44%">53.44%</span></td>
+      <td class="paired-change"><span class="paired-mobile-label" aria-hidden="true">Gain<br>at 50 calls</span><span class="paired-value" title="Gain at 50 calls · +27.9352 percentage points">+27.94 pp</span></td>
+    </tr>
+    <tr>
+      <th scope="row"><span class="paired-name"><img src="/static/model-icons/openai.svg" alt="" width="17" height="17">GPT-6.2 Astra</span></th>
+      <td class="paired-plot-cell" aria-hidden="true"><div class="paired-plot" style="--original: 23.785375%; --capped: 55.1620%; --final: 55.1625%;"><i class="paired-segment"></i><i class="paired-segment paired-extended"></i><i class="paired-dot paired-original" aria-hidden="true"></i><i class="paired-dot paired-capped" aria-hidden="true"></i></div></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-original" aria-hidden="true"></i>Original<br>50 calls</span><span class="paired-value" title="Original, 50 calls · 19.0283%">19.03%</span></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-capped" aria-hidden="true"></i>Verified<br>50 calls</span><span class="paired-value" title="Verified, 50 calls · 44.1296%">44.13%</span></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-final" aria-hidden="true"></i>Verified<br>No limit</span><span class="paired-value" title="Verified, no limit · 44.13%">44.13%</span></td>
+      <td class="paired-change"><span class="paired-mobile-label" aria-hidden="true">Gain<br>at 50 calls</span><span class="paired-value" title="Gain at 50 calls · +25.1013 percentage points">+25.10 pp</span></td>
+    </tr>
+    <tr>
+      <th scope="row"><span class="paired-name"><img src="/static/model-icons/grok.svg" alt="" width="17" height="17">Grok 4.7</span></th>
+      <td class="paired-plot-cell" aria-hidden="true"><div class="paired-plot" style="--original: 21.761125%; --capped: 39.97975%; --final: 40.9875%;"><i class="paired-segment"></i><i class="paired-segment paired-extended"></i><i class="paired-dot paired-original" aria-hidden="true"></i><i class="paired-dot paired-final" aria-hidden="true"></i><i class="paired-dot paired-capped" aria-hidden="true"></i></div></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-original" aria-hidden="true"></i>Original<br>50 calls</span><span class="paired-value" title="Original, 50 calls · 17.4089%">17.41%</span></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-capped" aria-hidden="true"></i>Verified<br>50 calls</span><span class="paired-value" title="Verified, 50 calls · 31.9838%">31.98%</span></td>
+      <td><span class="paired-mobile-label" aria-hidden="true"><i class="paired-dot paired-final" aria-hidden="true"></i>Verified<br>No limit</span><span class="paired-value" title="Verified, no limit · 32.79%">32.79%</span></td>
+      <td class="paired-change"><span class="paired-mobile-label" aria-hidden="true">Gain<br>at 50 calls</span><span class="paired-value" title="Gain at 50 calls · +14.5749 percentage points">+14.57 pp</span></td>
+    </tr>
+    </tbody>
+  </table>
+</figure>
+
+<p>At the same 50-call budget, all five models improved. The gain ranged from 14.57 percentage points for Grok 4.7 to 27.94 for Gemini 4 Hydrogen. Sonnet 5.5 benefited most from continuing past 50 calls, rising from 23.89% at the cutoff to 64.78% at completion.</p>
+
+<h3 id="results-efficiency" tabindex="-1"><span class="heading-num">6.3</span> Step, latency, and token efficiency</h3>
+<p>Across these eight mini-swe-agent runs, median model calls ranged from 19 to 82 per task. Fable 5.2 had the highest pass rate (70.04%), with a median of 78 calls and 35.4 minutes per task. The final column shows the share of tasks that continued beyond 50 calls.</p>
+
+<figure id="efficiency-figure" class="pareto-card" aria-labelledby="efficiency-figure-title">
+  <div class="pareto-head">
+    <div class="pareto-title">
+      <strong id="efficiency-figure-title">Efficiency and overall pass rate</strong>
+      <span id="efficiency-metric-description">Median model calls per task across 247 Verified tasks</span>
+    </div>
+    <div class="metric-tabs" role="tablist" aria-label="Efficiency metric">
+      <button type="button" class="metric-tab is-active" id="eff-tab-calls" role="tab" aria-selected="true" aria-controls="efficiency-panel" data-metric="calls">Median calls</button>
+      <button type="button" class="metric-tab" id="eff-tab-minutes" role="tab" aria-selected="false" aria-controls="efficiency-panel" tabindex="-1" data-metric="minutes">Median minutes</button>
+      <button type="button" class="metric-tab" id="eff-tab-output" role="tab" aria-selected="false" aria-controls="efficiency-panel" tabindex="-1" data-metric="output">Output tokens</button>
+    </div>
+  </div>
+  <div id="efficiency-panel" role="tabpanel" aria-labelledby="eff-tab-calls">
+    <div class="eff-scroll">
+      <div class="eff-drawing">
+        <p class="eff-y-axis">Overall pass rate</p>
+        <div class="eff-plane" role="group" aria-label="Model results"></div>
+        <p class="eff-x-axis">Median model calls per task</p>
+      </div>
+    </div>
+    <div class="chart-tooltip eff-tooltip" role="tooltip" id="efficiency-tooltip" hidden></div>
+  </div>
+  <figcaption class="pareto-legend">mini-swe-agent · Hover, focus, or tap a model for its metrics.</figcaption>
+</figure>
+
+<div class="scroll-table-shell">
+  <div class="scroll-table-bar"><span class="scroll-table-title">Trajectory efficiency per task</span></div>
+  <div class="table-frame">
+    <table id="efficiency-data" class="num-table eff-table" aria-label="Trajectory efficiency of eight mini-swe-agent models">
+      <thead>
+        <tr>
+          <th scope="col" class="col-model">Model · Effort</th>
+          <th scope="col">Pass rate</th>
+          <th scope="col">Median calls</th>
+          <th scope="col">Median minutes</th>
+          <th scope="col">Output tokens (k)</th>
+          <th scope="col">Past 50 calls</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" class="col-model">
+            <span class="model-name"><img src="/static/model-icons/claude-color.svg" width="17" height="17" alt="">Fable 5.2</span>
+            <span class="model-meta"><span class="meta-effort effort-peak">max</span></span>
+          </th>
+          <td>70.04%</td><td>78</td><td>35.4</td><td data-value="195.1">195</td><td data-value="67.6">68%</td>
+        </tr>
+        <tr>
+          <th scope="row" class="col-model">
+            <span class="model-name"><img src="/static/model-icons/claude-color.svg" width="17" height="17" alt="">Sonnet 5.5</span>
+            <span class="model-meta"><span class="meta-effort effort-peak">max</span></span>
+          </th>
+          <td>64.78%</td><td>72</td><td>20.3</td><td data-value="157.5">157</td><td data-value="63.6">64%</td>
+        </tr>
+        <tr>
+          <th scope="row" class="col-model">
+            <span class="model-name"><img src="/static/model-icons/claude-color.svg" width="17" height="17" alt="">Opus 5.5</span>
+            <span class="model-meta"><span class="meta-effort effort-peak">max</span></span>
+          </th>
+          <td>63.56%</td><td>47</td><td>13.3</td><td data-value="82.2">82</td><td data-value="44.1">44%</td>
+        </tr>
+        <tr>
+          <th scope="row" class="col-model">
+            <span class="model-name"><img src="/static/model-icons/gemini-color.svg" width="17" height="17" alt="">Gemini 4 Hydrogen</span>
+            <span class="model-meta"><span class="meta-effort effort-peak">xhigh</span></span>
+          </th>
+          <td>53.44%</td><td>30</td><td>5.9</td><td data-value="38.6">39</td><td data-value="9.3">9%</td>
+        </tr>
+        <tr>
+          <th scope="row" class="col-model">
+            <span class="model-name"><img src="/static/model-icons/kimi-color.svg" width="17" height="17" alt="">Kimi K3.1 Pro</span>
+            <span class="model-meta"><span class="meta-effort effort-peak">max</span></span>
+          </th>
+          <td>49.39%</td><td>29</td><td>8.2</td><td data-value="24.8">25</td><td data-value="9.3">9%</td>
+        </tr>
+        <tr>
+          <th scope="row" class="col-model">
+            <span class="model-name"><img src="/static/model-icons/deepseek-color.svg" width="17" height="17" alt="">DeepSeek V4.1 Flash-1017</span>
+            <span class="model-meta"><span class="meta-effort effort-peak">max</span></span>
+          </th>
+          <td>43.72%</td><td>82</td><td>15.5</td><td data-value="97.3">97</td><td data-value="72.1">72%</td>
+        </tr>
+        <tr>
+          <th scope="row" class="col-model">
+            <span class="model-name"><img src="/static/model-icons/openai.svg" width="17" height="17" alt="">GPT-6.2 Astra</span>
+            <span class="model-meta"><span class="meta-effort effort-peak">max</span></span>
+          </th>
+          <td>44.13%</td><td>19</td><td>8.3</td><td data-value="23.9">24</td><td data-value="2.0">2%</td>
+        </tr>
+        <tr>
+          <th scope="row" class="col-model">
+            <span class="model-name"><img src="/static/model-icons/grok.svg" width="17" height="17" alt="">Grok 4.7</span>
+            <span class="model-meta"><span class="meta-effort effort-peak">xhigh</span></span>
+          </th>
+          <td>32.79%</td><td>28</td><td>3.8</td><td data-value="20.0">20</td><td data-value="19.0">19%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h3 id="results-errors" tabindex="-1"><span class="heading-num">6.4</span> Error analysis and case studies</h3>
+
+<p>The heatmap compares the eight selected <strong>mini-swe-agent</strong> runs on all 99 Debugging tasks. Fable 5.2 (max) passed 76 of 99 tasks (76.77%), including all nine Incorrect Index Match tasks and three of ten Inconsistent Color Coding tasks.</p>
+
+<figure class="heatmap-card" aria-label="Interactive heatmap of Debugging pass rates across eight selected models and ten fault categories">
+  <div class="hm-head">
+    <div class="hm-title">
+      <strong>Debugging pass rate by fault category (mini-swe-agent)</strong>
+      <span>Eight models across 99 Debugging tasks. Hover, focus, or tap a tile for its count and difference from the eight-model average.</span>
+    </div>
+    <div class="hm-scale" aria-hidden="true">
+      <span>0%</span>
+      <span class="hm-scale-bar"></span>
+      <span>100%</span>
+    </div>
+  </div>
+  <div class="hm-stage">
+    <div class="hm-scroll">
+      <div id="hm-grid" class="hm-grid" role="group" aria-label="Debugging pass rates by model and fault category"></div>
+    </div>
+    <div id="hm-tooltip" class="hm-tooltip" role="status" aria-live="polite"></div>
+  </div>
+  <div class="hm-takeaway">
+    Across these eight runs, <code>Incorrect Index Match</code> had the highest average pass rate (46/72, 63.89%), followed by <code>Relative vs Absolute References</code> (43/80, 53.75%). The lowest rates were <code>Inconsistent Color Coding</code> (13/80, 16.25%) and <code>Errors</code> (24/80, 30.00%).
+  </div>
+</figure>
+
+<p>The five cases trace errors that can survive an otherwise clean workbook recalculation. Four describe the Verified runs shown here. The second examines a conflict between the original release’s task instructions and its golden file, and shows how the Verified release corrected it.</p>
+
+<div class="cases-explorer" id="cases-explorer">
+  <div class="cases-bar">
+    <div class="cases-bar-title">
+      <strong>Case studies</strong>
+      <span>Select a case to inspect its execution steps, grader evidence, and underlying capability gap.</span>
+    </div>
+    <div class="cases-mode-tabs" role="group" aria-label="Case study layout mode">
+      <button type="button" class="cases-mode-btn is-active" data-mode="single" aria-pressed="true">Focused view</button>
+      <button type="button" class="cases-mode-btn" data-mode="all" aria-pressed="false">Expand all 5</button>
+    </div>
+  </div>
+
+  <div class="case-tabs" role="tablist" aria-label="Select failure case study">
+    <button type="button" class="case-tab is-active" role="tab" aria-selected="true" data-case="0">
+      <span class="case-cat-pill cat-dbg">Debugging</span>
+      <span class="case-tab-title">Upstream DSO drift</span>
+      <span class="case-tab-meta">Opus 5.5 · Mod 66/78</span>
+    </button>
+    <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="1">
+      <span class="case-cat-pill cat-fm">Financial Modeling</span>
+      <span class="case-tab-title">Prompt vs. golden file</span>
+      <span class="case-tab-meta">Original release · 522 cells</span>
+    </button>
+    <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="2">
+      <span class="case-cat-pill cat-fm">Financial Modeling</span>
+      <span class="case-tab-title">Missing corner link</span>
+      <span class="case-tab-meta">Fable 5.2 · 1,241/1,242</span>
+    </button>
+    <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="3">
+      <span class="case-cat-pill cat-tpl">Template</span>
+      <span class="case-tab-title">Inverted line sign</span>
+      <span class="case-tab-meta">Grok 4.7 · Mod 42/44</span>
+    </button>
+    <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="4">
+      <span class="case-cat-pill cat-tpl">Template</span>
+      <span class="case-tab-title">Blank cell overwrite</span>
+      <span class="case-tab-meta">Sonnet 5.5 · Reg 176/200</span>
+    </button>
+  </div>
+
+  <div class="case-panels">
+    <article class="case-panel is-active" data-panel="0">
+      <div class="case-panel-head">
+        <div class="case-panel-title-wrap">
+          <div class="case-panel-kicker">
+            <span class="case-cat-pill cat-dbg">Debugging</span>
+            <code>Debugging_06_09</code>
+            <span>Opus 5.5</span>
+          </div>
+          <h4 class="case-panel-title">1. Partial repair misses an upstream forecast driver</h4>
+        </div>
+        <div class="case-stats">
+          <span class="case-stat stat-warn">Modification: <strong>66 / 78</strong></span>
+          <span class="case-stat stat-warn">Regression: <strong>12,922 / 12,953</strong></span>
+        </div>
+      </div>
+      <p class="case-lede">The forecast DSO in <code>Supporting Schedules!J17:S17</code> keeps an unanchored rolling <code>AVERAGE</code>.</p>
+      <div class="traj-steps">
+        <div class="traj-step">
+          <div class="traj-step-tag"><span>Inspect</span></div>
+          Read row 17 of <code>Supporting Schedules</code>, where forecast DSO columns <code>J:S</code> used an unanchored rolling <code>AVERAGE</code> instead of a fixed historical window.
+        </div>
+        <div class="traj-step">
+          <div class="traj-step-tag"><span>Edit</span></div>
+          Repaired scenario switches, tax rates, WACC, and the sensitivity table, but never updated the unanchored DSO formula on row 17.
+        </div>
+        <div class="traj-step step-miss">
+          <div class="traj-step-tag"><span>Self-check miss</span></div>
+          Recalculated Base, Bull, and Bear cases and verified clean outputs with no Excel errors, but never audited the historical window across forecast columns.
+        </div>
+      </div>
+      <div class="case-evidence">
+        <div class="ev-box ev-fail">
+          <span class="ev-label">Submitted (Failed)</span>
+          <div class="ev-lines">
+            <span>Supporting Schedules!J17: =AVERAGE(G17:I17)</span>
+            <span>Supporting Schedules!L17: =AVERAGE(I17:K17) → 75.15</span>
+            <span>Operating Model!L35: 29.35 · DCF!J16: 12.32</span>
+          </div>
+          <div class="ev-note">Matches Golden at column J (<code>73.43</code>), then drifts across later forecast years and cascades into regression errors across three sheets.</div>
+        </div>
+        <div class="ev-box ev-pass">
+          <span class="ev-label">Expected (Golden)</span>
+          <div class="ev-lines">
+            <span>Supporting Schedules!J17: =AVERAGE($G$17:$I$17)</span>
+            <span>Supporting Schedules!L17: =AVERAGE($G$17:$I$17) → 73.43</span>
+            <span>Operating Model!L35: 34.09 · DCF!J16: 12.50</span>
+          </div>
+          <div class="ev-note">Anchoring the historical DSO window keeps receivables, operating free cash flow, and valuation aligned across all forecast periods.</div>
+        </div>
+      </div>
+      <div class="case-insight">
+        <strong>Capability gap (cross-sheet dependency coverage):</strong> A faulty formula can recalculate cleanly and respond to scenario toggles while still biasing valuation.
+      </div>
+    </article>
+
+    <article class="case-panel" data-panel="1">
+      <div class="case-panel-head">
+        <div class="case-panel-title-wrap">
+          <div class="case-panel-kicker">
+            <span class="case-cat-pill cat-fm">Financial Modeling</span>
+            <code>Financial_Model_06_02</code>
+            <span>Original release</span>
+          </div>
+          <h4 class="case-panel-title">2. The prompt said one thing and the golden file did another</h4>
+        </div>
+      </div>
+      <p class="case-text">The prompt asked the agent to “set Depreciation Rate at 1% monthly”. The golden file charged 1% a year, a twelfth each month: <code>=SUM(L11:L12)*-L17/12</code>. A model that took the prompt at its word wrote the same formula without the division and failed on 522 cells, all of them downstream of depreciation, with every other part of the task correct. Nine of the 15 models we ran on it failed this way. The six that passed did not follow the prompt: they set its wording aside and copied the amortisation block below, which divides a 1% rate by 12, and several said they were unsure which to trust.</p>
+      <div class="case-evidence">
+        <div class="ev-box ev-fail">
+          <span class="ev-label">Prompt</span>
+          <div class="ev-lines">
+            <span>Original: set Depreciation Rate at 1% monthly</span>
+            <span>Verified: set Depreciation Rate at 1%</span>
+          </div>
+        </div>
+        <div class="ev-box ev-pass">
+          <span class="ev-label">Golden formula (original release)</span>
+          <div class="ev-lines">
+            <span>=SUM(L11:L12)*-L17/12</span>
+          </div>
+        </div>
+      </div>
+      <div class="case-insight">
+        <strong>What this measured, and what we changed:</strong> the task scored whether a model guessed which of two sources to believe, not whether it could build the schedule. In Verified the prompt reads “set Depreciation Rate at 1%”, and the golden formula points at the Depreciation Rate row. With that one word gone, 13 of the same 15 pass.
+      </div>
+    </article>
+
+    <article class="case-panel" data-panel="2">
+      <div class="case-panel-head">
+        <div class="case-panel-title-wrap">
+          <div class="case-panel-kicker">
+            <span class="case-cat-pill cat-fm">Financial Modeling</span>
+            <code>Financial_Model_14_04</code>
+            <span>Fable 5.2</span>
+          </div>
+          <h4 class="case-panel-title">3. Sensitivity matrix solved, top-left output anchor omitted</h4>
+        </div>
+        <div class="case-stats">
+          <span class="case-stat stat-warn">Modification: <strong>1,241 / 1,242</strong></span>
+        </div>
+      </div>
+      <p class="case-lede">Built all 25 dynamic formulas across <code>K27:O31</code>; left corner link <code>DCF_Income Approach!J26</code> empty.</p>
+      <div class="traj-steps">
+        <div class="traj-step">
+          <div class="traj-step-tag"><span>Inspect</span></div>
+          Observed that the sensitivity grid and its top-left corner cell <code>DCF_Income Approach!J26</code> were blank.
+        </div>
+        <div class="traj-step">
+          <div class="traj-step-tag"><span>Edit</span></div>
+          Built all 25 dynamic formulas across <code>K27:O31</code> and completed working capital annualization cleanly.
+        </div>
+        <div class="traj-step step-miss">
+          <div class="traj-step-tag"><span>Self-check miss</span></div>
+          Verified that checked scenario <code>M31</code> matched base valuation <code>D29</code> and confirmed recalculation, but left corner link <code>J26</code> empty.
+        </div>
+      </div>
+      <div class="case-evidence">
+        <div class="ev-box ev-fail">
+          <span class="ev-label">Submitted (Failed)</span>
+          <div class="ev-lines">
+            <span>DCF_Income Approach!J26: (empty)</span>
+            <span>Check violated: datatable (1 of 1,242 cells)</span>
+          </div>
+          <div class="ev-note">Every cell inside the 25-cell sensitivity grid passed, yet leaving the table’s anchor link empty failed the task.</div>
+        </div>
+        <div class="ev-box ev-pass">
+          <span class="ev-label">Expected (Golden)</span>
+          <div class="ev-lines">
+            <span>DCF_Income Approach!J26: =D29 → 28,810.17</span>
+          </div>
+          <div class="ev-note">Links the top-left corner of the two-way table directly to the base DCF valuation cell <code>D29</code>.</div>
+        </div>
+      </div>
+      <div class="case-insight">
+        <strong>Capability gap (structured deliverable boundaries):</strong> In a two-variable table, the grid body, axis inputs, and corner reference link are all required deliverables.
+      </div>
+    </article>
+
+    <article class="case-panel" data-panel="3">
+      <div class="case-panel-head">
+        <div class="case-panel-title-wrap">
+          <div class="case-panel-kicker">
+            <span class="case-cat-pill cat-tpl">Template</span>
+            <code>Template_05_02</code>
+            <span>Grok 4.7</span>
+          </div>
+          <h4 class="case-panel-title">4. Cash flow subtotal matches, deferred tax line sign is inverted</h4>
+        </div>
+        <div class="case-stats">
+          <span class="case-stat stat-warn">Modification: <strong>42 / 44</strong></span>
+        </div>
+      </div>
+      <div class="traj-steps">
+        <div class="traj-step">
+          <div class="traj-step-tag"><span>Inspect</span></div>
+          Interpreted row 32 on <code>DeferredTax</code> as the balance-sheet change in deferred tax assets rather than direct cash impact.
+        </div>
+        <div class="traj-step">
+          <div class="traj-step-tag"><span>Edit</span></div>
+          Entered <code>+21</code> for the Year 2 DTA increase and <code>-21</code> for the Year 4 reversal, then subtracted row 32 inside the CFO total.
+        </div>
+        <div class="traj-step step-miss">
+          <div class="traj-step-tag"><span>Self-check miss</span></div>
+          Rechecked sign consistency and kept the balance-change convention because the CFO subtotal reconciled.
+        </div>
+      </div>
+      <div class="case-evidence">
+        <div class="ev-box ev-fail">
+          <span class="ev-label">Submitted (Failed)</span>
+          <div class="ev-lines">
+            <span>DeferredTax!D32: +21 (balance increase)</span>
+            <span>DeferredTax!F32: -21 (balance reversal)</span>
+          </div>
+          <div class="ev-note">42 of 44 target cells passed, including the CFO total, but both deferred tax line items carried inverted signs.</div>
+        </div>
+        <div class="ev-box ev-pass">
+          <span class="ev-label">Expected (Golden)</span>
+          <div class="ev-lines">
+            <span>DeferredTax!D32: =C16-D16 → -21 (cash outflow)</span>
+            <span>DeferredTax!F32: =E16-F16 → +21 (cash inflow)</span>
+          </div>
+          <div class="ev-note">Records direct cash flow impact on the schedule line so downstream sums add directly without sign reversal.</div>
+        </div>
+      </div>
+      <div class="case-insight">
+        <strong>Capability gap (line-item sign convention):</strong> Recording balance-sheet change and subtracting it in CFO yields the same total as recording direct cash flow impact and summing. The row sits in a block headed “Cash Flow Statement”, where each line is by convention its effect on cash, so an increase in a deferred tax asset is a negative entry. The prompt leaves this to the convention, and checking only the subtotal misses the line-level error.
+      </div>
+    </article>
+
+    <article class="case-panel" data-panel="4">
+      <div class="case-panel-head">
+        <div class="case-panel-title-wrap">
+          <div class="case-panel-kicker">
+            <span class="case-cat-pill cat-tpl">Template</span>
+            <code>Template_06_14</code>
+            <span>Sonnet 5.5</span>
+          </div>
+          <h4 class="case-panel-title">5. All target cells solved, intentional blanks overwritten with the text <code>N/A</code> in 24 cells</h4>
+        </div>
+        <div class="case-stats">
+          <span class="case-stat">Modification: <strong>64 / 64</strong></span>
+          <span class="case-stat stat-warn">Regression: <strong>176 / 200</strong></span>
+        </div>
+      </div>
+      <div class="traj-steps">
+        <div class="traj-step">
+          <div class="traj-step-tag"><span>Inspect</span></div>
+          Identified early quarters and full-year columns in <code>SegmentRevenue</code> that lacked a prior comparable period.
+        </div>
+        <div class="traj-step">
+          <div class="traj-step-tag"><span>Edit</span></div>
+          Filled all 64 target formulas accurately, but wrote the text <code>N/A</code> into 24 non-comparable QoQ and YoY cells across Desktop, Mobile, and Total revenue.
+        </div>
+        <div class="traj-step step-miss">
+          <div class="traj-step-tag"><span>Self-check miss</span></div>
+          Ran a verification script that reused its own fill plan as the expected state, checking preservation only outside its written cells.
+        </div>
+      </div>
+      <div class="case-evidence">
+        <div class="ev-box ev-fail">
+          <span class="ev-label">Submitted (Failed)</span>
+          <div class="ev-lines">
+            <span>QoQ (cols C, G, L · rows 12, 19, 24): text N/A (9 cells)</span>
+            <span>YoY (cols C–G · rows 13, 20, 25): text N/A (15 cells)</span>
+          </div>
+          <div class="ev-note">All 64 modification checks passed, but writing text placeholders into 24 blank cells triggered regression failures.</div>
+        </div>
+        <div class="ev-box ev-pass">
+          <span class="ev-label">Expected (Golden)</span>
+          <div class="ev-lines">
+            <span>SegmentRevenue!C12, F25, and 22 siblings: (blank)</span>
+          </div>
+          <div class="ev-note">Leaves non-comparable period cells empty, matching both the input template and Golden spreadsheet.</div>
+        </div>
+      </div>
+      <div class="case-insight">
+        <strong>Capability gap (write boundaries and missing-value semantics):</strong> Blank cells represent an absent comparable period without disrupting numeric filters or downstream formulas.
+      </div>
+    </article>
+  </div>
+
+  <div class="cases-nav">
+    <span id="cases-counter">Case 1 of 5</span>
+    <div class="cases-nav-btns">
+      <button type="button" class="cases-nav-btn" id="case-prev">← Previous</button>
+      <button type="button" class="cases-nav-btn" id="case-next">Next →</button>
+    </div>
+  </div>
+</div>
+      </div>
+    </section>
+
+    <section class="chapter takeaways" id="takeaways" tabindex="-1" aria-labelledby="takeaways-heading">
+      <h2 id="takeaways-heading"><span class="heading-num">7</span> What SpreadsheetBench 2 Verified can tell you about your agent</h2>
+      <div class="chapter-content">
+<p><strong>Cross-sheet financial reasoning.</strong> The Debugging and Financial Modeling tasks come from real financial models and working papers, covering three-statement linkages, DCF and LBO models, debt waterfalls, working capital schedules, and operating driver analyses. Scores across these 247 tasks measure whether an agent can trace dependencies across worksheets, reconcile linked schedules, and edit target cells without breaking surrounding formulas.</p>
+
+<p><strong>Industry conventions without hints.</strong> Many tasks in SpreadsheetBench 2 Verified test whether an agent applies standard financial definitions on its own. In a debt-to-equity task, for example, “debt” means interest-bearing debt (short-term plus long-term debt) rather than long-term debt alone. In the review we changed a task only where it was wrong or could not be solved, never to make it easier. Where the model's own formulas and labels give a finance professional enough direction, the prompt stays short. Performance therefore separates domain understanding from literal instruction following.</p>
+
+<p><strong>Recalculation-safe edits.</strong> The Verified grader recalculates every submission to convergence in LibreOffice, enforces a <code>1e-6</code> tolerance at zero, checks <code>$</code> anchors and hardcode removal, and verifies that the other cells in the scored ranges stay intact. Combined with step and token logs, results show whether an agent's edits give the right values after a full recalculation and how much compute it spends to do so.</p>
+
+<p>SpreadsheetBench 2 Verified provides a reproducible baseline for evaluating financial spreadsheet agents. The tasks, the grader and the run configuration are available from the <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2">dataset</a> and <a href="https://github.com/RUCKBReasoning/SpreadsheetBench-2">code</a> repositories, and a submission should state its harness, its step and time limits, and the dataset version. In future updates, we plan to add new financial workflows, including data visualization tasks grounded in financial analysis. Teams can submit results or report issues through the project website and GitHub.</p>
+      </div>
+    </section>
+
+    </article>
+    </div>
+  </main>
+  <div class="page-footer">
+    <div class="report-end"><small>SpreadsheetBench 2 Verified</small><a href="#top">Back to top ↑</a></div>
+    <!-- site-footer -->
+<footer class="spb-footer">
+  <div class="spb-foot-inner">
+    <div class="spb-foot-project">
+      <a class="spb-brand" href="/"><img src="/static/site/mark.svg" width="30" height="30" alt="">SpreadsheetBench</a>
+      <a class="spb-contact" href="mailto:spreadsheetbench@gmail.com">Contact: spreadsheetbench@gmail.com</a>
+      <nav class="spb-foot-pages" aria-label="Site pages">
+        <a href="/leaderboard/?dataset=v2-verified">Leaderboard</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+    </div>
+    <div class="spb-foot-resources">
+      <nav class="spb-version-links" aria-label="Version 1 resources">
+        <h2>Version 1</h2>
+        <a href="https://openreview.net/pdf?id=KYxzmRLF6i"><img src="/static/site/paper-ink.svg" width="18" height="18" alt="">Paper</a>
+        <a href="https://github.com/RUCKBReasoning/SpreadsheetBench"><img src="/static/site/github.svg" width="18" height="18" alt="">GitHub</a>
+        <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench"><img src="/static/site/huggingface.svg" width="19" height="18" alt="">Dataset</a>
+      </nav>
+      <nav class="spb-version-links" aria-label="Version 2 resources">
+        <h2>Version 2</h2>
+        <a href="https://arxiv.org/abs/2606.29955"><img src="/static/site/paper-ink.svg" width="18" height="18" alt="">Paper</a>
+        <a href="https://github.com/RUCKBReasoning/SpreadsheetBench-2"><img src="/static/site/github.svg" width="18" height="18" alt="">GitHub</a>
+        <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2"><img src="/static/site/huggingface.svg" width="19" height="18" alt="">Dataset</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!-- /site-footer -->
+  </div>
+  <script>
+    const reportHeader = document.querySelector(".site-header");
+    function measureReportHeader() {
+      document.documentElement.style.setProperty("--header-height", reportHeader.offsetHeight + "px");
+    }
+    measureReportHeader();
+    new ResizeObserver(measureReportHeader).observe(reportHeader);
+  </script>
+  <script>
+const sidebar = document.getElementById('report-sidebar');
+const menuToggle = document.getElementById('menu-toggle');
+const closeButton = sidebar.querySelector('.drawer-close');
+const background = document.querySelector('.menu-shade');
+const header = document.querySelector('.site-header');
+const narrow = matchMedia('(max-width: 850px)');
+const article = document.querySelector('.report');
+const titleBlock = document.querySelector('.frontispiece');
+const footer = document.querySelector('.page-footer');
+const links = Array.from(document.querySelectorAll('#report-nav a[href^="#"]'));
+const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+const groups = Array.from(document.querySelectorAll('#report-nav .toc-group'));
+
+function setMenu(open, restoreFocus = true) {
+  document.body.classList.toggle('drawer-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  article.inert = titleBlock.inert = footer.inert = header.inert = open;
+  if (open) {
+    sidebar.setAttribute('role', 'dialog');
+    sidebar.setAttribute('aria-modal', 'true');
+    closeButton.focus();
+  } else {
+    sidebar.removeAttribute('aria-modal');
+    sidebar.removeAttribute('role');
+    if (restoreFocus && narrow.matches) menuToggle.focus({preventScroll: true});
+  }
+}
+
+menuToggle.addEventListener('click', () => setMenu(true));
+closeButton.addEventListener('click', () => setMenu(false));
+background.addEventListener('click', () => setMenu(false));
+sidebar.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || !document.body.classList.contains('drawer-open')) return;
+  setMenu(false, false);
+  if (link.hash && link.getAttribute('href').startsWith('#')) {
+    document.getElementById(link.hash.slice(1))?.focus({preventScroll: true});
+  } else {
+    menuToggle.focus({preventScroll: true});
+  }
+});
+document.addEventListener('keydown', event => {
+  if (!document.body.classList.contains('drawer-open')) return;
+  if (event.key === 'Escape') setMenu(false);
+  if (event.key === 'Tab') {
+    const targets = Array.from(sidebar.querySelectorAll('a[href],button'));
+    const first = targets[0], last = targets[targets.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+let scheduled = false;
+let clickLockUntil = 0;
+
+function applyActiveLink(activeIndex) {
+  groups.forEach(group => group.classList.remove('is-active-group'));
+  links.forEach((link, index) => {
+    if (index === activeIndex) {
+      link.setAttribute('aria-current', 'location');
+      const group = link.closest('.toc-group');
+      if (group) group.classList.add('is-active-group');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
+links.forEach((link, index) => {
+  link.addEventListener('click', () => {
+    applyActiveLink(index);
+    clickLockUntil = performance.now() + 650;
+  });
+});
+
+function markChapter(force = false) {
+  if (!force && performance.now() < clickLockUntil) {
+    scheduled = false;
+    return;
+  }
+  const boundary = header.getBoundingClientRect().bottom + 42;
+  let active = 0;
+  targets.forEach((target, index) => {
+    if (target && target.getBoundingClientRect().top <= boundary) active = index;
+  });
+  if (window.scrollY > 0 && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 3) {
+    active = links.length - 1;
+  }
+  applyActiveLink(active);
+  scheduled = false;
+}
+function update() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(() => markChapter(false));
+}
+narrow.addEventListener('change', () => { setMenu(false, false); markChapter(true); });
+window.addEventListener('scroll', update, {passive: true});
+window.addEventListener('resize', () => markChapter(true));
+window.addEventListener('hashchange', () => {
+  const hashIdx = links.findIndex(l => l.hash === location.hash);
+  if (hashIdx >= 0) {
+    applyActiveLink(hashIdx);
+    clickLockUntil = performance.now() + 650;
+  } else {
+    clickLockUntil = 0;
+    markChapter(true);
+  }
+});
+window.addEventListener('pageshow', () => { clickLockUntil = 0; markChapter(true); });
+markChapter(true);
+
+/* Horizontally draggable tables + edge scroll shadows */
+document.querySelectorAll('[data-drag-shell]').forEach(shell => {
+  const scroller = shell.querySelector('.drag-scroll');
+  if (!scroller) return;
+  function syncScrollState() {
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    shell.classList.toggle('has-overflow', maxScroll > 2);
+    shell.classList.toggle('can-scroll-left', scroller.scrollLeft > 2);
+    shell.classList.toggle('can-scroll-right', scroller.scrollLeft < maxScroll - 2);
+  }
+  let dragging = false, startX = 0, startLeft = 0;
+  scroller.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (scroller.scrollWidth <= scroller.clientWidth + 2) return;
+    dragging = true;
+    startX = e.clientX;
+    startLeft = scroller.scrollLeft;
+    scroller.classList.add('is-dragging');
+    scroller.setPointerCapture(e.pointerId);
+  });
+  scroller.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    scroller.scrollLeft = startLeft - (e.clientX - startX);
+  });
+  function stopDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    scroller.classList.remove('is-dragging');
+    if (e && scroller.hasPointerCapture(e.pointerId)) scroller.releasePointerCapture(e.pointerId);
+  }
+  scroller.addEventListener('pointerup', stopDrag);
+  scroller.addEventListener('pointercancel', stopDrag);
+  scroller.addEventListener('scroll', syncScrollState, {passive: true});
+  window.addEventListener('resize', syncScrollState);
+  syncScrollState();
+});
+
+  </script>
+  <script type="module" src="/blog/spreadsheetbench-2-verified/results.js?v=6709209e"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+[
+  {
+    "model": "Opus 5.5",
+    "scaffold": "Claude Code",
+    "effort": "max",
+    "score": 64.37,
+    "subscores": {
+      "Debugging": 60.61,
+      "Financial model": 71.64,
+      "Template": 62.96
+    },
+    "passed": 159,
+    "passed_by_category": {
+      "Debugging": 60,
+      "Financial model": 48,
+      "Template": 51
+    }
+  },
+  {
+    "model": "Kimi K3.1 Pro",
+    "scaffold": "Claude Code",
+    "effort": "max",
+    "score": 50.20,
+    "subscores": {
+      "Debugging": 43.43,
+      "Financial model": 55.22,
+      "Template": 54.32
+    },
+    "passed": 124,
+    "passed_by_category": {
+      "Debugging": 43,
+      "Financial model": 37,
+      "Template": 44
+    }
+  },
+  {
+    "model": "HY4",
+    "scaffold": "Claude Code",
+    "effort": "high",
+    "score": 49.80,
+    "subscores": {
+      "Debugging": 47.47,
+      "Financial model": 56.72,
+      "Template": 46.91
+    },
+    "passed": 123,
+    "passed_by_category": {
+      "Debugging": 47,
+      "Financial model": 38,
+      "Template": 38
+    }
+  },
+  {
+    "model": "DeepSeek V4.1 Flash-1017",
+    "scaffold": "Claude Code",
+    "effort": "max",
+    "score": 44.94,
+    "subscores": {
+      "Debugging": 46.46,
+      "Financial model": 37.31,
+      "Template": 49.38
+    },
+    "passed": 111,
+    "passed_by_category": {
+      "Debugging": 46,
+      "Financial model": 25,
+      "Template": 40
+    }
+  },
+  {
+    "model": "GPT-6 Astra",
+    "scaffold": "Codex",
+    "effort": "max",
+    "score": 38.06,
+    "subscores": {
+      "Debugging": 15.15,
+      "Financial model": 61.19,
+      "Template": 46.91
+    },
+    "passed": 94,
+    "passed_by_category": {
+      "Debugging": 15,
+      "Financial model": 41,
+      "Template": 38
+    }
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "scaffold": "Codex",
+    "effort": "max",
+    "score": 37.65,
+    "subscores": {
+      "Debugging": 12.12,
+      "Financial model": 59.70,
+      "Template": 50.62
+    },
+    "passed": 93,
+    "passed_by_category": {
+      "Debugging": 12,
+      "Financial model": 40,
+      "Template": 41
+    }
+  },
+  {
+    "model": "DeepSeek V4.1 Flash-1017",
+    "scaffold": "Claude Code",
+    "effort": "high",
+    "score": 40.49,
+    "subscores": {
+      "Debugging": 35.35,
+      "Financial model": 38.81,
+      "Template": 48.15
+    },
+    "passed": 100,
+    "passed_by_category": {
+      "Debugging": 35,
+      "Financial model": 26,
+      "Template": 39
+    }
+  },
+  {
+    "model": "Kimi K3.1 Pro",
+    "scaffold": "Claude Code",
+    "effort": "high",
+    "score": 48.18,
+    "subscores": {
+      "Debugging": 43.43,
+      "Financial model": 50.75,
+      "Template": 51.85
+    },
+    "passed": 119,
+    "passed_by_category": {
+      "Debugging": 43,
+      "Financial model": 34,
+      "Template": 42
+    }
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "scaffold": "Codex",
+    "effort": "xhigh",
+    "score": 38.06,
+    "subscores": {
+      "Debugging": 12.12,
+      "Financial model": 59.70,
+      "Template": 51.85
+    },
+    "passed": 94,
+    "passed_by_category": {
+      "Debugging": 12,
+      "Financial model": 40,
+      "Template": 42
+    }
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "scaffold": "Codex",
+    "effort": "high",
+    "score": 38.46,
+    "subscores": {
+      "Debugging": 13.13,
+      "Financial model": 56.72,
+      "Template": 54.32
+    },
+    "passed": 95,
+    "passed_by_category": {
+      "Debugging": 13,
+      "Financial model": 38,
+      "Template": 44
+    }
+  },
+  {
+    "model": "GPT-6 Luna",
+    "scaffold": "Codex",
+    "effort": "xhigh",
+    "score": 31.17,
+    "subscores": {
+      "Debugging": 8.08,
+      "Financial model": 41.79,
+      "Template": 50.62
+    },
+    "passed": 77,
+    "passed_by_category": {
+      "Debugging": 8,
+      "Financial model": 28,
+      "Template": 41
+    }
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "scaffold": "Codex",
+    "effort": "xhigh",
+    "score": 33.60,
+    "subscores": {
+      "Debugging": 11.11,
+      "Financial model": 44.78,
+      "Template": 51.85
+    },
+    "passed": 83,
+    "passed_by_category": {
+      "Debugging": 11,
+      "Financial model": 30,
+      "Template": 42
+    }
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "scaffold": "Codex",
+    "effort": "xhigh",
+    "score": 44.53,
+    "subscores": {
+      "Debugging": 22.22,
+      "Financial model": 53.73,
+      "Template": 64.20
+    },
+    "passed": 110,
+    "passed_by_category": {
+      "Debugging": 22,
+      "Financial model": 36,
+      "Template": 52
+    }
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "scaffold": "Gemini Agent",
+    "effort": "medium",
+    "score": 63.56,
+    "subscores": {
+      "Debugging": 57.58,
+      "Financial model": 71.64,
+      "Template": 64.20
+    },
+    "passed": 157,
+    "passed_by_category": {
+      "Debugging": 57,
+      "Financial model": 48,
+      "Template": 52
+    },
+    "run": "partner-gemini-4-neon-medium",
+    "run_number": 1,
+    "tasks": 247,
+    "at_50_passed": null,
+    "score_at_50_calls": null,
+    "trials_past_50_calls": 1,
+    "modification": 91.93,
+    "regression": 99.76,
+    "total_cost_usd": 184.88,
+    "minutes_per_task": 3.5,
+    "median_calls": 11,
+    "input_tokens": 228217402,
+    "cached_input_tokens": 200966722,
+    "output_tokens": 4865429,
+    "total_tokens": 233082831
+  }
+]
