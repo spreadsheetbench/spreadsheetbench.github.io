@@ -1,5 +1,5 @@
 import { getModelIcon } from '/static/model-icons/model-icons.js?v=2d600557';
-import { verifiedModelName } from './verified-display.js';
+import { rankVerifiedModels, verifiedModelName } from './verified-display.js?v=fc6ff3f1';
 
 const views = new WeakMap();
 let chartId = 0;
@@ -95,16 +95,6 @@ function column(label, className) {
   return head;
 }
 
-function compareRuns(a, b) {
-  return b.score - a.score ||
-    b.entry.score - a.entry.score ||
-    Number(!a.entry.date) - Number(!b.entry.date) ||
-    (a.entry.date || '').localeCompare(b.entry.date || '') ||
-    a.entry.model.localeCompare(b.entry.model) ||
-    (a.entry.scaffold || '').localeCompare(b.entry.scaffold || '') ||
-    (a.entry.effort || '').localeCompare(b.entry.effort || '');
-}
-
 export function renderScoreCharts(parent, entries, categories, edition = {}, selectedHarness = '') {
   const metrics = new Map([['', 'Overall'], ...Object.entries(categories)]);
   const state = views.get(parent) || { metric: '', ascending: false, expanded: new Set() };
@@ -148,22 +138,8 @@ export function renderScoreCharts(parent, entries, categories, edition = {}, sel
 
   function draw() {
     const active = metrics.get(state.metric);
-    const measure = entry => state.metric ? entry.subscores?.[state.metric] : entry.score;
-    const byModel = new Map();
-    for (const entry of entries) {
-      const score = measure(entry);
-      if (!Number.isFinite(score)) continue;
-      const model = verifiedModelName(entry);
-      const list = byModel.get(model);
-      if (list) list.push({ entry, score });
-      else byModel.set(model, [{ entry, score }]);
-    }
-    const groups = Array.from(byModel, ([model, runs]) => {
-      runs.sort(compareRuns);
-      return { model, best: runs[0], extra: runs.slice(1) };
-    }).sort((a, b) => compareRuns(a.best, b.best));
+    const groups = rankVerifiedModels(entries, state.metric);
     const top = groups[0]?.best.score;
-    groups.forEach((group, index) => { group.rank = index + 1; });
     if (state.ascending) groups.sort((a, b) => a.best.score - b.best.score || b.rank - a.rank);
 
     const tasks = state.metric ? edition.categoryTasks?.[state.metric] : edition.tasks;

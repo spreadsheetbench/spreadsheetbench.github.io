@@ -1,7 +1,8 @@
 import { getModelIcon } from '/static/model-icons/model-icons.js?v=2d600557';
 import { getOrganizationIcon, getOrganizationInitials } from '/static/organization-icons/organization-icons.js?v=75d7057b';
-import { verifiedModelName } from './verified-display.js?v=4bb53de7';
-import { renderScoreCharts } from './score-charts.js?v=2ece330a';
+import { verifiedModelName } from './verified-display.js?v=fc6ff3f1';
+import { renderScoreCharts } from './score-charts.js?v=3a94cb9b';
+import { readLeaderboardData, loadEditionData } from './edition-data.js?v=bbebc8b7';
 
 const byId = id => document.getElementById(id);
 const query = byId('lb-query');
@@ -22,7 +23,6 @@ const knownEditionFiles = new Map([
   ['v1-full', ['leaderboard-v1-full.json']],
 ]);
 
-const jsonCache = new Map();
 const downloadUrls = new Map();
 let catalog = [];
 let editionLinks = new Map();
@@ -42,28 +42,6 @@ function element(tag, content, className) {
   if (content !== undefined) item.textContent = content;
   if (className) item.className = className;
   return item;
-}
-
-function readJSON(path) {
-  let pending = jsonCache.get(path);
-  if (!pending) {
-    pending = fetch(path).then(response => {
-      if (!response.ok) throw new Error('Could not read ' + path + ' (' + response.status + ')');
-      return response.json();
-    }).catch(error => {
-      jsonCache.delete(path);
-      throw error;
-    });
-    jsonCache.set(path, pending);
-  }
-  return pending;
-}
-
-function loadEditionData(item) {
-  return Promise.all([
-    readJSON('/data/' + item.file),
-    item.additionalFile ? readJSON('/data/' + item.additionalFile) : Promise.resolve([])
-  ]);
 }
 
 function loadAnalysisModules() {
@@ -409,11 +387,11 @@ async function selectEdition(nextEdition, { push = false, scrollAnchor = '' } = 
     }
   }, 150);
   try {
-    const [baseline, additions] = await loadEditionData(nextEdition);
+    const { baseline, entries: editionEntries } = await loadEditionData(nextEdition);
     clearTimeout(loadTimer);
     if (token !== activeRequest) return;
     edition = nextEdition;
-    entries = baseline.concat(additions);
+    entries = editionEntries;
     configureResults(baseline);
     if (isVerifiedEdition) {
       if (scrollAnchor && scrollAnchor !== 'ranking') {
@@ -452,9 +430,9 @@ function preloadOtherEditions() {
 
 async function load() {
   const requested = new URLSearchParams(location.search).get('dataset') || 'v2-verified';
-  const catalogPromise = readJSON('/data/leaderboards.json');
+  const catalogPromise = readLeaderboardData('leaderboards.json');
   for (const file of knownEditionFiles.get(requested) || []) {
-    readJSON('/data/' + file).catch(() => {});
+    readLeaderboardData(file).catch(() => {});
   }
   if (requested === 'v2-verified' && location.hash && location.hash !== '#ranking') {
     loadAnalysisModules().catch(() => {});
