@@ -429,7 +429,12 @@ function preloadOtherEditions() {
 }
 
 async function load() {
-  const requested = new URLSearchParams(location.search).get('dataset') || 'v2-verified';
+  const url = new URL(location.href);
+  if (!url.searchParams.get('dataset')) {
+    url.searchParams.set('dataset', 'v2-verified');
+    history.replaceState(history.state, '', url);
+  }
+  const requested = url.searchParams.get('dataset');
   const catalogPromise = readLeaderboardData('leaderboards.json');
   for (const file of knownEditionFiles.get(requested) || []) {
     readLeaderboardData(file).catch(() => {});

@@ -1,0 +1,24 @@
+.org-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3em .5em;
+}
+
+.org-byline > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  max-width: 100%;
+}
+
+.org-byline img {
+  flex: none;
+  width: max(1.5rem, 1.45em);
+  height: max(1.5rem, 1.45em);
+  object-fit: contain;
+}
+
+.report-meta .org-byline {
+  justify-content: center;
+}
