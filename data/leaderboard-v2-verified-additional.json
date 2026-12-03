@@ -219,5 +219,37 @@
       "Financial model": 36,
       "Template": 52
     }
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "scaffold": "Gemini Agent",
+    "effort": "medium",
+    "score": 63.56,
+    "subscores": {
+      "Debugging": 57.58,
+      "Financial model": 71.64,
+      "Template": 64.20
+    },
+    "passed": 157,
+    "passed_by_category": {
+      "Debugging": 57,
+      "Financial model": 48,
+      "Template": 52
+    },
+    "run": "partner-gemini-4-neon-medium",
+    "run_number": 1,
+    "tasks": 247,
+    "at_50_passed": null,
+    "score_at_50_calls": null,
+    "trials_past_50_calls": 1,
+    "modification": 91.93,
+    "regression": 99.76,
+    "total_cost_usd": 184.88,
+    "minutes_per_task": 3.5,
+    "median_calls": 11,
+    "input_tokens": 228217402,
+    "cached_input_tokens": 200966722,
+    "output_tokens": 4865429,
+    "total_tokens": 233082831
   }
 ]
