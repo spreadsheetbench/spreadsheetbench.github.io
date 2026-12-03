@@ -129,6 +129,17 @@
 .sc-model-effort { display: inline-block; white-space: nowrap; color: var(--quiet); font-size: .91em; font-weight: 500; }
 
 .sc-config-value { color: var(--text); font: 550 0.9rem/1.4 var(--sans); overflow-wrap: anywhere; }
+.sc-footnote-ref { margin-inline-start: .1em; line-height: 0; }
+.sc-footnote-ref a { color: var(--accent); }
+.sc-footnote {
+  display: none;
+  margin: 0;
+  padding: .7rem var(--sc-inset);
+  border-top: 1px solid var(--rule);
+  color: var(--quiet);
+  font-size: .875rem;
+}
+.sc-section:has(.sc-row:not([hidden]) .sc-footnote-ref) .sc-footnote { display: block; }
 
 .sc-harness-group {
   display: flex;

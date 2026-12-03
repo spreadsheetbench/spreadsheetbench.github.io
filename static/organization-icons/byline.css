@@ -2,7 +2,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .3em .5em;
+  gap: .5em 1.15em;
 }
 
 .org-byline > span {

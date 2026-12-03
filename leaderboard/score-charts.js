@@ -53,12 +53,21 @@ function modelCell(entry, isChild = false) {
   return cell;
 }
 
-function harnessCell(entry, notes, toggleControl = null) {
+function harnessCell(entry, notes, footnoteId, toggleControl = null) {
   const cell = element('td', 'sc-harness');
   cell.append(element('span', 'sc-mobile-label', 'Harness'));
   const value = element('span', 'sc-config-value', entry.scaffold || '—');
   const note = notes?.[entry.scaffold];
   if (note) value.title = note;
+  if (entry.scaffold === 'Gemini Agent') {
+    const marker = element('sup', 'sc-footnote-ref');
+    const link = element('a', '', '1');
+    link.href = '#' + footnoteId;
+    link.setAttribute('aria-label', 'Gemini Agent footnote 1');
+    link.setAttribute('aria-describedby', footnoteId);
+    marker.append(link);
+    value.append(marker);
+  }
   if (toggleControl) {
     const group = element('div', 'sc-harness-group');
     group.append(value, toggleControl);
@@ -133,7 +142,11 @@ export function renderScoreCharts(parent, entries, categories, edition = {}, sel
   head.setAttribute('role', 'rowgroup');
   body.setAttribute('role', 'rowgroup');
   table.append(caption, head, body);
-  section.append(header, table);
+  const footnote = element('p', 'sc-footnote');
+  footnote.id = id + '-gemini-footnote';
+  footnote.tabIndex = -1;
+  footnote.append(element('sup', '', '1'), ' Results from Google Sheets agent harness.');
+  section.append(header, table, footnote);
   parent.replaceChildren(section);
 
   function draw() {
@@ -179,7 +192,7 @@ export function renderScoreCharts(parent, entries, categories, edition = {}, sel
       tr.append(
         element('td', 'sc-rank', rank),
         modelCell(entry, isChild),
-        harnessCell(entry, edition.harnessNotes, toggleControl),
+        harnessCell(entry, edition.harnessNotes, footnote.id, toggleControl),
         resultCell(score, active, top - score, description)
       );
       for (const metric of others) {
