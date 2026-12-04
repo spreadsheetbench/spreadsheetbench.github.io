@@ -30,12 +30,32 @@
   font-size: 0.9rem;
 }
 
-.sc-controls, .sc-picker {
+.sc-controls {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
+  align-items: end;
+  width: 100%;
+  gap: .8rem 1.1rem;
 }
+.sc-effort { min-width: 0; max-width: 100%; margin: 0; padding: 0; border: 0; }
+.sc-effort legend, .sc-picker > span { padding: 0; color: var(--ink); font: 650 .875rem/1.3 var(--sans); }
+.sc-effort legend { margin-bottom: .3rem; }
+.sc-effort-options {
+  display: flex; flex-wrap: wrap; gap: 2px; padding: 3px;
+  background: #e3eee4; border: 1px solid #b7cab9; border-radius: .5rem;
+}
+.sc-effort-option { position: relative; flex: 1 1 auto; text-align: center; }
+.sc-effort-option input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer;
+}
+.sc-effort-option span {
+  display: block; padding: .42rem .72rem; border-radius: .3rem;
+  color: #365844; font: 600 .875rem/1.4 var(--sans);
+}
+.sc-effort-option:hover span { background: #d0e2d3; }
+.sc-effort-option input:checked + span { background: var(--accent); color: white; }
+.sc-effort-option input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sc-picker { display: grid; gap: .3rem; }
 
 .sc-picker {
   position: relative;
@@ -62,7 +82,7 @@
   content: '';
   position: absolute;
   right: 0.85rem;
-  top: calc(50% - 0.24rem);
+  bottom: 1.1rem;
   width: 0.4rem;
   height: 0.4rem;
   border: solid var(--accent);
@@ -295,8 +315,14 @@
   .sc-result + .sc-secondary { grid-column: 5; }
 }
 
+@media (max-width: 600px) {
+  .sc-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .sc-effort { grid-column: 1 / -1; }
+  .sc-effort-options { width: fit-content; max-width: 100%; }
+  .sc-effort-option span { padding-inline: .48rem; }
+  .sc-picker select { width: 100%; min-width: 0; }
+}
 @media (max-width: 450px) {
-  .sc-controls { width: 100%; }
   .sc-picker { gap: 0.35rem; }
   .sc-picker select { font-size: 0.85rem; padding-left: 0.5rem; padding-right: 1.55rem; }
   .sc-picker::after { right: 0.58rem; }
@@ -308,6 +334,7 @@
 }
 
 @media (forced-colors: active) {
+  .sc-effort-option input:checked + span { outline: 2px solid Highlight; outline-offset: -2px; }
   .sc-fill { background: Highlight; }
   .sc-track { outline: 1px solid CanvasText; }
   .sc-picker select { appearance: auto; }

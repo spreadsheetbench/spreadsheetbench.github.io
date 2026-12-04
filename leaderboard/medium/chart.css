@@ -1,0 +1,18 @@
+.mp-chart.cmp-section {
+  --cmp-sheet: #fff;
+  --cmp-axis: #aeb9bf;
+  --cmp-grid: #e4e9ec;
+  --frontier-color: #50758a;
+  margin: 0; color: var(--ink);
+}
+.mp-chart .cmp-tick-x { border-color: var(--cmp-grid); }
+.mp-chart .mp-frontier { stroke: var(--frontier-color); }
+.mp-chart .cmp-key-line { border-color: var(--frontier-color); }
+.mp-chart .cmp-label-leaders { stroke: #a5b2b9; }
+.mp-chart .cmp-sheet { margin: 0; }
+.mp-chart .mp-point { pointer-events: none; }
+.mp-chart .mp-point::before, .mp-chart .cmp-point-label { pointer-events: auto; cursor: help; }
+.mp-chart .cmp-tooltip.is-visible { pointer-events: auto; }
+.mp-chart .cmp-tip-frontier::before { border-color: var(--frontier-color); }
+.mp-chart .cmp-point-label:not([style]) { visibility: hidden; left: auto; right: 0; }
+.mp-hint { margin: 0; color: var(--quiet); font: .92rem/1.5 var(--sans); }

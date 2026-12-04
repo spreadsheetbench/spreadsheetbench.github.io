@@ -1,0 +1,24 @@
+.medium-page [hidden] { display: none !important; }
+.medium-wrap { width: min(var(--site-width), 90%); margin-inline: auto; }
+.medium-intro { border-bottom: 1px solid var(--rule); background: #eff5ec; }
+.medium-intro .medium-wrap { padding-block: clamp(1.15rem, 2.5vw, 2rem) clamp(1.5rem, 3vw, 2.5rem); }
+.medium-back { display: inline-flex; align-items: center; gap: .45rem; color: var(--accent); font-size: .86rem; font-weight: 600; text-decoration: none; }
+.medium-back:hover { text-decoration: underline; }
+.medium-intro h1 { margin: .65rem 0 .55rem; color: var(--ink); font: 500 clamp(2.3rem, 4.8vw, 4.05rem)/1.05 var(--serif); letter-spacing: -.045em; text-wrap: balance; }
+.medium-intro h1 em { color: var(--accent); font-weight: 400; }
+.medium-intro p { margin: 0; max-width: 49rem; font-size: clamp(.95rem, 1.2vw, 1.05rem); line-height: 1.55; }
+.medium-content { padding-block: clamp(1.2rem, 2.8vw, 2.25rem) clamp(2.3rem, 5vw, 4.25rem); }
+.medium-card { min-width: 0; border: 1px solid var(--rule); border-radius: .65rem; background: #fff; }
+.medium-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; padding: .75rem clamp(.75rem, 2vw, 1.5rem); border-bottom: 1px solid var(--rule); }
+.medium-tabs { display: inline-flex; align-items: center; gap: .18rem; padding: .2rem; border: 1px solid #d4ded4; border-radius: .45rem; background: #f4f7f2; }
+.medium-tabs button { border: 0; border-radius: .28rem; background: transparent; padding: .4rem .8rem; font: 600 .9rem/1.4 var(--sans); color: var(--quiet); cursor: pointer; }
+.medium-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+.medium-tabs button[aria-selected="false"]:hover { background: #e6eee4; color: var(--ink); }
+.medium-count { color: var(--quiet); font: .8rem/1.5 var(--mono); }
+.medium-panel { min-width: 0; padding: clamp(.75rem, 2vw, 1.5rem); }
+#load-status button { border: 0; padding: 0; background: transparent; color: var(--accent); text-decoration: underline; cursor: pointer; }
+@media (max-width: 620px) {
+  .medium-wrap { width: calc(100% - 1.5rem); }
+  .medium-toolbar { align-items: flex-start; }
+  .medium-tabs button { padding: .45rem .7rem; }
+}

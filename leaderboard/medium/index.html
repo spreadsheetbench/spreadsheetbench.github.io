@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medium runs: performance and cost · SpreadsheetBench</title>
+  <meta name="description" content="Compare pass rates and costs for the Medium evaluation batch and its mini-swe-agent references on SpreadsheetBench V2 Verified.">
+  <link rel="canonical" href="https://spreadsheetbench.github.io/leaderboard/medium/">
+  <link rel="icon" type="image/svg+xml" href="/static/site/mark.svg">
+  <link rel="stylesheet" href="/static/site/site.css?v=38ea7247">
+  <link rel="stylesheet" href="/leaderboard/comparison-charts.css?v=6eefc313">
+  <link rel="stylesheet" href="./medium.css?v=03dca51a">
+  <link rel="stylesheet" href="./chart.css?v=c04a4f93">
+  <link rel="stylesheet" href="./table.css?v=333d6570">
+  <script type="module" src="./medium.js?v=f960f925"></script>
+</head>
+<body>
+<!-- site-header -->
+<a class="spb-skip" href="#main">Skip to content</a>
+<header class="spb-header">
+  <div class="spb-bar">
+    <a class="spb-brand" href="/"><img src="/static/site/mark.svg" alt="" width="32" height="32">SpreadsheetBench</a>
+    <nav class="spb-nav" aria-label="Main navigation">
+      <a href="/">Overview</a>
+      <a href="/leaderboard/?dataset=v2-verified" aria-current="location">Leaderboard</a>
+      <a href="/v1/">Version 1</a>
+      <a href="/v2/">Version 2</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<script src="/static/site/navigation.js?v=8ae5ae07" defer></script>
+<!-- /site-header -->
+<main id="main" class="medium-page">
+  <header class="medium-intro">
+    <div class="medium-wrap">
+      <a href="/leaderboard/?dataset=v2-verified" class="medium-back"><span aria-hidden="true">←</span> V2 Verified leaderboard</a>
+      <h1>Medium runs: <em>performance and cost</em></h1>
+      <p>Compare the Medium evaluation batch with the same models running in mini-swe-agent. Both the harness and the reasoning effort can differ between runs.</p>
+    </div>
+  </header>
+  <div class="medium-wrap medium-content">
+    <p id="load-status" role="status">Loading results…</p>
+    <noscript><p>Enable JavaScript to explore the chart and comparison table.</p></noscript>
+    <div class="medium-card" id="analysis" hidden>
+      <div class="medium-toolbar">
+        <div class="medium-tabs" role="tablist" aria-label="Analysis view">
+          <button type="button" id="chart-tab" role="tab" aria-controls="chart-panel" aria-selected="true">Pareto chart</button>
+          <button type="button" id="table-tab" role="tab" aria-controls="table-panel" aria-selected="false" tabindex="-1">Comparison table</button>
+        </div>
+        <span class="medium-count" id="batch-size"></span>
+      </div>
+      <section id="chart-panel" class="medium-panel" role="tabpanel" aria-labelledby="chart-tab"></section>
+      <section id="table-panel" class="medium-panel" role="tabpanel" aria-labelledby="table-tab" hidden></section>
+    </div>
+  </div>
+</main>
+<!-- site-footer -->
+<footer class="spb-footer">
+  <div class="spb-foot-inner">
+    <div class="spb-foot-project">
+      <a class="spb-brand" href="/"><img src="/static/site/mark.svg" width="30" height="30" alt="">SpreadsheetBench</a>
+      <a class="spb-contact" href="mailto:spreadsheetbench@gmail.com">Contact: spreadsheetbench@gmail.com</a>
+      <nav class="spb-foot-pages" aria-label="Site pages">
+        <a href="/leaderboard/?dataset=v2-verified">Leaderboard</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+    </div>
+    <div class="spb-foot-resources">
+      <nav class="spb-version-links" aria-label="Version 1 resources">
+        <h2>Version 1</h2>
+        <a href="https://openreview.net/pdf?id=KYxzmRLF6i"><img src="/static/site/paper-ink.svg" width="18" height="18" alt="">Paper</a>
+        <a href="https://github.com/RUCKBReasoning/SpreadsheetBench"><img src="/static/site/github.svg" width="18" height="18" alt="">GitHub</a>
+        <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench"><img src="/static/site/huggingface.svg" width="19" height="18" alt="">Dataset</a>
+      </nav>
+      <nav class="spb-version-links" aria-label="Version 2 resources">
+        <h2>Version 2</h2>
+        <a href="https://arxiv.org/abs/2606.29955"><img src="/static/site/paper-ink.svg" width="18" height="18" alt="">Paper</a>
+        <a href="https://github.com/RUCKBReasoning/SpreadsheetBench-2"><img src="/static/site/github.svg" width="18" height="18" alt="">GitHub</a>
+        <a href="https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2"><img src="/static/site/huggingface.svg" width="19" height="18" alt="">Dataset</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

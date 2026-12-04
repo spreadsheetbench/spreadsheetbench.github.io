@@ -1,13 +1,14 @@
 import { getModelIcon } from '/static/model-icons/model-icons.js?v=2d600557';
 import { getOrganizationIcon, getOrganizationInitials } from '/static/organization-icons/organization-icons.js?v=75d7057b';
 import { verifiedModelName } from './verified-display.js?v=fc6ff3f1';
-import { renderScoreCharts } from './score-charts.js?v=c160193e';
+import { renderScoreCharts } from './score-charts.js?v=1121d7b0';
 import { readLeaderboardData, loadEditionData } from './edition-data.js?v=bbebc8b7';
 
 const byId = id => document.getElementById(id);
 const query = byId('lb-query');
 const harness = byId('lb-harness');
-const effort = byId('lb-effort');
+const effortFilter = byId('lb-effort-filter');
+const effortOptions = byId('lb-effort');
 const status = byId('lb-status');
 const defaultQueryPlaceholder = query.placeholder;
 const defaultQueryLabel = query.labels[0]?.textContent || defaultQueryPlaceholder;
@@ -32,6 +33,7 @@ let entries = [];
 let scoreKey = '';
 let descending = true;
 let isVerifiedEdition = false;
+let updateVerifiedScores;
 let showDate = false;
 let activeRequest = 0;
 let analysisModulesPromise = null;
@@ -206,10 +208,28 @@ function verifiedDisplayRuns(entries, edition) {
   });
 }
 
-function matches(entry) {
+function configureEffortOptions() {
+  const available = new Set(entries.map(entry => entry.effort).filter(Boolean));
+  const values = ['low', 'medium', 'high', 'xhigh', 'max'];
+  const ordered = [...new Set([...values, ...available])].filter(value => available.has(value));
+  const labels = { '': 'All', low: 'Low', medium: 'Medium', high: 'High', xhigh: 'xHigh', max: 'Max' };
+  const choices = ['', ...ordered].map(value => {
+    const label = element('label', undefined, 'sc-effort-option');
+    const input = element('input');
+    input.type = 'radio';
+    input.name = 'reasoning-effort';
+    input.value = value;
+    input.checked = value === '';
+    label.append(input, element('span', labels[value] ?? value));
+    return label;
+  });
+  effortOptions.replaceChildren(...choices);
+}
+
+function matches(entry, selectedEffort) {
   if (status.value && String(verified(entry)) !== status.value) return false;
   if (harness.value && entry.scaffold !== harness.value) return false;
-  if (effort.value && !entry.fixedEffort && entry.effort !== effort.value) return false;
+  if (selectedEffort && !entry.fixedEffort && entry.effort !== selectedEffort) return false;
   const fields = [entry.model, entry.scaffold, entry.effort];
   if (!isVerifiedEdition) fields.push(entry.organization);
   const searchable = fields.join(' ').toLowerCase();
@@ -217,7 +237,8 @@ function matches(entry) {
 }
 
 function renderRows() {
-  const visible = entries.filter(matches);
+  const selectedEffort = isVerifiedEdition && effortOptions.querySelector('input:checked')?.value;
+  const visible = entries.filter(entry => matches(entry, selectedEffort));
   const resultCount = visible.length;
   byId('lb-empty').hidden = resultCount > 0;
   byId('lb-empty-message').textContent = entries.length ? 'No matching results.' : 'No results have been added yet.';
@@ -229,7 +250,8 @@ function renderRows() {
     byId('lb-count').textContent = resultCount === entries.length
       ? totalModels + ' model' + (totalModels === 1 ? '' : 's') + ' · ' + runsLabel
       : visibleModels + ' of ' + totalModels + ' models' + (resultCount ? ' · ' + runsLabel : '');
-    renderScoreCharts(byId('scores'), visible, edition.categories, edition);
+    if (updateVerifiedScores) updateVerifiedScores(visible);
+    else updateVerifiedScores = renderScoreCharts(byId('scores'), visible, edition.categories, edition, harness.value, effortFilter);
     return;
   }
   const total = entries.length + ' result' + (entries.length === 1 ? '' : 's');
@@ -321,6 +343,7 @@ function configureTableLayout() {
 }
 
 function configureResults(sourceEntries) {
+  updateVerifiedScores = null;
   scoreKey = '';
   descending = true;
   query.value = '';
@@ -351,16 +374,10 @@ function configureResults(sourceEntries) {
     download.setAttribute('download', '');
   }
   isVerifiedEdition = edition.id === 'v2-verified';
+  byId('lb-medium-link').hidden = !isVerifiedEdition;
   showDate = entries.some(entry => entry.date);
-  effort.replaceChildren(new Option('All reasoning efforts', ''));
-  if (isVerifiedEdition) {
-    const values = new Set(entries.map(entry => entry.effort).filter(Boolean));
-    const common = ['low', 'medium', 'high', 'xhigh', 'max'];
-    for (const value of [...new Set([...common, ...values])]) {
-      if (values.has(value)) effort.add(new Option(value, value));
-    }
-  }
-  byId('lb-effort-filter').hidden = !isVerifiedEdition;
+  if (isVerifiedEdition) configureEffortOptions();
+  effortFilter.hidden = !isVerifiedEdition;
   const hasStatusOptions = !isVerifiedEdition && new Set(entries.map(verified)).size > 1;
   byId('lb-status-filter').hidden = !hasStatusOptions;
   harness.replaceChildren();
@@ -494,10 +511,11 @@ window.addEventListener('popstate', () => {
 
 query.addEventListener('input', renderRows);
 harness.addEventListener('change', renderRows);
-effort.addEventListener('change', renderRows);
+effortOptions.addEventListener('change', renderRows);
 status.addEventListener('change', renderRows);
 byId('lb-reset').addEventListener('click', () => {
-  query.value = harness.value = effort.value = status.value = '';
+  query.value = harness.value = status.value = '';
+  if (isVerifiedEdition) effortOptions.querySelector('input[value=""]').checked = true;
   renderRows();
   query.focus();
 });
