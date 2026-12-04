@@ -251,5 +251,872 @@
     "cached_input_tokens": 200966722,
     "output_tokens": 4865429,
     "total_tokens": 233082831
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "scaffold": "Antigravity",
+    "effort": "medium",
+    "score": 59.51,
+    "subscores": {
+      "Debugging": 48.48,
+      "Financial model": 73.13,
+      "Template": 61.73
+    },
+    "passed": 147,
+    "passed_by_category": {
+      "Debugging": 48,
+      "Financial model": 49,
+      "Template": 50
+    },
+    "tasks": 247,
+    "modification": 91.54,
+    "regression": 99.78,
+    "total_cost_usd": 231.54,
+    "cost_tasks_reported": 246,
+    "median_duration_minutes": 5.3,
+    "median_agent_steps": 17,
+    "input_tokens": 343957310,
+    "cached_input_tokens": 313278828,
+    "outcomes": {
+      "passed": 147,
+      "failed_regression_only": 10,
+      "failed_modification_90_plus": 43,
+      "failed_modification_50_to_90": 34,
+      "failed_modification_below_50": 13
+    },
+    "output_tokens": 6167298,
+    "output_token_tasks_reported": 246,
+    "comparison_baseline": {
+      "passed": 124,
+      "total_cost_usd": 1378.31
+    }
+  },
+  {
+    "model": "Gemini 4 Hydrogen",
+    "scaffold": "Antigravity",
+    "effort": "medium",
+    "score": 54.25,
+    "subscores": {
+      "Debugging": 47.47,
+      "Financial model": 58.21,
+      "Template": 59.26
+    },
+    "passed": 134,
+    "passed_by_category": {
+      "Debugging": 47,
+      "Financial model": 39,
+      "Template": 48
+    },
+    "tasks": 247,
+    "modification": 87.71,
+    "regression": 99.82,
+    "total_cost_usd": 92.45,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 2.3,
+    "median_agent_steps": 16,
+    "input_tokens": 298324184,
+    "cached_input_tokens": 272932341,
+    "outcomes": {
+      "passed": 134,
+      "failed_regression_only": 9,
+      "failed_modification_90_plus": 42,
+      "failed_modification_50_to_90": 40,
+      "failed_modification_below_50": 22
+    },
+    "output_tokens": 4519142,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 132,
+      "total_cost_usd": 187.23
+    }
+  },
+  {
+    "model": "Fable 5.2",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "score": 51.82,
+    "subscores": {
+      "Debugging": 61.62,
+      "Financial model": 64.18,
+      "Template": 29.63
+    },
+    "passed": 128,
+    "passed_by_category": {
+      "Debugging": 61,
+      "Financial model": 43,
+      "Template": 24
+    },
+    "tasks": 247,
+    "modification": 90.59,
+    "regression": 99.66,
+    "total_cost_usd": 348.98,
+    "cost_tasks_reported": 246,
+    "median_duration_minutes": 2.7,
+    "median_agent_steps": 10,
+    "input_tokens": 231346601,
+    "cached_input_tokens": 214228997,
+    "outcomes": {
+      "passed": 128,
+      "failed_regression_only": 26,
+      "failed_modification_90_plus": 45,
+      "failed_modification_50_to_90": 32,
+      "failed_modification_below_50": 16
+    },
+    "output_tokens": 3384383,
+    "output_token_tasks_reported": 246,
+    "comparison_baseline": {
+      "passed": 173,
+      "total_cost_usd": 4055.18
+    }
+  },
+  {
+    "model": "Fable 5.1",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "score": 48.99,
+    "subscores": {
+      "Debugging": 43.43,
+      "Financial model": 53.73,
+      "Template": 51.85
+    },
+    "passed": 121,
+    "passed_by_category": {
+      "Debugging": 43,
+      "Financial model": 36,
+      "Template": 42
+    },
+    "tasks": 247,
+    "modification": 86.01,
+    "regression": 99.85,
+    "total_cost_usd": 355.91,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 2.2,
+    "median_agent_steps": 10,
+    "input_tokens": 183253326,
+    "cached_input_tokens": 169389612,
+    "outcomes": {
+      "passed": 121,
+      "failed_regression_only": 7,
+      "failed_modification_90_plus": 53,
+      "failed_modification_50_to_90": 42,
+      "failed_modification_below_50": 24
+    },
+    "output_tokens": 2811205,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 148,
+      "total_cost_usd": 1293.3
+    }
+  },
+  {
+    "model": "HY4",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 48.58,
+    "subscores": {
+      "Debugging": 40.4,
+      "Financial model": 55.22,
+      "Template": 53.09
+    },
+    "passed": 120,
+    "passed_by_category": {
+      "Debugging": 40,
+      "Financial model": 37,
+      "Template": 43
+    },
+    "tasks": 247,
+    "modification": 82.54,
+    "regression": 99.79,
+    "total_cost_usd": 115.45,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 16.7,
+    "median_agent_steps": 64,
+    "input_tokens": 2335185481,
+    "cached_input_tokens": 2253151232,
+    "outcomes": {
+      "passed": 120,
+      "failed_regression_only": 4,
+      "failed_modification_90_plus": 42,
+      "failed_modification_50_to_90": 47,
+      "failed_modification_below_50": 34
+    },
+    "output_tokens": 27129572,
+    "output_token_tasks_reported": 243,
+    "comparison_baseline": {
+      "passed": 124,
+      "total_cost_usd": 116.83
+    }
+  },
+  {
+    "model": "Opus 5.5",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "score": 47.37,
+    "subscores": {
+      "Debugging": 45.45,
+      "Financial model": 56.72,
+      "Template": 41.98
+    },
+    "passed": 117,
+    "passed_by_category": {
+      "Debugging": 45,
+      "Financial model": 38,
+      "Template": 34
+    },
+    "tasks": 247,
+    "modification": 86.55,
+    "regression": 99.79,
+    "total_cost_usd": 128.99,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 1.3,
+    "median_agent_steps": 9,
+    "input_tokens": 159696671,
+    "cached_input_tokens": 148541373,
+    "outcomes": {
+      "passed": 117,
+      "failed_regression_only": 15,
+      "failed_modification_90_plus": 46,
+      "failed_modification_50_to_90": 46,
+      "failed_modification_below_50": 23
+    },
+    "output_tokens": 2212417,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 154,
+      "total_cost_usd": 1023.46
+    }
+  },
+  {
+    "model": "Kimi K3.1 Pro",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 47.37,
+    "subscores": {
+      "Debugging": 41.41,
+      "Financial model": 44.78,
+      "Template": 56.79
+    },
+    "passed": 117,
+    "passed_by_category": {
+      "Debugging": 41,
+      "Financial model": 30,
+      "Template": 46
+    },
+    "tasks": 247,
+    "modification": 80.65,
+    "regression": 99.03,
+    "total_cost_usd": 192.51,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 3.9,
+    "median_agent_steps": 23,
+    "input_tokens": 830119307,
+    "cached_input_tokens": 786369176,
+    "outcomes": {
+      "passed": 117,
+      "failed_regression_only": 4,
+      "failed_modification_90_plus": 40,
+      "failed_modification_50_to_90": 47,
+      "failed_modification_below_50": 39
+    },
+    "output_tokens": 4533183,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 122,
+      "total_cost_usd": 216.53
+    }
+  },
+  {
+    "model": "MiMo V2.6 Flash",
+    "scaffold": "MiMo Code",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 45.75,
+    "subscores": {
+      "Debugging": 41.41,
+      "Financial model": 46.27,
+      "Template": 50.62
+    },
+    "passed": 113,
+    "passed_by_category": {
+      "Debugging": 41,
+      "Financial model": 31,
+      "Template": 41
+    },
+    "tasks": 247,
+    "modification": 85.12,
+    "regression": 99.85,
+    "total_cost_usd": 24.4,
+    "cost_tasks_reported": 246,
+    "median_duration_minutes": 14.4,
+    "median_agent_steps": 41,
+    "input_tokens": 1946997155,
+    "cached_input_tokens": 1852663424,
+    "outcomes": {
+      "passed": 113,
+      "failed_regression_only": 5,
+      "failed_modification_90_plus": 53,
+      "failed_modification_50_to_90": 52,
+      "failed_modification_below_50": 24
+    },
+    "output_tokens": 3727653,
+    "output_token_tasks_reported": 246,
+    "comparison_baseline": {
+      "passed": 106,
+      "total_cost_usd": 62.42
+    }
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "scaffold": "Codex",
+    "effort": "medium",
+    "score": 42.51,
+    "subscores": {
+      "Debugging": 17.17,
+      "Financial model": 62.69,
+      "Template": 56.79
+    },
+    "passed": 105,
+    "passed_by_category": {
+      "Debugging": 17,
+      "Financial model": 42,
+      "Template": 46
+    },
+    "tasks": 247,
+    "modification": 81.63,
+    "regression": 99.27,
+    "total_cost_usd": 170.67,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 1.7,
+    "median_agent_steps": 12,
+    "input_tokens": 110146512,
+    "cached_input_tokens": 101347499,
+    "outcomes": {
+      "passed": 105,
+      "failed_regression_only": 17,
+      "failed_modification_90_plus": 36,
+      "failed_modification_50_to_90": 55,
+      "failed_modification_below_50": 34
+    },
+    "output_tokens": 1053988,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 109,
+      "total_cost_usd": 485.18
+    }
+  },
+  {
+    "model": "Sonnet 5.5",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "score": 41.3,
+    "subscores": {
+      "Debugging": 37.37,
+      "Financial model": 44.78,
+      "Template": 43.21
+    },
+    "passed": 102,
+    "passed_by_category": {
+      "Debugging": 37,
+      "Financial model": 30,
+      "Template": 35
+    },
+    "tasks": 247,
+    "modification": 83.89,
+    "regression": 99.75,
+    "total_cost_usd": 51.09,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 1.0,
+    "median_agent_steps": 7,
+    "input_tokens": 100997734,
+    "cached_input_tokens": 91704516,
+    "outcomes": {
+      "passed": 102,
+      "failed_regression_only": 11,
+      "failed_modification_90_plus": 56,
+      "failed_modification_50_to_90": 49,
+      "failed_modification_below_50": 29
+    },
+    "output_tokens": 1868995,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 160,
+      "total_cost_usd": 1021.6
+    }
+  },
+  {
+    "model": "DeepSeek V4.1 Flash-1017",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 40.49,
+    "subscores": {
+      "Debugging": 32.32,
+      "Financial model": 32.84,
+      "Template": 56.79
+    },
+    "passed": 100,
+    "passed_by_category": {
+      "Debugging": 32,
+      "Financial model": 22,
+      "Template": 46
+    },
+    "tasks": 247,
+    "modification": 82.82,
+    "regression": 99.37,
+    "total_cost_usd": 32.04,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 5.0,
+    "median_agent_steps": 36,
+    "input_tokens": 1136861149,
+    "cached_input_tokens": 1104315324,
+    "outcomes": {
+      "passed": 100,
+      "failed_regression_only": 6,
+      "failed_modification_90_plus": 55,
+      "failed_modification_50_to_90": 60,
+      "failed_modification_below_50": 26
+    },
+    "output_tokens": 13044428,
+    "output_token_tasks_reported": 243,
+    "comparison_baseline": {
+      "passed": 108,
+      "total_cost_usd": 41.26
+    }
+  },
+  {
+    "model": "HY4 Flash",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 39.68,
+    "subscores": {
+      "Debugging": 29.29,
+      "Financial model": 43.28,
+      "Template": 49.38
+    },
+    "passed": 98,
+    "passed_by_category": {
+      "Debugging": 29,
+      "Financial model": 29,
+      "Template": 40
+    },
+    "tasks": 247,
+    "modification": 81.52,
+    "regression": 99.8,
+    "total_cost_usd": 6.8,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 5.1,
+    "median_agent_steps": 37,
+    "input_tokens": 823628511,
+    "cached_input_tokens": 791142710,
+    "outcomes": {
+      "passed": 98,
+      "failed_regression_only": 2,
+      "failed_modification_90_plus": 64,
+      "failed_modification_50_to_90": 48,
+      "failed_modification_below_50": 35
+    },
+    "output_tokens": 7671122,
+    "output_token_tasks_reported": 244,
+    "comparison_baseline": {
+      "passed": 92,
+      "total_cost_usd": 4.07
+    }
+  },
+  {
+    "model": "Inkling 2 Small",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 38.87,
+    "subscores": {
+      "Debugging": 24.24,
+      "Financial model": 46.27,
+      "Template": 50.62
+    },
+    "passed": 96,
+    "passed_by_category": {
+      "Debugging": 24,
+      "Financial model": 31,
+      "Template": 41
+    },
+    "tasks": 247,
+    "modification": 79.95,
+    "regression": 99.84,
+    "total_cost_usd": 29.02,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 2.1,
+    "median_agent_steps": 24,
+    "input_tokens": 725605756,
+    "cached_input_tokens": 694773888,
+    "outcomes": {
+      "passed": 96,
+      "failed_regression_only": 7,
+      "failed_modification_90_plus": 53,
+      "failed_modification_50_to_90": 47,
+      "failed_modification_below_50": 44
+    },
+    "output_tokens": 7100086,
+    "output_token_tasks_reported": 246,
+    "comparison_baseline": {
+      "passed": 111,
+      "total_cost_usd": 77.41
+    }
+  },
+  {
+    "model": "Inkling 2 Mini",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 38.46,
+    "subscores": {
+      "Debugging": 23.23,
+      "Financial model": 41.79,
+      "Template": 54.32
+    },
+    "passed": 95,
+    "passed_by_category": {
+      "Debugging": 23,
+      "Financial model": 28,
+      "Template": 44
+    },
+    "tasks": 247,
+    "modification": 80.2,
+    "regression": 99.77,
+    "total_cost_usd": 45.28,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 5.2,
+    "median_agent_steps": 51,
+    "input_tokens": 1742813757,
+    "cached_input_tokens": 1312240192,
+    "outcomes": {
+      "passed": 95,
+      "failed_regression_only": 8,
+      "failed_modification_90_plus": 46,
+      "failed_modification_50_to_90": 60,
+      "failed_modification_below_50": 38
+    },
+    "output_tokens": 15428725,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 97,
+      "total_cost_usd": 65.06
+    }
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "scaffold": "Codex",
+    "effort": "medium",
+    "score": 36.84,
+    "subscores": {
+      "Debugging": 14.14,
+      "Financial model": 53.73,
+      "Template": 50.62
+    },
+    "passed": 91,
+    "passed_by_category": {
+      "Debugging": 14,
+      "Financial model": 36,
+      "Template": 41
+    },
+    "tasks": 247,
+    "modification": 77.8,
+    "regression": 99.09,
+    "total_cost_usd": 82.07,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 3.0,
+    "median_agent_steps": 17,
+    "input_tokens": 260101459,
+    "cached_input_tokens": 245984386,
+    "outcomes": {
+      "passed": 91,
+      "failed_regression_only": 14,
+      "failed_modification_90_plus": 41,
+      "failed_modification_50_to_90": 58,
+      "failed_modification_below_50": 43
+    },
+    "output_tokens": 2218572,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 99,
+      "total_cost_usd": 145.64
+    }
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "scaffold": "Codex",
+    "effort": "medium",
+    "score": 35.22,
+    "subscores": {
+      "Debugging": 9.09,
+      "Financial model": 55.22,
+      "Template": 50.62
+    },
+    "passed": 87,
+    "passed_by_category": {
+      "Debugging": 9,
+      "Financial model": 37,
+      "Template": 41
+    },
+    "tasks": 247,
+    "modification": 76.98,
+    "regression": 99.27,
+    "total_cost_usd": 76.09,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 2.2,
+    "median_agent_steps": 19,
+    "input_tokens": 235599803,
+    "cached_input_tokens": 222168200,
+    "outcomes": {
+      "passed": 87,
+      "failed_regression_only": 11,
+      "failed_modification_90_plus": 46,
+      "failed_modification_50_to_90": 57,
+      "failed_modification_below_50": 46
+    },
+    "output_tokens": 2030054,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 98,
+      "total_cost_usd": 121.64
+    }
+  },
+  {
+    "model": "Haiku 5.5",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "score": 33.6,
+    "subscores": {
+      "Debugging": 23.23,
+      "Financial model": 38.81,
+      "Template": 41.98
+    },
+    "passed": 83,
+    "passed_by_category": {
+      "Debugging": 23,
+      "Financial model": 26,
+      "Template": 34
+    },
+    "tasks": 247,
+    "modification": 82.44,
+    "regression": 99.66,
+    "total_cost_usd": 36.3,
+    "cost_tasks_reported": 246,
+    "median_duration_minutes": 2.5,
+    "median_agent_steps": 17,
+    "input_tokens": 462072515,
+    "cached_input_tokens": 440918472,
+    "outcomes": {
+      "passed": 83,
+      "failed_regression_only": 17,
+      "failed_modification_90_plus": 56,
+      "failed_modification_50_to_90": 60,
+      "failed_modification_below_50": 31
+    },
+    "output_tokens": 8680832,
+    "output_token_tasks_reported": 246,
+    "comparison_baseline": {
+      "passed": 119,
+      "total_cost_usd": 240.11
+    }
+  },
+  {
+    "model": "Opus 4.6",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "score": 31.17,
+    "subscores": {
+      "Debugging": 16.16,
+      "Financial model": 28.36,
+      "Template": 51.85
+    },
+    "passed": 77,
+    "passed_by_category": {
+      "Debugging": 16,
+      "Financial model": 19,
+      "Template": 42
+    },
+    "tasks": 247,
+    "modification": 75.77,
+    "regression": 99.72,
+    "total_cost_usd": 272.29,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 3.7,
+    "median_agent_steps": 7,
+    "input_tokens": 175263667,
+    "cached_input_tokens": 159738822,
+    "outcomes": {
+      "passed": 77,
+      "failed_regression_only": 6,
+      "failed_modification_90_plus": 54,
+      "failed_modification_50_to_90": 62,
+      "failed_modification_below_50": 48
+    },
+    "output_tokens": 3755346,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 98,
+      "total_cost_usd": 447.22
+    }
+  },
+  {
+    "model": "GPT-6 Luna",
+    "scaffold": "Codex",
+    "effort": "medium",
+    "score": 28.34,
+    "subscores": {
+      "Debugging": 11.11,
+      "Financial model": 31.34,
+      "Template": 46.91
+    },
+    "passed": 70,
+    "passed_by_category": {
+      "Debugging": 11,
+      "Financial model": 21,
+      "Template": 38
+    },
+    "tasks": 247,
+    "modification": 73.6,
+    "regression": 99.76,
+    "total_cost_usd": 5.66,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 2.2,
+    "median_agent_steps": 14,
+    "input_tokens": 196233208,
+    "cached_input_tokens": 181398708,
+    "outcomes": {
+      "passed": 70,
+      "failed_regression_only": 6,
+      "failed_modification_90_plus": 55,
+      "failed_modification_50_to_90": 63,
+      "failed_modification_below_50": 53
+    },
+    "output_tokens": 3974671,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 91,
+      "total_cost_usd": 12.8
+    }
+  },
+  {
+    "model": "GLM 5.3 Flash",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 27.94,
+    "subscores": {
+      "Debugging": 22.22,
+      "Financial model": 32.84,
+      "Template": 30.86
+    },
+    "passed": 69,
+    "passed_by_category": {
+      "Debugging": 22,
+      "Financial model": 22,
+      "Template": 25
+    },
+    "tasks": 247,
+    "modification": 74.26,
+    "regression": 98.92,
+    "total_cost_usd": 17.76,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 1.9,
+    "median_agent_steps": 13,
+    "input_tokens": 443173675,
+    "cached_input_tokens": 418719520,
+    "outcomes": {
+      "passed": 69,
+      "failed_regression_only": 6,
+      "failed_modification_90_plus": 59,
+      "failed_modification_50_to_90": 63,
+      "failed_modification_below_50": 50
+    },
+    "output_tokens": 7210140,
+    "output_token_tasks_reported": 244,
+    "comparison_baseline": {
+      "passed": 101,
+      "total_cost_usd": 64.24
+    }
+  },
+  {
+    "model": "Sonnet 5",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "score": 27.53,
+    "subscores": {
+      "Debugging": 8.08,
+      "Financial model": 38.81,
+      "Template": 41.98
+    },
+    "passed": 68,
+    "passed_by_category": {
+      "Debugging": 8,
+      "Financial model": 26,
+      "Template": 34
+    },
+    "tasks": 247,
+    "modification": 71.88,
+    "regression": 99.79,
+    "total_cost_usd": 175.11,
+    "cost_tasks_reported": 246,
+    "median_duration_minutes": 3.4,
+    "median_agent_steps": 19,
+    "input_tokens": 440108135,
+    "cached_input_tokens": 423883268,
+    "outcomes": {
+      "passed": 68,
+      "failed_regression_only": 1,
+      "failed_modification_90_plus": 53,
+      "failed_modification_50_to_90": 69,
+      "failed_modification_below_50": 56
+    },
+    "output_tokens": 5080470,
+    "output_token_tasks_reported": 246,
+    "comparison_baseline": {
+      "passed": 105,
+      "total_cost_usd": 857.2
+    }
+  },
+  {
+    "model": "Mistral Large 4.0",
+    "scaffold": "Mistral Vibe",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 24.7,
+    "subscores": {
+      "Debugging": 13.13,
+      "Financial model": 23.88,
+      "Template": 39.51
+    },
+    "passed": 61,
+    "passed_by_category": {
+      "Debugging": 13,
+      "Financial model": 16,
+      "Template": 32
+    },
+    "tasks": 247,
+    "modification": 68.94,
+    "regression": 99.19,
+    "total_cost_usd": 83.7,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 12.4,
+    "median_agent_steps": 29,
+    "input_tokens": 687244450,
+    "cached_input_tokens": 664211968,
+    "outcomes": {
+      "passed": 61,
+      "failed_regression_only": 7,
+      "failed_modification_90_plus": 45,
+      "failed_modification_50_to_90": 69,
+      "failed_modification_below_50": 65
+    },
+    "output_tokens": 10037300,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 85,
+      "total_cost_usd": 71.04
+    }
   }
 ]

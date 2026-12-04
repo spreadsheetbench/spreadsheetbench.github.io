@@ -1,12 +1,13 @@
 import { getModelIcon } from '/static/model-icons/model-icons.js?v=2d600557';
 import { getOrganizationIcon, getOrganizationInitials } from '/static/organization-icons/organization-icons.js?v=75d7057b';
 import { verifiedModelName } from './verified-display.js?v=fc6ff3f1';
-import { renderScoreCharts } from './score-charts.js?v=b493c2d0';
+import { renderScoreCharts } from './score-charts.js?v=c160193e';
 import { readLeaderboardData, loadEditionData } from './edition-data.js?v=bbebc8b7';
 
 const byId = id => document.getElementById(id);
 const query = byId('lb-query');
 const harness = byId('lb-harness');
+const effort = byId('lb-effort');
 const status = byId('lb-status');
 const defaultQueryPlaceholder = query.placeholder;
 const defaultQueryLabel = query.labels[0]?.textContent || defaultQueryPlaceholder;
@@ -196,9 +197,19 @@ function scoreCell(value, active) {
 const verified = entry => entry.verified ?? edition.defaultVerified;
 const metric = entry => scoreKey ? entry.subscores[scoreKey] : entry.score;
 
+function verifiedDisplayRuns(entries, edition) {
+  if (!edition.fixedEffortModels?.length) return entries;
+  const fixedModels = new Set(edition.fixedEffortModels);
+  return entries.map(entry => {
+    const model = verifiedModelName(entry);
+    return fixedModels.has(model) ? { ...entry, model, effort: null, fixedEffort: true } : entry;
+  });
+}
+
 function matches(entry) {
   if (status.value && String(verified(entry)) !== status.value) return false;
   if (harness.value && entry.scaffold !== harness.value) return false;
+  if (effort.value && !entry.fixedEffort && entry.effort !== effort.value) return false;
   const fields = [entry.model, entry.scaffold, entry.effort];
   if (!isVerifiedEdition) fields.push(entry.organization);
   const searchable = fields.join(' ').toLowerCase();
@@ -309,7 +320,7 @@ function configureTableLayout() {
   buildTableHeader();
 }
 
-function configureResults(baselineEntries) {
+function configureResults(sourceEntries) {
   scoreKey = '';
   descending = true;
   query.value = '';
@@ -329,7 +340,7 @@ function configureResults(baselineEntries) {
   if (edition.additionalFile) {
     let url = downloadUrls.get(edition.id);
     if (!url) {
-      const json = new Blob([JSON.stringify(entries, null, 2), '\n'], { type: 'application/json' });
+      const json = new Blob([JSON.stringify(sourceEntries, null, 2), '\n'], { type: 'application/json' });
       url = URL.createObjectURL(json);
       downloadUrls.set(edition.id, url);
     }
@@ -341,6 +352,15 @@ function configureResults(baselineEntries) {
   }
   isVerifiedEdition = edition.id === 'v2-verified';
   showDate = entries.some(entry => entry.date);
+  effort.replaceChildren(new Option('All reasoning efforts', ''));
+  if (isVerifiedEdition) {
+    const values = new Set(entries.map(entry => entry.effort).filter(Boolean));
+    const common = ['low', 'medium', 'high', 'xhigh', 'max'];
+    for (const value of [...new Set([...common, ...values])]) {
+      if (values.has(value)) effort.add(new Option(value, value));
+    }
+  }
+  byId('lb-effort-filter').hidden = !isVerifiedEdition;
   const hasStatusOptions = !isVerifiedEdition && new Set(entries.map(verified)).size > 1;
   byId('lb-status-filter').hidden = !hasStatusOptions;
   harness.replaceChildren();
@@ -391,8 +411,8 @@ async function selectEdition(nextEdition, { push = false, scrollAnchor = '' } = 
     clearTimeout(loadTimer);
     if (token !== activeRequest) return;
     edition = nextEdition;
-    entries = editionEntries;
-    configureResults(baseline);
+    entries = verifiedDisplayRuns(editionEntries, edition);
+    configureResults(editionEntries);
     if (isVerifiedEdition) {
       if (scrollAnchor && scrollAnchor !== 'ranking') {
         await ensureVerifiedAnalysis(baseline, nextEdition);
@@ -474,9 +494,10 @@ window.addEventListener('popstate', () => {
 
 query.addEventListener('input', renderRows);
 harness.addEventListener('change', renderRows);
+effort.addEventListener('change', renderRows);
 status.addEventListener('change', renderRows);
 byId('lb-reset').addEventListener('click', () => {
-  query.value = harness.value = status.value = '';
+  query.value = harness.value = effort.value = status.value = '';
   renderRows();
   query.focus();
 });

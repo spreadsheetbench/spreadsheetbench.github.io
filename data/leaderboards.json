@@ -5,6 +5,7 @@
     "tasks": 247,
     "file": "leaderboard-v2-verified.json",
     "additionalFile": "leaderboard-v2-verified-additional.json",
+    "fixedEffortModels": ["MiMo V2.6 Flash"],
     "description": "Pass rates for model, harness and reasoning-effort configurations on 247 debugging, financial modeling and template tasks.",
     "reference": "/v2/",
     "referenceLabel": "Explore Version 2",
