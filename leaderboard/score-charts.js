@@ -57,7 +57,7 @@ function harnessCell(entry, notes, footnoteId, toggleControl = null) {
   const cell = element('td', 'sc-harness');
   cell.append(element('span', 'sc-mobile-label', 'Harness'));
   const value = element('span', 'sc-config-value', entry.scaffold || '—');
-  const note = notes?.[entry.scaffold];
+  const note = entry.comparison_baseline ? null : notes?.[entry.scaffold];
   if (note) value.title = note;
   if (entry.scaffold === 'Gemini Agent') {
     const marker = element('sup', 'sc-footnote-ref');
@@ -145,6 +145,7 @@ export function renderScoreCharts(parent, entries, categories, edition = {}, sel
   const footnote = element('p', 'sc-footnote');
   footnote.id = id + '-gemini-footnote';
   footnote.tabIndex = -1;
+  footnote.hidden = !entries.some(entry => entry.scaffold === 'Gemini Agent');
   footnote.append(element('sup', '', '1'), ' Results from Google Sheets agent harness.');
   section.append(header, table, footnote);
   parent.replaceChildren(section);
@@ -156,7 +157,8 @@ export function renderScoreCharts(parent, entries, categories, edition = {}, sel
     if (state.ascending) groups.sort((a, b) => a.best.score - b.best.score || b.rank - a.rank);
 
     const tasks = state.metric ? edition.categoryTasks?.[state.metric] : edition.tasks;
-    const limits = edition.harnessNotes?.[selectedHarness] || edition.chartNotes?.taskLimits;
+    const limits = edition.harnessNotes?.[selectedHarness] ||
+      (entries.some(entry => entry.scaffold === 'mini-swe-agent') ? edition.chartNotes?.taskLimits : '');
     const summaryText = groups.length
       ? [tasks && tasks + ' tasks', 'Best score per model', limits].filter(Boolean).join(' · ')
       : 'No models match this view.';

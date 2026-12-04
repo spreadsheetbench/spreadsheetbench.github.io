@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/leaderboard/score-charts.css?v=d0dc3f33">
   <link rel="stylesheet" href="/leaderboard/comparison-charts.css?v=6eefc313">
   <link rel="preload" href="/data/leaderboards.json" as="fetch" crossorigin>
-  <script type="module" src="/leaderboard/leaderboard.js?v=689dc20c"></script>
+  <script type="module" src="/leaderboard/leaderboard.js?v=bd4b031a"></script>
 </head>
 <body>
 <!-- site-header -->
@@ -58,6 +58,10 @@
           <label class="lb-sr" for="lb-query">Search models, organizations, or harnesses</label>
           <input type="search" id="lb-query" placeholder="Search models or teams" autocomplete="off" spellcheck="false">
         </div>
+        <label class="lb-selector" id="lb-effort-filter" hidden>
+          <span class="lb-sr">Reasoning effort</span>
+          <select id="lb-effort"></select>
+        </label>
         <label class="lb-selector" id="lb-harness-filter" hidden>
           <span class="lb-sr">Harness</span>
           <select id="lb-harness"></select>
