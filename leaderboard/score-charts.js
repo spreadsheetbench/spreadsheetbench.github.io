@@ -104,7 +104,7 @@ function column(label, className) {
   return head;
 }
 
-export function renderScoreCharts(parent, entries, categories, edition = {}, selectedHarness = '') {
+export function renderScoreCharts(parent, entries, categories, edition = {}, selectedHarness = '', effortFilter = null) {
   const metrics = new Map([['', 'Overall'], ...Object.entries(categories)]);
   const state = views.get(parent) || { metric: '', ascending: false, expanded: new Set() };
   views.set(parent, state);
@@ -131,6 +131,7 @@ export function renderScoreCharts(parent, entries, categories, edition = {}, sel
   picker.append(element('span', '', 'Metric'), select);
   const sort = element('button', 'sc-sort');
   sort.type = 'button';
+  if (effortFilter) controls.append(effortFilter);
   controls.append(picker, sort);
   header.append(title, controls);
 
@@ -145,12 +146,12 @@ export function renderScoreCharts(parent, entries, categories, edition = {}, sel
   const footnote = element('p', 'sc-footnote');
   footnote.id = id + '-gemini-footnote';
   footnote.tabIndex = -1;
-  footnote.hidden = !entries.some(entry => entry.scaffold === 'Gemini Agent');
   footnote.append(element('sup', '', '1'), ' Results from Google Sheets agent harness.');
   section.append(header, table, footnote);
   parent.replaceChildren(section);
 
   function draw() {
+    footnote.hidden = !entries.some(entry => entry.scaffold === 'Gemini Agent');
     const active = metrics.get(state.metric);
     const groups = rankVerifiedModels(entries, state.metric);
     const top = groups[0]?.best.score;
@@ -297,4 +298,8 @@ export function renderScoreCharts(parent, entries, categories, edition = {}, sel
     draw();
   });
   draw();
+  return filteredEntries => {
+    entries = filteredEntries;
+    draw();
+  };
 }
