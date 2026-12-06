@@ -360,6 +360,40 @@
     }
   },
   {
+    "model": "MiniMax M4",
+    "scaffold": "mini-swe-agent",
+    "organization": "MiniMax",
+    "url": "",
+    "score": 49.39,
+    "effort": "max",
+    "subscores": {
+      "Debugging": 48.48,
+      "Financial model": 44.78,
+      "Template": 54.32
+    },
+    "passed": 122,
+    "passed_by_category": {
+      "Debugging": 48,
+      "Financial model": 30,
+      "Template": 44
+    },
+    "modification": 87.26,
+    "regression": 99.86,
+    "cost_per_task": 0.549879,
+    "minutes_per_task": 21.3,
+    "output_tokens_per_task": 56570,
+    "calls_per_task": 46.85,
+    "release_date": "2026-12-03",
+    "score_at_50_calls": 38.866,
+    "outcomes": {
+      "passed": 122,
+      "failed_regression_only": 6,
+      "failed_modification_90_plus": 52,
+      "failed_modification_50_to_90": 44,
+      "failed_modification_below_50": 23
+    }
+  },
+  {
     "model": "Haiku 5.5",
     "scaffold": "mini-swe-agent",
     "organization": "Anthropic",
@@ -940,6 +974,40 @@
       "failed_modification_90_plus": 53,
       "failed_modification_50_to_90": 57,
       "failed_modification_below_50": 46
+    }
+  },
+  {
+    "model": "Qwen4-35B-A3B",
+    "scaffold": "mini-swe-agent",
+    "organization": "Alibaba",
+    "url": "",
+    "score": 33.2,
+    "effort": "xhigh",
+    "subscores": {
+      "Debugging": 30.3,
+      "Financial model": 34.33,
+      "Template": 35.8
+    },
+    "passed": 82,
+    "passed_by_category": {
+      "Debugging": 30,
+      "Financial model": 23,
+      "Template": 29
+    },
+    "modification": 78.57,
+    "regression": 99.85,
+    "cost_per_task": 0.061336,
+    "minutes_per_task": 8.1,
+    "output_tokens_per_task": 64435,
+    "calls_per_task": 47.91,
+    "release_date": "2026-12-04",
+    "score_at_50_calls": 21.053,
+    "outcomes": {
+      "passed": 82,
+      "failed_regression_only": 4,
+      "failed_modification_90_plus": 56,
+      "failed_modification_50_to_90": 68,
+      "failed_modification_below_50": 37
     }
   },
   {
