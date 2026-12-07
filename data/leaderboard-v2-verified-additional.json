@@ -1198,5 +1198,45 @@
       "passed": 85,
       "total_cost_usd": 71.04
     }
+  },
+  {
+    "model": "Beam 1.0",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 19.43,
+    "subscores": {
+      "Debugging": 5.05,
+      "Financial model": 20.9,
+      "Template": 35.8
+    },
+    "passed": 48,
+    "passed_by_category": {
+      "Debugging": 5,
+      "Financial model": 14,
+      "Template": 29
+    },
+    "tasks": 247,
+    "modification": 57.41,
+    "regression": 98.78,
+    "total_cost_usd": 9.56,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 1.0,
+    "median_agent_steps": 16,
+    "input_tokens": 107471711,
+    "cached_input_tokens": 93429200,
+    "outcomes": {
+      "passed": 48,
+      "failed_regression_only": 6,
+      "failed_modification_90_plus": 34,
+      "failed_modification_50_to_90": 57,
+      "failed_modification_below_50": 102
+    },
+    "output_tokens": 1606752,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 76,
+      "total_cost_usd": 42.51
+    }
   }
 ]

@@ -14,7 +14,8 @@ const families = [
   ['muse-color.svg', /^muse[ -]wonder$/i],
   ['thinking-machines.svg', /^inkling[ -]2[ -](?:mini|small)$/i],
   ['mistral-color.svg', /^mistral[ -]large[ -]\d+(?:\.\d+)*$/i],
-  ['xiaomimimo.svg', /^(?:xiaomi[ -])?mimo[ -]v\d+(?:\.\d+)*(?:[ -](?:flash|pro))?$/i]
+  ['xiaomimimo.svg', /^(?:xiaomi[ -])?mimo[ -]v\d+(?:\.\d+)*(?:[ -](?:flash|pro))?$/i],
+  ['reflection-color.svg', /^(?:reflection[ -])?beam[ -]\d+(?:\.\d+)*$/i]
 ];
 
 export function getModelIcon(entry) {

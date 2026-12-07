@@ -1060,5 +1060,39 @@
       "failed_modification_50_to_90": 60,
       "failed_modification_below_50": 48
     }
+  },
+  {
+    "model": "Beam 1.0",
+    "scaffold": "mini-swe-agent",
+    "organization": "Reflection AI",
+    "url": "",
+    "score": 30.77,
+    "effort": "max",
+    "subscores": {
+      "Debugging": 12.12,
+      "Financial model": 40.3,
+      "Template": 45.68
+    },
+    "passed": 76,
+    "passed_by_category": {
+      "Debugging": 12,
+      "Financial model": 27,
+      "Template": 37
+    },
+    "modification": 74.08,
+    "regression": 99.74,
+    "cost_per_task": 0.172105,
+    "minutes_per_task": 5.4,
+    "output_tokens_per_task": 23442,
+    "calls_per_task": 37.26,
+    "release_date": "2026-10-16",
+    "score_at_50_calls": 29.15,
+    "outcomes": {
+      "passed": 76,
+      "failed_regression_only": 6,
+      "failed_modification_90_plus": 51,
+      "failed_modification_50_to_90": 60,
+      "failed_modification_below_50": 54
+    }
   }
 ]
