@@ -607,6 +607,46 @@
     }
   },
   {
+    "model": "Ergo 1.0",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 42.11,
+    "subscores": {
+      "Debugging": 31.31,
+      "Financial model": 41.79,
+      "Template": 55.56
+    },
+    "passed": 104,
+    "passed_by_category": {
+      "Debugging": 31,
+      "Financial model": 28,
+      "Template": 45
+    },
+    "tasks": 247,
+    "modification": 84.7,
+    "regression": 99.69,
+    "total_cost_usd": 109.03,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 4.2,
+    "median_agent_steps": 32,
+    "input_tokens": 1169525722,
+    "cached_input_tokens": 1131785794,
+    "outcomes": {
+      "passed": 104,
+      "failed_regression_only": 8,
+      "failed_modification_90_plus": 54,
+      "failed_modification_50_to_90": 58,
+      "failed_modification_below_50": 23
+    },
+    "output_tokens": 12445727,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 80,
+      "total_cost_usd": 177.72
+    }
+  },
+  {
     "model": "MiniMax M4",
     "scaffold": "Claude Code",
     "effort": "medium",

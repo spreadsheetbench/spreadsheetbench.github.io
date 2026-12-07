@@ -1062,6 +1062,40 @@
     }
   },
   {
+    "model": "Ergo 1.0",
+    "scaffold": "mini-swe-agent",
+    "organization": "Amazon",
+    "url": "",
+    "score": 32.39,
+    "effort": "max",
+    "subscores": {
+      "Debugging": 15.15,
+      "Financial model": 35.82,
+      "Template": 50.62
+    },
+    "passed": 80,
+    "passed_by_category": {
+      "Debugging": 15,
+      "Financial model": 24,
+      "Template": 41
+    },
+    "modification": 79.69,
+    "regression": 98.7,
+    "cost_per_task": 0.719514,
+    "minutes_per_task": 6.4,
+    "output_tokens_per_task": 129969,
+    "calls_per_task": 38.26,
+    "release_date": "2026-12-01",
+    "score_at_50_calls": 29.96,
+    "outcomes": {
+      "passed": 80,
+      "failed_regression_only": 12,
+      "failed_modification_90_plus": 58,
+      "failed_modification_50_to_90": 57,
+      "failed_modification_below_50": 40
+    }
+  },
+  {
     "model": "Beam 1.0",
     "scaffold": "mini-swe-agent",
     "organization": "Reflection AI",
