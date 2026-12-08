@@ -858,6 +858,40 @@
     }
   },
   {
+    "model": "SubQ Savant 1.4",
+    "scaffold": "mini-swe-agent",
+    "organization": "Subquadratic",
+    "url": "",
+    "score": 38.87,
+    "effort": "max",
+    "subscores": {
+      "Debugging": 33.33,
+      "Financial model": 40.3,
+      "Template": 44.44
+    },
+    "passed": 96,
+    "passed_by_category": {
+      "Debugging": 33,
+      "Financial model": 27,
+      "Template": 36
+    },
+    "modification": 82.47,
+    "regression": 99.78,
+    "cost_per_task": 0.15668,
+    "minutes_per_task": 12.3,
+    "output_tokens_per_task": 65868,
+    "calls_per_task": 54.14,
+    "release_date": "2026-12-02",
+    "score_at_50_calls": 25.911,
+    "outcomes": {
+      "passed": 96,
+      "failed_regression_only": 7,
+      "failed_modification_90_plus": 55,
+      "failed_modification_50_to_90": 60,
+      "failed_modification_below_50": 29
+    }
+  },
+  {
     "model": "HY4 Flash",
     "scaffold": "mini-swe-agent",
     "organization": "Tencent",
