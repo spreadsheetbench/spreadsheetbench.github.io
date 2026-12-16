@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#fbfdf9">
   <meta name="description" content="Explore SpreadsheetBench, an open benchmark for AI agents working with real-world spreadsheets. Compare model results, explore the datasets, and read the release reports.">
   <link rel="canonical" href="https://spreadsheetbench.github.io/">
-  <link rel="stylesheet" href="/static/site/site.css?v=38ea7247">
+  <link rel="stylesheet" href="/static/site/site.css?v=123ed8eb">
   <link rel="stylesheet" href="/static/organization-icons/byline.css?v=048408f4">
   <link rel="icon" type="image/svg+xml" href="/static/site/mark.svg">
-  <link rel="stylesheet" href="/static/home/home.css?v=abbc1f32">
-  <script type="module" src="/static/home/home.js?v=b36de555"></script>
+  <link rel="stylesheet" href="/static/home/home.css?v=116664c1">
+  <script type="module" src="/static/home/home.js?v=02d354a3"></script>
   <title>SpreadsheetBench · Real-world spreadsheet benchmarks</title>
 </head>
 <body>
@@ -56,9 +56,13 @@
           <h2 id="rankings-title">Leaderboard</h2>
           <a class="edition-label" href="/leaderboard/?dataset=v2-verified">V2 Verified</a>
         </div>
+        <h3 class="gs-home-app">Excel</h3>
         <p class="section-intro">Best overall pass rate per model across all harnesses.</p>
-        <ol class="home-chart" id="top-results" aria-label="Leading models by overall pass rate"></ol>
-        <a class="home-text-link" href="/leaderboard/?dataset=v2-verified">View full leaderboard</a>
+        <ol class="home-chart" id="top-results" aria-label="Leading models in Excel by overall pass rate"></ol>
+        <h3 class="gs-home-app is-sheets">Google Sheets <span class="gs-new">New</span></h3>
+        <p class="section-intro">Best pass rate per model at medium effort, in a coding agent or the in-app add-on.</p>
+        <ol class="home-chart" id="top-results-sheets" aria-label="Leading models and add-ons in Google Sheets by overall pass rate"></ol>
+        <a class="gs-home-cta" href="/leaderboard/?dataset=v2-verified">View the full leaderboard <span aria-hidden="true">→</span></a>
       </section>
 
       <section class="home-blog" aria-labelledby="blog-title">
@@ -87,6 +91,7 @@
     <div class="spb-foot-project">
       <a class="spb-brand" href="/"><img src="/static/site/mark.svg" width="30" height="30" alt="">SpreadsheetBench</a>
       <a class="spb-contact" href="mailto:spreadsheetbench@gmail.com">Contact: spreadsheetbench@gmail.com</a>
+      <a class="spb-contact" href="mailto:spreadsheetbench@aptura.ai">V2 Verified: spreadsheetbench@aptura.ai</a>
       <nav class="spb-foot-pages" aria-label="Site pages">
         <a href="/leaderboard/?dataset=v2-verified">Leaderboard</a>
         <a href="/blog/">Blog</a>

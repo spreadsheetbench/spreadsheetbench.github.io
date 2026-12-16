@@ -1,7 +1,7 @@
 import { getModelIcon } from '/static/model-icons/model-icons.js?v=2d600557';
 import { getOrganizationIcon, getOrganizationInitials } from '/static/organization-icons/organization-icons.js?v=75d7057b';
 import { verifiedModelName } from './verified-display.js?v=fc6ff3f1';
-import { renderScoreCharts } from './score-charts.js?v=1121d7b0';
+import { renderScoreCharts } from './score-charts.js?v=691a32f9';
 import { readLeaderboardData, loadEditionData } from './edition-data.js?v=bbebc8b7';
 
 const byId = id => document.getElementById(id);
@@ -39,6 +39,8 @@ let activeRequest = 0;
 let analysisModulesPromise = null;
 let verifiedAnalysisBuilt = false;
 let verifiedAnalysisPromise = null;
+let searchSheets = null;
+let sheetsBuilt = false;
 
 function element(tag, content, className) {
   const item = document.createElement(tag);
@@ -315,13 +317,30 @@ function ensureVerifiedAnalysis(analysisEntries, activeEdition) {
   return verifiedAnalysisPromise;
 }
 
+// Google Sheets results sit beside the Excel ones: overview and cost cards above the search, a second board below the Excel rankings.
+async function showSheets(activeEdition, editionEntries, token) {
+  if (!activeEdition.sheetsFile || sheetsBuilt) return;
+  const [{ renderSheets }, sheetsEntries] = await Promise.all([import('./sheets.js?v=5b2d2837'), readLeaderboardData(activeEdition.sheetsFile)]);
+  if (token !== activeRequest || sheetsBuilt) return;
+  sheetsBuilt = true;
+  searchSheets = renderSheets({ top: byId('gs-apps'), board: byId('gs-sheets') }, editionEntries, sheetsEntries, activeEdition, {
+    excelBoard: byId('scores'),
+    showExcel(effort) {
+      const option = effortOptions.querySelector('input[value="' + effort + '"]');
+      if (option && !option.checked) { option.checked = true; renderRows(); }
+    }
+  });
+  searchSheets(query.value);
+}
+
 function configureVerifiedLayout() {
   const ranking = byId('ranking');
   const scores = byId('scores');
   const comparisons = byId('comparisons');
   // Older markup keeps the score chart and table in separate view containers.
-  ranking.prepend(byId('lb-tools'), scores);
+  ranking.prepend(byId('gs-apps'), byId('lb-tools'), scores, byId('gs-sheets'));
   ranking.after(comparisons);
+  byId('gs-apps').hidden = byId('gs-sheets').hidden = false;
   ranking.querySelector('.lb-table-frame').hidden = true;
   scores.hidden = comparisons.hidden = false;
   query.placeholder = 'Search models or configurations';
@@ -334,6 +353,7 @@ function configureTableLayout() {
   const scores = byId('scores');
   const comparisons = byId('comparisons');
   ranking.before(byId('lb-tools'), scores);
+  byId('gs-apps').hidden = byId('gs-sheets').hidden = true;
   ranking.querySelector('.lb-table-frame').hidden = false;
   scores.hidden = comparisons.hidden = true;
   query.placeholder = defaultQueryPlaceholder;
@@ -347,6 +367,7 @@ function configureResults(sourceEntries) {
   scoreKey = '';
   descending = true;
   query.value = '';
+  searchSheets?.('');
   harness.value = '';
   status.value = '';
 
@@ -431,6 +452,13 @@ async function selectEdition(nextEdition, { push = false, scrollAnchor = '' } = 
     entries = verifiedDisplayRuns(editionEntries, edition);
     configureResults(editionEntries);
     if (isVerifiedEdition) {
+      const sheetsReady = showSheets(nextEdition, editionEntries, token).catch(error => console.error(error));
+      if (scrollAnchor === 'gs-sheets' || scrollAnchor === 'gs-cost') {
+        await sheetsReady;
+        if (token !== activeRequest) return;
+        byId(scrollAnchor)?.scrollIntoView();
+        scrollAnchor = '';
+      }
       if (scrollAnchor && scrollAnchor !== 'ranking') {
         await ensureVerifiedAnalysis(baseline, nextEdition);
         if (token !== activeRequest) return;
@@ -509,12 +537,13 @@ window.addEventListener('popstate', () => {
   }
 });
 
-query.addEventListener('input', renderRows);
+query.addEventListener('input', () => { renderRows(); if (isVerifiedEdition) searchSheets?.(query.value); });
 harness.addEventListener('change', renderRows);
 effortOptions.addEventListener('change', renderRows);
 status.addEventListener('change', renderRows);
 byId('lb-reset').addEventListener('click', () => {
   query.value = harness.value = status.value = '';
+  if (isVerifiedEdition) searchSheets?.('');
   if (isVerifiedEdition) effortOptions.querySelector('input[value=""]').checked = true;
   renderRows();
   query.focus();

@@ -143,3 +143,28 @@
   .benchmarks-grid article + article { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
   .home-blog .feature-report { margin-top: .85rem; }
 }
+
+/* Excel and Google Sheets charts under one Leaderboard heading */
+:root { --sheets: #3f73a3; }
+.gs-new { padding: .1rem .45rem; border-radius: 999px; background: var(--sheets); color: #fff; font: 650 .66rem/1.4 var(--sans); letter-spacing: .04em; text-transform: uppercase; }
+.gs-home-app { display: flex; align-items: center; gap: .55rem; margin: 1rem 0 0; color: var(--ink); font: 500 1.5rem/1.2 var(--serif); letter-spacing: -.025em; }
+.gs-home-app.is-sheets { margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); color: #2d587f; }
+.gs-home-app + .section-intro { margin-top: .3rem; }
+.home-chart li.is-addin .home-bar-icon { border-style: dashed; }
+.gs-home-cta { display: inline-flex; align-items: center; gap: .5rem; margin-top: .6rem; padding: .7rem 1.15rem; border-radius: .45rem; background: var(--accent); color: #fff; font: 600 1rem/1.3 var(--sans); text-decoration: none; }
+.gs-home-cta:hover { background: #114d37; color: #fff; }
+.gs-home-app.is-sheets { margin-top: 1.6rem; }
+/* Homepage: two shorter charts so Excel and Google Sheets fit in one view */
+.home-rankings .home-bar-plot { height: clamp(5.5rem, 8vw, 6.75rem); }
+.home-rankings .home-chart { margin-bottom: .4rem; }
+.home-rankings .home-chart li { padding-top: 1.35rem; }
+.home-rankings .section-intro { margin-bottom: .5rem; }
+.home-rankings .home-bar-icon { margin: .5rem auto .3rem; }
+.gs-home-app.is-sheets { margin-top: 1.1rem; padding-top: 1.1rem; }
+.gs-home-cta { margin-top: 1rem; }
+.home-chart li[data-organization="DeepSeek"] { --family-color: #8d7ba6; }
+.home-chart li[data-organization="OpenAI"] { --family-color: #44696f; }
+/* Ten bars at 4.75rem each; a narrower chart scrolls sideways without a scrollbar. */
+.home-chart { grid-auto-columns: minmax(4.75rem, 1fr); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-inline: contain; }
+.home-chart::-webkit-scrollbar { display: none; }
+.home-chart .home-bar-detail { position: fixed; z-index: 5; }

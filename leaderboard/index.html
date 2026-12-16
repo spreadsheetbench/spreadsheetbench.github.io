@@ -6,14 +6,15 @@
   <title>Leaderboard · SpreadsheetBench</title>
   <meta name="description" content="Compare spreadsheet agents across SpreadsheetBench Full and Verified releases, including model scores, evaluation settings, and task categories.">
   <link rel="canonical" href="https://spreadsheetbench.github.io/leaderboard/">
-  <link rel="stylesheet" href="/static/site/site.css?v=38ea7247">
+  <link rel="stylesheet" href="/static/site/site.css?v=123ed8eb">
   <link rel="icon" type="image/svg+xml" href="/static/site/mark.svg">
   <link rel="stylesheet" href="/leaderboard/efficiency-bars.css?v=cb266cc3">
   <link rel="stylesheet" href="/leaderboard/leaderboard.css?v=5e20bf41">
-  <link rel="stylesheet" href="/leaderboard/score-charts.css?v=3f566a37">
+  <link rel="stylesheet" href="/leaderboard/score-charts.css?v=2200f3ce">
   <link rel="stylesheet" href="/leaderboard/comparison-charts.css?v=6eefc313">
+  <link rel="stylesheet" href="/leaderboard/sheets.css?v=19ebd994">
   <link rel="preload" href="/data/leaderboards.json" as="fetch" crossorigin>
-  <script type="module" src="/leaderboard/leaderboard.js?v=cd86fd98"></script>
+  <script type="module" src="/leaderboard/leaderboard.js?v=f9af3cf7"></script>
 </head>
 <body>
 <!-- site-header -->
@@ -44,7 +45,7 @@
           <span id="lb-description" hidden></span>
           <a id="lb-reference" class="lb-reference" hidden></a>
         </div>
-        <p>Compare how well agents complete real spreadsheet tasks, from individual edits to end-to-end business workflows.</p>
+        <p>Compare how well agents complete real spreadsheet tasks in Excel and now Google Sheets, from individual edits to end-to-end business workflows.</p>
       </div>
     </div>
   </header>
@@ -53,6 +54,7 @@
     <p id="lb-load" role="status" hidden>Loading rankings…</p>
     <noscript><p>Enable JavaScript to explore the rankings. The complete records are also available in the <a href="/data/leaderboards.json">dataset catalog</a>.</p></noscript>
     <section id="lb-results" aria-labelledby="lb-title" hidden>
+      <div id="gs-apps" hidden></div>
       <div class="lb-tools" id="lb-tools">
         <div class="lb-search">
           <label class="lb-sr" for="lb-query">Search models, organizations, or harnesses</label>
@@ -83,6 +85,7 @@
         <span id="lb-count" role="status"></span>
       </div>
       <div id="scores" class="lb-view" hidden></div>
+      <div id="gs-sheets" class="lb-view" hidden></div>
       <div id="ranking" class="lb-view">
         <div class="lb-table-frame" role="region" aria-labelledby="lb-title" tabindex="0">
           <table class="lb-table">
@@ -110,6 +113,7 @@
     <div class="spb-foot-project">
       <a class="spb-brand" href="/"><img src="/static/site/mark.svg" width="30" height="30" alt="">SpreadsheetBench</a>
       <a class="spb-contact" href="mailto:spreadsheetbench@gmail.com">Contact: spreadsheetbench@gmail.com</a>
+      <a class="spb-contact" href="mailto:spreadsheetbench@aptura.ai">V2 Verified: spreadsheetbench@aptura.ai</a>
       <nav class="spb-foot-pages" aria-label="Site pages">
         <a href="/leaderboard/?dataset=v2-verified">Leaderboard</a>
         <a href="/blog/">Blog</a>

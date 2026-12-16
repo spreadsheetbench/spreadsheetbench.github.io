@@ -2,7 +2,6 @@ import { getModelIcon } from "../model-icons/model-icons.js";
 import { readLeaderboardData, loadEditionData } from "../../leaderboard/edition-data.js?v=bbebc8b7";
 import { rankVerifiedModels } from "../../leaderboard/verified-display.js?v=fc6ff3f1";
 
-const chart = document.querySelector("#top-results");
 let activeItem = null;
 let pinned = false;
 
@@ -21,11 +20,11 @@ function detailList(className, fields) {
   return list;
 }
 
-function makeDetail({ model, best, rank }, categories) {
+function makeDetail({ model, best, rank }, categories, chartId) {
   const { entry, score } = best;
   const detail = document.createElement("div");
   detail.className = "home-bar-detail";
-  detail.id = "home-model-details-" + rank;
+  detail.id = chartId + "-details-" + rank;
   detail.hidden = true;
   detail.setAttribute("role", "tooltip");
   const heading = document.createElement("div");
@@ -40,7 +39,7 @@ function makeDetail({ model, best, rank }, categories) {
     return [label, Number.isFinite(value) ? value.toFixed(2) + "%" : "—"];
   });
   detail.append(heading, detailList("home-detail-config", [
-    ["Harness", entry.scaffold], ["Reasoning effort", entry.effort]
+    ["Harness", entry.scaffold], ["Reasoning effort", entry.addon ? null : entry.effort]
   ]), detailList("home-detail-scores", scores));
   return detail;
 }
@@ -68,8 +67,9 @@ function positionDetail() {
     else if (anchor.left - width >= margin) x = anchor.left - width;
     else y = anchor.bottom;
   }
-  detail.style.left = Math.round(Math.max(margin, Math.min(x, maxX)) - anchor.left) + "px";
-  detail.style.top = Math.round(Math.max(margin, Math.min(y, maxY)) - anchor.top) + "px";
+  // The detail is fixed to the viewport, so the sideways-scrolling chart does not clip it.
+  detail.style.left = Math.round(Math.max(margin, Math.min(x, maxX))) + "px";
+  detail.style.top = Math.round(Math.max(margin, Math.min(y, maxY))) + "px";
 }
 
 function closeDetail() {
@@ -89,12 +89,13 @@ function openDetail(item) {
   positionDetail();
 }
 
-function makeBar(group, topScore, categories) {
+function makeBar(group, topScore, categories, chartId) {
   const { model, best, extra } = group;
   const { entry, score } = best;
   const organization = entry.organization || extra.find(run => run.entry.organization)?.entry.organization;
   const item = document.createElement("li");
   if (organization) item.dataset.organization = organization;
+  if (entry.addon) item.classList.add("is-addin");
   item.style.setProperty("--bar-height", (topScore ? score / topScore * 100 : 0) + "%");
   const trigger = document.createElement("button");
   trigger.type = "button";
@@ -114,7 +115,7 @@ function makeBar(group, topScore, categories) {
   symbol.className = "home-bar-icon";
   symbol.setAttribute("aria-hidden", "true");
   symbol.textContent = (organization || model).charAt(0);
-  const source = getModelIcon({ model });
+  const source = getModelIcon({ model: entry.model });
   if (source) {
     const icon = new Image(18, 18);
     icon.alt = "";
@@ -125,7 +126,7 @@ function makeBar(group, topScore, categories) {
   name.className = "home-bar-name";
   name.textContent = model;
   trigger.append(plot, symbol, name);
-  const detail = makeDetail(group, categories);
+  const detail = makeDetail(group, categories, chartId);
   trigger.setAttribute("aria-describedby", detail.id);
   item.append(trigger, detail);
   item.addEventListener("pointerenter", event => {
@@ -152,18 +153,26 @@ async function showLeaders() {
   if (!edition) return;
   const { entries } = await loadEditionData(edition);
   const leaders = rankVerifiedModels(entries).slice(0, 10);
-  const bars = leaders.map(group => makeBar(group, leaders[0].best.score, edition.categories));
+  const sheetsChart = document.querySelector("#top-results-sheets");
+  if (!sheetsChart || !edition.sheetsFile) return showChart(document.querySelector("#top-results"), leaders, leaders[0].best.score, edition);
+  // An add-on is its own bar, named after the model it runs.
+  const sheets = (await readLeaderboardData(edition.sheetsFile).catch(() => [])).map(entry => {
+    const organization = entry.organization || entries.find(other => other.model === entry.model)?.organization;
+    return entry.addon ? { ...entry, organization, bar: entry.model + (entry.scaffold.endsWith(" add-on") ? " add-on" : " " + entry.scaffold) } : { ...entry, organization };
+  });
+  const sheetLeaders = rankVerifiedModels(sheets.map(entry => ({ ...entry, model: entry.bar || entry.model }))).slice(0, 10);
+  for (const group of sheetLeaders) group.best.entry = { ...group.best.entry, model: sheets.find(entry => (entry.bar || entry.model) === group.model).model };
+  const topScore = Math.max(leaders[0].best.score, sheetLeaders[0]?.best.score ?? 0);   // both charts share one scale
+  showChart(document.querySelector("#top-results"), leaders, topScore, edition);
+  showChart(sheetsChart, sheetLeaders, topScore, edition);
+}
 
-  function fitBars() {
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const count = Math.min(bars.length, Math.max(1, Math.floor(chart.clientWidth / (4.75 * rem))));
-    if (chart.childElementCount !== count) {
-      closeDetail();
-      chart.replaceChildren(...bars.slice(0, count));
-    }
-  }
-  fitBars();
-  new ResizeObserver(fitBars).observe(chart);
+function showChart(chart, leaders, topScore, edition) {
+  const bars = leaders.map(group => makeBar(group, topScore, edition.categories, chart.id));
+
+  // All ten bars are always there; a chart too narrow for them is swiped sideways.
+  chart.replaceChildren(...bars);
+  chart.addEventListener("scroll", closeDetail, { passive: true });
 }
 
 document.addEventListener("pointerdown", event => {

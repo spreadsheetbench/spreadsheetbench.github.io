@@ -37,7 +37,8 @@ def check_edition(edition):
     filenames = [edition["file"]]
     if "additionalFile" in edition:
         filenames.append(edition["additionalFile"])
-    for filename in filenames:
+    # Google Sheets runs of the same tasks: a separate board, so a configuration may also have an Excel record.
+    for filename in filenames + [edition[name] for name in ("sheetsFile",) if name in edition]:
         require(nonblank(filename) and re.fullmatch(r"leaderboard-[a-z0-9-]+\.json", filename),
                 "Invalid data filename")
     require(type(edition.get("tasks")) is int and edition["tasks"] > 0, "tasks must be a positive integer")
@@ -70,6 +71,7 @@ def check_entry(entry, edition):
     check_score(entry.get("score"), "score")
     for name in ("organization", "scaffold", "effort"):
         require(name not in entry or nonblank(entry[name]), f"{name} must be nonempty text")
+    require("addon" not in entry or type(entry["addon"]) is bool, "addon must be true or false")
     if "verified" in entry:
         require(type(entry["verified"]) is bool, "verified must be true or false")
     if "date" in entry:
@@ -164,6 +166,11 @@ def main():
         seen, sources = set(), {}
         count = sum(check_records(filename, edition, seen, sources) for filename in filenames)
         print(f'{edition["label"]}: {count} results')
+        if "sheetsFile" in edition:
+            require(edition["sheetsFile"] not in files, f'Duplicate data filename: {edition["sheetsFile"]}')
+            files.add(edition["sheetsFile"])
+            count = check_records(edition["sheetsFile"], edition, set(), {})
+            print(f'{edition["label"]} in Google Sheets: {count} results')
 
 
 if __name__ == "__main__":

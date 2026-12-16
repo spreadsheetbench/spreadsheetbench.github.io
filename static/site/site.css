@@ -52,6 +52,7 @@ button, input, select { font: inherit; }
 .spb-footer .spb-brand { font-size: 1.55rem; }
 .spb-footer .spb-brand img { width: 1.875rem; height: 1.875rem; }
 .spb-contact { display: inline-flex; align-items: center; min-height: 2.15rem; margin-top: .2rem; color: var(--quiet); font-size: .91rem; }
+.spb-contact + .spb-contact { margin-top: 0; }
 .spb-foot-pages { display: flex; align-items: center; gap: 1.1rem; }
 .spb-footer .spb-foot-pages a { display: inline-flex; align-items: center; min-height: 2.5rem; color: var(--accent); font-weight: 610; }
 .spb-foot-resources { border-top: 1px solid #afc2af; }

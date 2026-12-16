@@ -1,0 +1,584 @@
+[
+  {
+    "model": "Gemini 4 Neon",
+    "scaffold": "Gemini Agent",
+    "addon": true,
+    "organization": "Google",
+    "effort": "medium",
+    "score": 70.4453,
+    "subscores": {
+      "Debugging": 72.7273,
+      "Financial model": 74.6269,
+      "Template": 64.1975
+    },
+    "passed": 174,
+    "passed_by_category": {
+      "Debugging": 72,
+      "Financial model": 50,
+      "Template": 52
+    },
+    "cost_per_task": 0.8954,
+    "minutes_per_task": 6.7
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "scaffold": "Antigravity",
+    "organization": "Google",
+    "effort": "medium",
+    "score": 60.3239,
+    "subscores": {
+      "Debugging": 48.4848,
+      "Financial model": 74.6269,
+      "Template": 62.963
+    },
+    "passed": 149,
+    "passed_by_category": {
+      "Debugging": 48,
+      "Financial model": 50,
+      "Template": 51
+    },
+    "cost_per_task": 0.7784,
+    "minutes_per_task": 4.2
+  },
+  {
+    "model": "Gemini 4 Hydrogen",
+    "scaffold": "Gemini Agent",
+    "addon": true,
+    "organization": "Google",
+    "effort": "medium",
+    "score": 57.8947,
+    "subscores": {
+      "Debugging": 55.5556,
+      "Financial model": 61.194,
+      "Template": 58.0247
+    },
+    "passed": 143,
+    "passed_by_category": {
+      "Debugging": 55,
+      "Financial model": 41,
+      "Template": 47
+    },
+    "cost_per_task": 1.2787,
+    "minutes_per_task": 6.0
+  },
+  {
+    "model": "Fable 5.2",
+    "scaffold": "Claude add-on",
+    "organization": "Anthropic",
+    "effort": "medium",
+    "addon": true,
+    "score": 55.4656,
+    "subscores": {
+      "Debugging": 59.596,
+      "Financial model": 65.6716,
+      "Template": 41.9753
+    },
+    "passed": 137,
+    "passed_by_category": {
+      "Debugging": 59,
+      "Financial model": 44,
+      "Template": 34
+    },
+    "minutes_per_task": 3.6
+  },
+  {
+    "model": "Fable 5.2",
+    "scaffold": "Claude Code",
+    "organization": "Anthropic",
+    "effort": "medium",
+    "score": 54.6559,
+    "subscores": {
+      "Debugging": 63.6364,
+      "Financial model": 64.1791,
+      "Template": 35.8025
+    },
+    "passed": 135,
+    "passed_by_category": {
+      "Debugging": 63,
+      "Financial model": 43,
+      "Template": 29
+    },
+    "cost_per_task": 1.1562,
+    "minutes_per_task": 2.1
+  },
+  {
+    "model": "Gemini 4 Hydrogen",
+    "scaffold": "Antigravity",
+    "organization": "Google",
+    "effort": "medium",
+    "score": 51.417,
+    "subscores": {
+      "Debugging": 39.3939,
+      "Financial model": 64.1791,
+      "Template": 55.5556
+    },
+    "passed": 127,
+    "passed_by_category": {
+      "Debugging": 39,
+      "Financial model": 43,
+      "Template": 45
+    },
+    "cost_per_task": 0.3416,
+    "minutes_per_task": 2.2
+  },
+  {
+    "model": "Fable 5.1",
+    "scaffold": "Claude Code",
+    "organization": "Anthropic",
+    "effort": "medium",
+    "score": 50.2024,
+    "subscores": {
+      "Debugging": 45.4545,
+      "Financial model": 52.2388,
+      "Template": 54.321
+    },
+    "passed": 124,
+    "passed_by_category": {
+      "Debugging": 45,
+      "Financial model": 35,
+      "Template": 44
+    },
+    "cost_per_task": 1.3951,
+    "minutes_per_task": 2.2
+  },
+  {
+    "model": "HY4",
+    "scaffold": "Claude Code",
+    "organization": "Tencent",
+    "effort": "medium",
+    "score": 48.1781,
+    "subscores": {
+      "Debugging": 36.3636,
+      "Financial model": 61.194,
+      "Template": 51.8519
+    },
+    "passed": 119,
+    "passed_by_category": {
+      "Debugging": 36,
+      "Financial model": 41,
+      "Template": 42
+    },
+    "cost_per_task": 0.3775,
+    "minutes_per_task": 11.7
+  },
+  {
+    "model": "Opus 5.5",
+    "scaffold": "Claude Code",
+    "organization": "Anthropic",
+    "effort": "medium",
+    "score": 44.1296,
+    "subscores": {
+      "Debugging": 39.3939,
+      "Financial model": 52.2388,
+      "Template": 43.2099
+    },
+    "passed": 109,
+    "passed_by_category": {
+      "Debugging": 39,
+      "Financial model": 35,
+      "Template": 35
+    },
+    "cost_per_task": 0.5724,
+    "minutes_per_task": 1.4
+  },
+  {
+    "model": "DeepSeek V4.1 Flash-1017",
+    "scaffold": "Claude Code",
+    "organization": "DeepSeek",
+    "effort": "medium",
+    "score": 42.5101,
+    "subscores": {
+      "Debugging": 35.3535,
+      "Financial model": 43.2836,
+      "Template": 50.6173
+    },
+    "passed": 105,
+    "passed_by_category": {
+      "Debugging": 35,
+      "Financial model": 29,
+      "Template": 41
+    },
+    "cost_per_task": 0.1318,
+    "minutes_per_task": 4.4
+  },
+  {
+    "model": "HY4 Flash",
+    "scaffold": "Claude Code",
+    "organization": "Tencent",
+    "effort": "medium",
+    "score": 42.5101,
+    "subscores": {
+      "Debugging": 30.303,
+      "Financial model": 46.2687,
+      "Template": 54.321
+    },
+    "passed": 105,
+    "passed_by_category": {
+      "Debugging": 30,
+      "Financial model": 31,
+      "Template": 44
+    },
+    "cost_per_task": 0.0245,
+    "minutes_per_task": 3.8
+  },
+  {
+    "model": "Kimi K3.1 Pro",
+    "scaffold": "Claude Code",
+    "organization": "Moonshot AI",
+    "effort": "medium",
+    "score": 41.7004,
+    "subscores": {
+      "Debugging": 31.3131,
+      "Financial model": 50.7463,
+      "Template": 46.9136
+    },
+    "passed": 103,
+    "passed_by_category": {
+      "Debugging": 31,
+      "Financial model": 34,
+      "Template": 38
+    },
+    "cost_per_task": 0.3728,
+    "minutes_per_task": 3.3
+  },
+  {
+    "model": "Sonnet 5.5",
+    "scaffold": "Claude Code",
+    "organization": "Anthropic",
+    "effort": "medium",
+    "score": 40.4858,
+    "subscores": {
+      "Debugging": 34.3434,
+      "Financial model": 44.7761,
+      "Template": 44.4444
+    },
+    "passed": 100,
+    "passed_by_category": {
+      "Debugging": 34,
+      "Financial model": 30,
+      "Template": 36
+    },
+    "cost_per_task": 0.2245,
+    "minutes_per_task": 1.2
+  },
+  {
+    "model": "Inkling 2 Small",
+    "scaffold": "Claude Code",
+    "organization": "Thinking Machines",
+    "effort": "medium",
+    "score": 40.4858,
+    "subscores": {
+      "Debugging": 25.2525,
+      "Financial model": 53.7313,
+      "Template": 48.1481
+    },
+    "passed": 100,
+    "passed_by_category": {
+      "Debugging": 25,
+      "Financial model": 36,
+      "Template": 39
+    },
+    "cost_per_task": 0.1206,
+    "minutes_per_task": 2.5
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "scaffold": "Codex",
+    "organization": "OpenAI",
+    "effort": "medium",
+    "score": 40.081,
+    "subscores": {
+      "Debugging": 17.1717,
+      "Financial model": 58.209,
+      "Template": 53.0864
+    },
+    "passed": 99,
+    "passed_by_category": {
+      "Debugging": 17,
+      "Financial model": 39,
+      "Template": 43
+    },
+    "cost_per_task": 0.6651,
+    "minutes_per_task": 1.1
+  },
+  {
+    "model": "Ergo 1.0",
+    "scaffold": "Claude Code",
+    "organization": "Amazon",
+    "effort": "medium",
+    "score": 40.081,
+    "subscores": {
+      "Debugging": 30.303,
+      "Financial model": 44.7761,
+      "Template": 48.1481
+    },
+    "passed": 99,
+    "passed_by_category": {
+      "Debugging": 30,
+      "Financial model": 30,
+      "Template": 39
+    },
+    "cost_per_task": 0.4503,
+    "minutes_per_task": 4.1
+  },
+  {
+    "model": "Opus 5.5",
+    "scaffold": "Claude add-on",
+    "organization": "Anthropic",
+    "effort": "medium",
+    "addon": true,
+    "score": 38.4615,
+    "subscores": {
+      "Debugging": 32.3232,
+      "Financial model": 50.7463,
+      "Template": 35.8025
+    },
+    "passed": 95,
+    "passed_by_category": {
+      "Debugging": 32,
+      "Financial model": 34,
+      "Template": 29
+    },
+    "minutes_per_task": 3.3
+  },
+  {
+    "model": "Qwen4-35B-A3B",
+    "scaffold": "Claude Code",
+    "organization": "Alibaba",
+    "effort": "medium",
+    "score": 38.0567,
+    "subscores": {
+      "Debugging": 34.3434,
+      "Financial model": 46.2687,
+      "Template": 35.8025
+    },
+    "passed": 94,
+    "passed_by_category": {
+      "Debugging": 34,
+      "Financial model": 31,
+      "Template": 29
+    },
+    "cost_per_task": 0.0607,
+    "minutes_per_task": 8.2
+  },
+  {
+    "model": "Opus 4.6",
+    "scaffold": "Claude Code",
+    "organization": "Anthropic",
+    "effort": "medium",
+    "score": 36.4372,
+    "subscores": {
+      "Debugging": 23.2323,
+      "Financial model": 38.806,
+      "Template": 50.6173
+    },
+    "passed": 90,
+    "passed_by_category": {
+      "Debugging": 23,
+      "Financial model": 26,
+      "Template": 41
+    },
+    "cost_per_task": 1.1121,
+    "minutes_per_task": 3.4
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "scaffold": "ChatGPT add-on",
+    "organization": "OpenAI",
+    "effort": "medium",
+    "addon": true,
+    "score": 36.0324,
+    "subscores": {
+      "Debugging": 13.1313,
+      "Financial model": 58.209,
+      "Template": 45.679
+    },
+    "passed": 89,
+    "passed_by_category": {
+      "Debugging": 13,
+      "Financial model": 39,
+      "Template": 37
+    },
+    "minutes_per_task": 3.1
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "scaffold": "Codex",
+    "organization": "OpenAI",
+    "effort": "medium",
+    "score": 34.8178,
+    "subscores": {
+      "Debugging": 7.0707,
+      "Financial model": 53.7313,
+      "Template": 53.0864
+    },
+    "passed": 86,
+    "passed_by_category": {
+      "Debugging": 7,
+      "Financial model": 36,
+      "Template": 43
+    },
+    "cost_per_task": 0.2659,
+    "minutes_per_task": 1.5
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "scaffold": "Codex",
+    "organization": "OpenAI",
+    "effort": "medium",
+    "score": 34.413,
+    "subscores": {
+      "Debugging": 12.1212,
+      "Financial model": 55.2239,
+      "Template": 44.4444
+    },
+    "passed": 85,
+    "passed_by_category": {
+      "Debugging": 12,
+      "Financial model": 37,
+      "Template": 36
+    },
+    "cost_per_task": 0.3003,
+    "minutes_per_task": 1.8
+  },
+  {
+    "model": "Inkling 2 Mini",
+    "scaffold": "Claude Code",
+    "organization": "Thinking Machines",
+    "effort": "medium",
+    "score": 34.413,
+    "subscores": {
+      "Debugging": 23.2323,
+      "Financial model": 41.791,
+      "Template": 41.9753
+    },
+    "passed": 85,
+    "passed_by_category": {
+      "Debugging": 23,
+      "Financial model": 28,
+      "Template": 34
+    },
+    "cost_per_task": 0.126,
+    "minutes_per_task": 4.4
+  },
+  {
+    "model": "Haiku 5.5",
+    "scaffold": "Claude Code",
+    "organization": "Anthropic",
+    "effort": "medium",
+    "score": 34.413,
+    "subscores": {
+      "Debugging": 21.2121,
+      "Financial model": 40.2985,
+      "Template": 45.679
+    },
+    "passed": 85,
+    "passed_by_category": {
+      "Debugging": 21,
+      "Financial model": 27,
+      "Template": 37
+    },
+    "cost_per_task": 0.1153,
+    "minutes_per_task": 1.7
+  },
+  {
+    "model": "Sonnet 5",
+    "scaffold": "Claude Code",
+    "organization": "Anthropic",
+    "effort": "medium",
+    "score": 32.3887,
+    "subscores": {
+      "Debugging": 11.1111,
+      "Financial model": 47.7612,
+      "Template": 45.679
+    },
+    "passed": 80,
+    "passed_by_category": {
+      "Debugging": 11,
+      "Financial model": 32,
+      "Template": 37
+    },
+    "cost_per_task": 0.9049,
+    "minutes_per_task": 3.2
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "scaffold": "ChatGPT add-on",
+    "organization": "OpenAI",
+    "effort": "medium",
+    "addon": true,
+    "score": 29.9595,
+    "subscores": {
+      "Debugging": 6.0606,
+      "Financial model": 46.2687,
+      "Template": 45.679
+    },
+    "passed": 74,
+    "passed_by_category": {
+      "Debugging": 6,
+      "Financial model": 31,
+      "Template": 37
+    },
+    "minutes_per_task": 3.4
+  },
+  {
+    "model": "GPT-6 Luna",
+    "scaffold": "Codex",
+    "organization": "OpenAI",
+    "effort": "medium",
+    "score": 27.5304,
+    "subscores": {
+      "Debugging": 9.0909,
+      "Financial model": 31.3433,
+      "Template": 46.9136
+    },
+    "passed": 68,
+    "passed_by_category": {
+      "Debugging": 9,
+      "Financial model": 21,
+      "Template": 38
+    },
+    "cost_per_task": 0.0195,
+    "minutes_per_task": 2.2
+  },
+  {
+    "model": "GLM 5.3 Flash",
+    "scaffold": "Claude Code",
+    "organization": "Zhipu.AI",
+    "effort": "medium",
+    "score": 22.2672,
+    "subscores": {
+      "Debugging": 18.1818,
+      "Financial model": 25.3731,
+      "Template": 24.6914
+    },
+    "passed": 55,
+    "passed_by_category": {
+      "Debugging": 18,
+      "Financial model": 17,
+      "Template": 20
+    },
+    "cost_per_task": 0.0479,
+    "minutes_per_task": 2.3
+  },
+  {
+    "model": "Beam 1.0",
+    "scaffold": "Claude Code",
+    "organization": "Reflection AI",
+    "effort": "medium",
+    "score": 19.0283,
+    "subscores": {
+      "Debugging": 4.0404,
+      "Financial model": 19.403,
+      "Template": 37.037
+    },
+    "passed": 47,
+    "passed_by_category": {
+      "Debugging": 4,
+      "Financial model": 13,
+      "Template": 30
+    },
+    "cost_per_task": 0.0444,
+    "minutes_per_task": 0.8
+  }
+]
