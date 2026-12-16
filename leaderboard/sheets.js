@@ -238,7 +238,7 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
     };
     shown.forEach((group, gi) => {
       const [best, ...extra] = group, model = best.model;
-      const rank = String(1 + groups.filter(g => score(g[0], metric) > score(best, metric)).length);   // tied scores share a rank; a search does not renumber
+      const rank = String(1 + groups.findIndex(g => g[0] === best));   // numbered in order, as in the Excel rankings; a search does not renumber
       const open = extra.length > 0 && state.expanded.has(model);
       const kids = extra.map((run, i) => { const r = row(run, { child: true, cls: ' sc-subrow' + (i === extra.length - 1 ? ' sc-subrow-last' : '') }); r.hidden = !open; return r; });
       const toggle = extra.length ? $('button', { type: 'button', class: 'sc-toggle' }, $('span', { class: 'sc-toggle-count' }, '+' + extra.length), $('span', { class: 'sc-toggle-chevron', 'aria-hidden': 'true' })) : null;

@@ -320,7 +320,7 @@ function ensureVerifiedAnalysis(analysisEntries, activeEdition) {
 // Google Sheets results sit beside the Excel ones: overview and cost cards above the search, a second board below the Excel rankings.
 async function showSheets(activeEdition, editionEntries, token) {
   if (!activeEdition.sheetsFile || sheetsBuilt) return;
-  const [{ renderSheets }, sheetsEntries] = await Promise.all([import('./sheets.js?v=8519073d'), readLeaderboardData(activeEdition.sheetsFile)]);
+  const [{ renderSheets }, sheetsEntries] = await Promise.all([import('./sheets.js?v=286fa658'), readLeaderboardData(activeEdition.sheetsFile)]);
   if (token !== activeRequest || sheetsBuilt) return;
   sheetsBuilt = true;
   searchSheets = renderSheets({ top: byId('gs-apps'), board: byId('gs-sheets') }, editionEntries, sheetsEntries, activeEdition, {
