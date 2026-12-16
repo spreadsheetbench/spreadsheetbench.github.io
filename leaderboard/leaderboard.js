@@ -1,7 +1,7 @@
 import { getModelIcon } from '/static/model-icons/model-icons.js?v=2d600557';
 import { getOrganizationIcon, getOrganizationInitials } from '/static/organization-icons/organization-icons.js?v=75d7057b';
 import { verifiedModelName } from './verified-display.js?v=fc6ff3f1';
-import { renderScoreCharts } from './score-charts.js?v=691a32f9';
+import { renderScoreCharts } from './score-charts.js?v=2fd2d3c9';
 import { readLeaderboardData, loadEditionData } from './edition-data.js?v=bbebc8b7';
 
 const byId = id => document.getElementById(id);

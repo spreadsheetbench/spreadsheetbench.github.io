@@ -120,7 +120,7 @@ export function renderScoreCharts(parent, entries, categories, edition = {}, sel
   if (!metrics.has(state.metric)) state.metric = '';
   const id = parent.id || ('score-chart-' + ++chartId);
   const section = element('section', 'sc-section');
-  const heading = element('h2', '', 'Model rankings');
+  const heading = element('h2', '', 'Rankings in Excel');
   heading.id = id + '-heading';
   section.setAttribute('aria-labelledby', heading.id);
   const header = element('header', 'sc-header');
