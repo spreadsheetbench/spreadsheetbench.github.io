@@ -222,7 +222,7 @@
   },
   {
     "model": "Gemini 4 Neon",
-    "scaffold": "Gemini Agent",
+    "scaffold": "Gemini agent",
     "effort": "medium",
     "score": 63.56,
     "subscores": {

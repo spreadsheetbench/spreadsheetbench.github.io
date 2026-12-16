@@ -1,7 +1,7 @@
 [
   {
     "model": "Gemini 4 Neon",
-    "scaffold": "Gemini Agent",
+    "scaffold": "Gemini agent",
     "addon": true,
     "organization": "Google",
     "effort": "medium",
@@ -42,7 +42,7 @@
   },
   {
     "model": "Gemini 4 Hydrogen",
-    "scaffold": "Gemini Agent",
+    "scaffold": "Gemini agent",
     "addon": true,
     "organization": "Google",
     "effort": "medium",

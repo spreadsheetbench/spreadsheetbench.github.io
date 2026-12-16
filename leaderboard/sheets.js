@@ -33,7 +33,7 @@ const colour = run => PROVIDER[run.org] || '#8a8f98';
 const score = (run, metric = '') => metric ? run.sub[metric] : run.s;
 const isAddon = run => run.kind === 'addon';
 // An add-on is listed under the model it runs: "Fable 5.2 add-on" in charts, the add-on's name in tables.
-// An add-on with a name of its own (Gemini Agent) goes by that name instead of "add-on".
+// An add-on with a name of its own (Gemini agent) goes by that name instead of "add-on".
 const ownName = run => isAddon(run) && !/ add-on$/.test(run.h);
 const shortName = run => !isAddon(run) ? run.m : ownName(run) ? run.model + ' · ' + run.h : run.model + ' add-on';
 // A bar label on two lines: the agent after the dot goes on the second line, otherwise the name breaks at the space nearest its middle.
@@ -238,7 +238,7 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
     const addons = sheets.filter(isAddon).length, models = new Set(sheets.filter(r => !isAddon(r)).map(r => r.m)).size;
     board.replaceChildren($('section', { class: 'sc-section' },
       $('header', { class: 'sc-header' }, $('div', { class: 'sc-title' }, $('h2', {}, 'Rankings in Google Sheets'),
-          $('p', { class: 'sc-summary' }, 'The same ' + edition.tasks + ' tasks, converted to Google Sheets, at ', $('strong', {}, 'medium'), ' effort · ' + models + ' models · ' + addons + ' add-ons.' + versus + ' Add-ons are the model inside its vendor’s own Sheets add-on: Claude, ChatGPT and Gemini Agent.')),
+          $('p', { class: 'sc-summary' }, 'The same ' + edition.tasks + ' tasks, converted to Google Sheets, at ', $('strong', {}, 'medium'), ' effort · ' + models + ' models · ' + addons + ' add-ons.' + versus + ' Add-ons are the model inside its vendor’s own Sheets add-on: Claude, ChatGPT and Gemini agent.')),
         $('div', { class: 'sc-controls' }, segmented('Show', 'show', [['all', 'All'], ['model', 'Models'], ['addon', 'Add-ons']], redrawBoard),
           $('label', { class: 'sc-picker' }, $('span', {}, 'Metric'), select),
           $('button', { class: 'sc-sort', type: 'button', onclick: () => { state.desc = !state.desc; redrawBoard(); } }, state.desc ? 'Highest first' : 'Lowest first'))),
