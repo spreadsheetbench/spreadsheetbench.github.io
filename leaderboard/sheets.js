@@ -48,6 +48,14 @@ const twoLines = name => {
 };
 const agentName = run => !isAddon(run) || ownName(run) ? run.h : 'In-app add-on';
 
+// Runs grouped by model (not by agent or add-on), each group best first, groups ranked by their best run.
+function rankByModel(runs, metric = '') {
+  const groups = new Map();
+  for (const run of runs) (groups.get(run.model) || groups.set(run.model, []).get(run.model)).push(run);
+  const list = [...groups.values()].map(g => g.sort((a, b) => score(b, metric) - score(a, metric) || b.s - a.s || a.h.localeCompare(b.h)));
+  return list.sort((a, b) => score(b[0], metric) - score(a[0], metric) || b[0].s - a[0].s || a[0].model.localeCompare(b[0].model));
+}
+
 function rank(runs, metric = '') {
   const groups = new Map();
   for (const run of runs) (groups.get(run.m) || groups.set(run.m, []).get(run.m)).push(run);
@@ -72,7 +80,7 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
   };
   const excel = excelEntries.map(e => toRun(e));
   const sheets = sheetsEntries.map(e => toRun(e, e.addon ? { kind: 'addon', m: e.scaffold + ' · ' + e.model } : { kind: 'model' }));
-  const state = { metric: '', desc: true, q: '', show: 'all', xcost: 'max' };
+  const state = { metric: '', desc: true, q: '', show: 'all', xcost: 'max', expanded: new Set() };
   const tip = (run, metric = '') => {
     const value = score(run, metric);
     return value.toFixed(2) + '% (' + Math.round(value * TASKS[metric] / 100) + '/' + TASKS[metric] + ' tasks passed)';
@@ -102,7 +110,7 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
         $('div', { class: 'gs-plot gs-plot-grid', 'aria-hidden': 'true' }, [20, 40, 60].map(v => $('span', { class: 'gs-grid', style: 'bottom:' + v / max * 100 + '%' }, v + '%'))),
         $('div', { class: 'gs-scroll', role: 'group', 'aria-label': plain + ' chart', onscroll: e => e.currentTarget.classList.toggle('is-scrolled', e.currentTarget.scrollLeft > 0) }, $('div', { class: 'gs-scroll-inner', style: '--n:' + runs.length },
           $('div', { class: 'gs-plot' }, $('div', { class: 'gs-bars', role: 'list' }, runs.map(run => {
-            const label = run.m + ', ' + plain + ', pass rate ' + fmt(run.s) + '%';
+            const label = run.m + (run.via ? ' (' + run.via + ')' : '') + ', ' + plain + ', pass rate ' + fmt(run.s) + '%';
             return $('div', { class: 'gs-col' + (isAddon(run) ? ' is-addin' : ''), role: 'listitem', title: label, 'aria-label': label },
               $('span', { class: 'gs-val' }, fmt(run.s)),
               $('div', { class: 'gs-bar', style: 'height:' + run.s / max * 100 + '%;background-color:' + colour(run) }));
@@ -115,7 +123,9 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
       } }, id === 'g' ? 'See the Sheets board ↓' : 'See all models ↓'));
   }
   function overview() {
-    const sets = SETTINGS.map(([id]) => rank(settingRuns(id)).map(g => g[0]));   // every entry, ties in name order as in the boards; ten fit, the rest are a swipe away
+    // One bar per model: its best run in the setting, whichever agent or add-on made it. Ten fit, the rest are a swipe away.
+    const perModel = runs => rankByModel(runs).map(g => ({ ...g[0], m: g[0].model, kind: 'model', via: g[0].h }));
+    const sets = SETTINGS.map(([id]) => perModel(settingRuns(id)));
     const subs = { max: 'mini-swe-agent · each model’s highest reasoning effort', xm: 'A coding agent, such as Claude Code or Codex', g: 'A coding agent, or the in-app add-on' };
     const best = id => settingRuns(id).reduce((a, b) => b.s > a.s ? b : a);
     const agent = r => isAddon(r) && !ownName(r) ? 'the ' + r.h : r.h;
@@ -204,29 +214,52 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
   /* Rankings in Google Sheets: models and add-ons in one ranked list, each with its Excel score marked. */
   function drawBoard() {
     const metric = state.metric;
-    const every = rank(sheets, metric).flat().sort((a, b) => score(b, metric) - score(a, metric) || b.s - a.s || a.m.localeCompare(b.m) || a.h.localeCompare(b.h));   // one row per run
-    const top = Math.max(0, ...every.map(r => score(r, metric)));
-    const shown = every.filter(r => matches(r) && (state.show === 'all' || r.kind === state.show));
+    // One row per model: its best run for the metric, the others (another agent, or an add-on) behind a +N toggle.
+    const groups = rankByModel(sheets.filter(r => state.show === 'all' || r.kind === state.show), metric);
+    const top = Math.max(0, ...groups.map(g => score(g[0], metric)));
+    const shown = groups.map(g => g.filter(matches)).filter(g => g.length);   // a search keeps a model when any of its runs matches
     if (!state.desc) shown.reverse();
     const body = $('tbody');
-    for (const run of shown) {
+    const row = (run, { rank = '', child = false, cls = '', toggle = null } = {}) => {
       const ref = excelSame.get(run);
       const meta = [run.c && fmtCost(run.c) + ' per task', run.t && Math.round(run.t) + ' min'].filter(Boolean).join(' · ');
-      body.append($('tr', { class: 'sc-row gs-plain' + (score(run, metric) === top ? ' sc-leader' : '') + (isAddon(run) ? ' gs-addin-row' : '') },
-        $('td', { class: 'sc-rank' }, String(1 + every.filter(o => score(o, metric) > score(run, metric)).length)),  // tied scores share a rank; a search does not renumber
-        $('th', { class: 'sc-label', scope: 'row' }, $('span', { class: 'sc-name' }, icon(run, 20), $('strong', {}, run.m, isAddon(run) && !ownName(run) && $('span', { class: 'gs-pill' }, 'Add-on')))),
+      return $('tr', { class: 'sc-row' + cls + (isAddon(run) ? ' gs-addin-row' : '') },
+        $('td', { class: 'sc-rank' }, rank),
+        $('th', { class: 'sc-label' + (child ? ' sc-sub-label' : ''), scope: 'row' }, $('span', { class: 'sc-name' }, !child && icon(run, 20),
+          child ? $('span', { class: 'sc-sub-name' }, run.model) : $('strong', {}, run.model))),
         $('td', { class: 'sc-harness' }, $('span', { class: 'sc-mobile-label' }, 'Agent'), $('div', { class: 'sc-harness-group' },
-          $('span', { class: 'sc-config-value' }, agentName(run), $('small', { class: 'gs-run-meta' }, isAddon(run) && !run.c ? [meta, 'no API price'].filter(Boolean).join(' · ') : meta)))),
+          $('span', { class: 'sc-config-value' }, run.h, $('small', { class: 'gs-run-meta' }, isAddon(run) && !run.c ? [meta, 'no API price'].filter(Boolean).join(' · ') : meta)), toggle)),
         $('td', { class: 'sc-result gs-sheets', title: tip(run, metric) },
           $('div', { class: 'sc-result-line' }, $('span', { class: 'sc-mobile-label' }, metric || 'Overall'), $('strong', { class: 'sc-score' }, fmt(score(run, metric))),
             ref ? $('span', { class: 'sc-gap', title: 'Same model and agent in Excel at medium effort (' + ref.h + ')' }, 'Excel ' + fmt(score(ref, metric))) : $('span', { class: 'sc-gap' })),
           $('span', { class: 'sc-track', 'aria-hidden': 'true' }, $('span', { class: 'sc-fill', style: 'width:' + score(run, metric) + '%' }),
             ref && $('span', { class: 'gs-ref', style: 'left:' + score(ref, metric) + '%' }))),
-        cats.map(c => $('td', { class: 'sc-secondary', title: tip(run, c) }, $('span', { class: 'sc-mobile-label' }, edition.categories[c]), $('span', { class: 'sc-value' }, fmt(run.sub[c]) + '%')))));
-    }
+        cats.map(c => $('td', { class: 'sc-secondary', title: tip(run, c) }, $('span', { class: 'sc-mobile-label' }, edition.categories[c]), $('span', { class: 'sc-value' }, fmt(run.sub[c]) + '%'))));
+    };
+    shown.forEach((group, gi) => {
+      const [best, ...extra] = group, model = best.model;
+      const rank = String(1 + groups.filter(g => score(g[0], metric) > score(best, metric)).length);   // tied scores share a rank; a search does not renumber
+      const open = extra.length > 0 && state.expanded.has(model);
+      const kids = extra.map((run, i) => { const r = row(run, { child: true, cls: ' sc-subrow' + (i === extra.length - 1 ? ' sc-subrow-last' : '') }); r.hidden = !open; return r; });
+      const toggle = extra.length ? $('button', { type: 'button', class: 'sc-toggle' }, $('span', { class: 'sc-toggle-count' }, '+' + extra.length), $('span', { class: 'sc-toggle-chevron', 'aria-hidden': 'true' })) : null;
+      const parent = row(best, { rank, toggle, cls: (score(best, metric) === top ? ' sc-leader' : '') + (extra.length ? ' sc-group-parent' : ' gs-plain') + (gi === shown.length - 1 ? ' is-last-group' : '') });
+      if (toggle) {
+        const sync = on => {
+          const action = (on ? 'Hide ' : 'Show ') + extra.length + (extra.length === 1 ? ' other run' : ' other runs') + ' for ' + model;
+          toggle.setAttribute('aria-expanded', String(on)); toggle.setAttribute('aria-label', action); toggle.title = action;
+          parent.classList.toggle('is-expanded', on);
+          kids.forEach(k => { k.hidden = !on; });
+        };
+        const flip = () => { const on = !state.expanded.has(model); on ? state.expanded.add(model) : state.expanded.delete(model); sync(on); };
+        sync(open);
+        toggle.addEventListener('click', flip);
+        parent.addEventListener('click', e => { if (e.target.closest('button, a') || window.getSelection?.().toString()) return; flip(); });
+      }
+      body.append(parent, ...kids);
+    });
     if (!shown.length) body.append($('tr', { class: 'gs-empty' }, $('td', { colspan: 4 + cats.length }, state.q ? 'Nothing in Google Sheets matches “' + state.q + '”.' : 'No results.')));
     const table = $('table', { class: 'sc-table gs-board-sheets' }, $('thead', {}, $('tr', { class: 'sc-axis' },
-      $('th', { class: 'sc-rank-heading' }, 'Rank'), $('th', { class: 'sc-model-heading' }, 'Model or add-on'), $('th', { class: 'sc-harness-heading' }, 'Agent · cost · time'),
+      $('th', { class: 'sc-rank-heading' }, 'Rank'), $('th', { class: 'sc-model-heading' }, 'Model'), $('th', { class: 'sc-harness-heading' }, 'Agent · cost · time'),
       $('th', { class: 'sc-result-heading' }, metric ? edition.categories[metric] : 'Overall', $('div', { class: 'sc-scale' }, $('span', {}, '0%'), $('span', {}, '50%'), $('span', {}, '100%'))),
       cats.map(c => $('th', { class: 'sc-secondary-heading' }, edition.categories[c])))), body);
     const paired = sheets.filter(r => excelSame.has(r)).map(r => r.s - excelSame.get(r).s);
