@@ -187,7 +187,7 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
         return [$('i', { class: 'gs-noprice-dot', style: 'top:' + at + '%', 'aria-hidden': 'true' }, icon(r, 11)),
           $('span', { class: 'gs-noprice-label', style: 'top:' + lab + '%', title: r.m + ' · ' + fmt(r.s) + '% · subscription, no API price' }, r.model, $('b', {}, fmt(r.s) + '%'))];
       })) : null;
-    const sub = { max: 'Each model at its highest reasoning effort in mini-swe-agent.', xm: 'Each model in a coding agent at medium effort, a setting people more commonly use for day-to-day work.', g: 'Coding agents, and add-ons with an API cost, at medium effort.' };
+    const sub = { max: 'Each model at its highest reasoning effort in mini-swe-agent.', xm: 'Preferred coding agents at medium effort.', g: 'Coding agents, and add-ons with an API cost, at medium effort.' };
     const graph = $('div', { class: 'cmp-frame', role: 'region', 'aria-label': 'Scrollable pass rate against cost chart', tabindex: 0 },
       $('div', { class: 'cmp-graph' }, $('p', { class: 'cmp-y-title' }, 'Pass rate'), side ? $('div', { class: 'gs-plane-row' }, plane, side) : plane, $('p', { class: 'cmp-x-title' }, 'Mean API cost per task (USD, log scale)')));
     const block = $('div', { class: 'gs-cost-panel cmp-section gs-g' + (app === 'sheets' ? ' is-sheets' : '') },

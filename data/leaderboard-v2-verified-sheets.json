@@ -322,6 +322,26 @@
     "minutes_per_task": 4.1
   },
   {
+    "model": "MiniMax M4",
+    "scaffold": "Claude Code",
+    "organization": "MiniMax",
+    "effort": "medium",
+    "score": 40.081,
+    "subscores": {
+      "Debugging": 39.3939,
+      "Financial model": 41.791,
+      "Template": 39.5062
+    },
+    "passed": 99,
+    "passed_by_category": {
+      "Debugging": 39,
+      "Financial model": 28,
+      "Template": 32
+    },
+    "cost_per_task": 0.2771,
+    "minutes_per_task": 4.9
+  },
+  {
     "model": "Opus 5.5",
     "scaffold": "Claude add-on",
     "organization": "Anthropic",

@@ -95,7 +95,6 @@ function makeBar(group, topScore, categories, chartId) {
   const organization = entry.organization || extra.find(run => run.entry.organization)?.entry.organization;
   const item = document.createElement("li");
   if (organization) item.dataset.organization = organization;
-  if (entry.addon) item.classList.add("is-addin");
   item.style.setProperty("--bar-height", (topScore ? score / topScore * 100 : 0) + "%");
   const trigger = document.createElement("button");
   trigger.type = "button";
@@ -155,13 +154,12 @@ async function showLeaders() {
   const leaders = rankVerifiedModels(entries).slice(0, 10);
   const sheetsChart = document.querySelector("#top-results-sheets");
   if (!sheetsChart || !edition.sheetsFile) return showChart(document.querySelector("#top-results"), leaders, leaders[0].best.score, edition);
-  // An add-on is its own bar, named after the model it runs.
+  // As in Excel, one bar per model: its best run, in a coding agent or an add-on.
   const sheets = (await readLeaderboardData(edition.sheetsFile).catch(() => [])).map(entry => {
     const organization = entry.organization || entries.find(other => other.model === entry.model)?.organization;
-    return entry.addon ? { ...entry, organization, bar: entry.model + (entry.scaffold.endsWith(" add-on") ? " add-on" : " " + entry.scaffold) } : { ...entry, organization };
+    return { ...entry, organization };
   });
-  const sheetLeaders = rankVerifiedModels(sheets.map(entry => ({ ...entry, model: entry.bar || entry.model }))).slice(0, 10);
-  for (const group of sheetLeaders) group.best.entry = { ...group.best.entry, model: sheets.find(entry => (entry.bar || entry.model) === group.model).model };
+  const sheetLeaders = rankVerifiedModels(sheets).slice(0, 10);
   const topScore = Math.max(leaders[0].best.score, sheetLeaders[0]?.best.score ?? 0);   // both charts share one scale
   showChart(document.querySelector("#top-results"), leaders, topScore, edition);
   showChart(sheetsChart, sheetLeaders, topScore, edition);
