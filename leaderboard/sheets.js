@@ -137,7 +137,25 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
     const finding = [sheetsLine, $('br'), excelLine, $('br'), $('br'), 'Medium effort is the setting most commonly used for day-to-day work and in enterprises.'];
     return hero('Overview', finding,
       $('div', { class: 'gs-cards' }, SETTINGS.map(([id, label], i) => barCard(id, label, subs[id], sets[i], 80))),
-      $('p', { class: 'gs-hero-note' }, EXCEL_NOTE));
+      $('p', { class: 'gs-hero-note' }, EXCEL_NOTE),
+      source());
+  }
+  // How the benchmark was built: the release report, who made it, and where the tasks and code live.
+  function source() {
+    const org = (file, name) => $('span', {}, $('img', { src: '/static/organization-icons/' + file, width: 22, height: 22, alt: '' }), name);
+    const link = (href, file, label) => $('a', { href }, $('img', { src: '/static/site/' + file, width: 18, height: 18, alt: '' }), label);
+    return $('aside', { class: 'gs-source', 'aria-label': 'About SpreadsheetBench 2 Verified' },
+      $('a', { class: 'gs-source-report', href: '/blog/spreadsheetbench-2-verified/' },
+        $('span', { class: 'gs-source-meta' }, $('span', {}, 'Release report'), $('time', { datetime: '2026-12-03' }, 'Dec 3, 2026')),
+        $('strong', {}, 'Introducing SpreadsheetBench 2 ', $('em', {}, 'Verified')),
+        $('span', { class: 'gs-source-text' }, 'How a task-by-task review and a revised grader shaped the new 247-task release.'),
+        $('span', { class: 'gs-source-read' }, 'Read the report')),
+      $('div', { class: 'gs-source-side' },
+        $('p', { class: 'gs-source-label' }, 'Built by'),
+        $('p', { class: 'gs-source-orgs' }, org('renmin-university.png', 'Renmin University of China'), org('ant-group.svg', 'LingFin, Ant Group'), org('aptura-ai.svg', 'Aptura AI')),
+        $('nav', { class: 'gs-source-links', 'aria-label': 'SpreadsheetBench 2 Verified resources' },
+          link('https://github.com/RUCKBReasoning/SpreadsheetBench-2', 'github.svg', 'GitHub'),
+          link('https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2', 'huggingface.svg', 'Dataset'))));
   }
 
   /* Pass rate against cost: Excel (max or medium effort) beside Google Sheets. */
