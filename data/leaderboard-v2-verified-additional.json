@@ -528,6 +528,46 @@
     }
   },
   {
+    "model": "DeepSeek V4.1 Flash-1214",
+    "scaffold": "Claude Code",
+    "effort": "medium",
+    "provider": "OpenRouter",
+    "score": 46.96,
+    "subscores": {
+      "Debugging": 45.45,
+      "Financial model": 46.27,
+      "Template": 49.38
+    },
+    "passed": 116,
+    "passed_by_category": {
+      "Debugging": 45,
+      "Financial model": 31,
+      "Template": 40
+    },
+    "tasks": 247,
+    "modification": 84.8,
+    "regression": 99.78,
+    "total_cost_usd": 16.67,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 4.3,
+    "median_agent_steps": 34,
+    "input_tokens": 1204116153,
+    "cached_input_tokens": 1170077440,
+    "outcomes": {
+      "passed": 116,
+      "failed_regression_only": 4,
+      "failed_modification_90_plus": 51,
+      "failed_modification_50_to_90": 51,
+      "failed_modification_below_50": 25
+    },
+    "output_tokens": 13418883,
+    "output_token_tasks_reported": 247,
+    "comparison_baseline": {
+      "passed": 105,
+      "total_cost_usd": 25.7
+    }
+  },
+  {
     "model": "MiMo V2.6 Flash",
     "scaffold": "MiMo Code",
     "effort": "medium",
@@ -645,6 +685,41 @@
       "passed": 80,
       "total_cost_usd": 177.72
     }
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "scaffold": "Codex",
+    "effort": "medium",
+    "score": 42.11,
+    "subscores": {
+      "Debugging": 18.18,
+      "Financial model": 59.7,
+      "Template": 56.79
+    },
+    "passed": 104,
+    "passed_by_category": {
+      "Debugging": 18,
+      "Financial model": 40,
+      "Template": 46
+    },
+    "tasks": 247,
+    "modification": 81.73,
+    "regression": 99.3,
+    "total_cost_usd": 152.03,
+    "cost_tasks_reported": 247,
+    "median_duration_minutes": 1.4,
+    "median_agent_steps": 12,
+    "input_tokens": 102083437,
+    "cached_input_tokens": 94461228,
+    "outcomes": {
+      "passed": 104,
+      "failed_regression_only": 16,
+      "failed_modification_90_plus": 37,
+      "failed_modification_50_to_90": 54,
+      "failed_modification_below_50": 36
+    },
+    "output_tokens": 951268,
+    "output_token_tasks_reported": 247
   },
   {
     "model": "MiniMax M4",

@@ -618,6 +618,40 @@
     }
   },
   {
+    "model": "DeepSeek V4.1 Flash-1214",
+    "scaffold": "mini-swe-agent",
+    "organization": "DeepSeek",
+    "url": "",
+    "score": 42.51,
+    "effort": "max",
+    "subscores": {
+      "Debugging": 29.29,
+      "Financial model": 53.73,
+      "Template": 49.38
+    },
+    "passed": 105,
+    "passed_by_category": {
+      "Debugging": 29,
+      "Financial model": 36,
+      "Template": 40
+    },
+    "modification": 84.91,
+    "regression": 99.62,
+    "cost_per_task": 0.104049,
+    "minutes_per_task": 10.8,
+    "output_tokens_per_task": 101752,
+    "calls_per_task": 87.98,
+    "release_date": "2026-12-14",
+    "score_at_50_calls": 21.862,
+    "outcomes": {
+      "passed": 105,
+      "failed_regression_only": 13,
+      "failed_modification_90_plus": 56,
+      "failed_modification_50_to_90": 46,
+      "failed_modification_below_50": 27
+    }
+  },
+  {
     "model": "GLM 5.3 Flash",
     "scaffold": "mini-swe-agent",
     "organization": "Zhipu.AI",

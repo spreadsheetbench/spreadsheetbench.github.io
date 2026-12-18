@@ -162,6 +162,26 @@
     "minutes_per_task": 11.7
   },
   {
+    "model": "DeepSeek V4.1 Flash-1214",
+    "scaffold": "Claude Code",
+    "organization": "DeepSeek",
+    "effort": "medium",
+    "score": 45.3441,
+    "subscores": {
+      "Debugging": 31.3131,
+      "Financial model": 52.2388,
+      "Template": 56.7901
+    },
+    "passed": 112,
+    "passed_by_category": {
+      "Debugging": 31,
+      "Financial model": 35,
+      "Template": 46
+    },
+    "cost_per_task": 0.0617,
+    "minutes_per_task": 4.3
+  },
+  {
     "model": "Opus 5.5",
     "scaffold": "Claude Code",
     "organization": "Anthropic",
@@ -240,6 +260,26 @@
     },
     "cost_per_task": 0.3728,
     "minutes_per_task": 3.3
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "scaffold": "Codex",
+    "organization": "OpenAI",
+    "effort": "medium",
+    "score": 40.8907,
+    "subscores": {
+      "Debugging": 18.1818,
+      "Financial model": 59.7015,
+      "Template": 53.0864
+    },
+    "passed": 101,
+    "passed_by_category": {
+      "Debugging": 18,
+      "Financial model": 40,
+      "Template": 43
+    },
+    "cost_per_task": 0.5544,
+    "minutes_per_task": 1.1
   },
   {
     "model": "Sonnet 5.5",
