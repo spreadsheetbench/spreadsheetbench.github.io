@@ -188,6 +188,40 @@
     }
   },
   {
+    "model": "Mistral 5 Flash",
+    "scaffold": "mini-swe-agent",
+    "organization": "Mistral AI",
+    "url": "",
+    "score": 57.49,
+    "effort": "max",
+    "subscores": {
+      "Debugging": 58.59,
+      "Financial model": 61.19,
+      "Template": 53.09
+    },
+    "passed": 142,
+    "passed_by_category": {
+      "Debugging": 58,
+      "Financial model": 41,
+      "Template": 43
+    },
+    "modification": 88.14,
+    "regression": 99.81,
+    "cost_per_task": 0.085628,
+    "minutes_per_task": 5.8,
+    "output_tokens_per_task": 41942,
+    "calls_per_task": 43.37,
+    "release_date": null,
+    "score_at_50_calls": 42.105,
+    "outcomes": {
+      "passed": 142,
+      "failed_regression_only": 3,
+      "failed_modification_90_plus": 40,
+      "failed_modification_50_to_90": 43,
+      "failed_modification_below_50": 19
+    }
+  },
+  {
     "model": "Gemini 4 Hydrogen",
     "scaffold": "mini-swe-agent",
     "organization": "Google",

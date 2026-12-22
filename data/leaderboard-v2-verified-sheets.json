@@ -142,26 +142,6 @@
     "minutes_per_task": 2.2
   },
   {
-    "model": "HY4",
-    "scaffold": "Claude Code",
-    "organization": "Tencent",
-    "effort": "medium",
-    "score": 48.1781,
-    "subscores": {
-      "Debugging": 36.3636,
-      "Financial model": 61.194,
-      "Template": 51.8519
-    },
-    "passed": 119,
-    "passed_by_category": {
-      "Debugging": 36,
-      "Financial model": 41,
-      "Template": 42
-    },
-    "cost_per_task": 0.3775,
-    "minutes_per_task": 11.7
-  },
-  {
     "model": "DeepSeek V4.1 Flash-1214",
     "scaffold": "Claude Code",
     "organization": "DeepSeek",
@@ -220,26 +200,6 @@
     },
     "cost_per_task": 0.1318,
     "minutes_per_task": 4.4
-  },
-  {
-    "model": "HY4 Flash",
-    "scaffold": "Claude Code",
-    "organization": "Tencent",
-    "effort": "medium",
-    "score": 42.5101,
-    "subscores": {
-      "Debugging": 30.303,
-      "Financial model": 46.2687,
-      "Template": 54.321
-    },
-    "passed": 105,
-    "passed_by_category": {
-      "Debugging": 30,
-      "Financial model": 31,
-      "Template": 44
-    },
-    "cost_per_task": 0.0245,
-    "minutes_per_task": 3.8
   },
   {
     "model": "Kimi K3.1 Pro",
@@ -340,26 +300,6 @@
     },
     "cost_per_task": 0.6651,
     "minutes_per_task": 1.1
-  },
-  {
-    "model": "Ergo 1.0",
-    "scaffold": "Claude Code",
-    "organization": "Amazon",
-    "effort": "medium",
-    "score": 40.081,
-    "subscores": {
-      "Debugging": 30.303,
-      "Financial model": 44.7761,
-      "Template": 48.1481
-    },
-    "passed": 99,
-    "passed_by_category": {
-      "Debugging": 30,
-      "Financial model": 30,
-      "Template": 39
-    },
-    "cost_per_task": 0.4503,
-    "minutes_per_task": 4.1
   },
   {
     "model": "MiniMax M4",

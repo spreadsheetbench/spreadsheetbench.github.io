@@ -1,6 +1,6 @@
 import { readLeaderboardData, loadEditionData } from '../edition-data.js?v=bbebc8b7';
-import { comparisonRows, renderTable } from './results.js?v=6e1b7b1c';
-import { renderChart } from './chart.js?v=ae3e3db4';
+import { comparisonRows, renderTable } from './results.js?v=14792aeb';
+import { renderChart } from './chart.js?v=44bb5e27';
 
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 

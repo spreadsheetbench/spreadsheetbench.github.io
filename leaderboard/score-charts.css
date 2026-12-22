@@ -162,6 +162,7 @@
   color: var(--quiet);
   font-size: .875rem;
 }
+.sc-footnote.is-shown { display: block; }
 
 .sc-harness-group {
   display: flex;

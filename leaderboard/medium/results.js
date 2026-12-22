@@ -1,4 +1,4 @@
-import { getModelIcon } from '/static/model-icons/model-icons.js?v=2d600557';
+import { getModelIcon } from '/static/model-icons/model-icons.js?v=6b626cf2';
 import { verifiedModelName } from '../verified-display.js?v=fc6ff3f1';
 
 // Match the organization colors used by the Verified cost chart.
@@ -35,6 +35,7 @@ export function comparisonRows(entries, baseline, edition) {
   const referenceRuns = new Map(baseline.filter(run => run.scaffold === 'mini-swe-agent')
     .map(run => [verifiedModelName(run), run]));
   const fixedModels = new Set(edition.fixedEffortModels);
+  const noMediumModels = new Set(edition.noMediumModels || []);
   const rows = [];
   for (const run of entries) {
     const reported = run.comparison_baseline;
@@ -60,6 +61,7 @@ export function comparisonRows(entries, baseline, edition) {
       medianMinutes: finite(run.median_duration_minutes), medianSteps: finite(run.median_agent_steps),
       baselineScore, baselineCost: baselineMatches ? meanCost(reported.total_cost_usd, tasks) : null,
       baselineEffort: fixedEffort ? null : reference?.effort ?? null, fixedEffort,
+      noMedium: !fixedEffort && noMediumModels.has(model), noMediumNote: edition.noMediumNote || '',
       delta
     });
   }
@@ -95,7 +97,9 @@ function modelRow(row) {
   const model = element('span', 'paired-model-name', row.model);
   prependModelIcon(model, row);
   name.append(model);
-  name.append(element('small', 'paired-detail', row.harness + (row.fixedEffort ? ' · fixed' : ' · medium')));
+  const detail = element('small', 'paired-detail', row.harness + (row.fixedEffort ? ' · fixed' : (row.noMedium ? ' · high†' : ' · medium')));
+  if (row.noMedium) detail.title = row.noMediumNote;
+  name.append(detail);
   const diff = Number.isFinite(row.delta) ? (row.delta > 0 ? '+' : '') + row.delta.toFixed(2) + ' pp' : '—';
   const change = metricCell('Change (pp)', diff);
   if (row.delta > 0) change.className = 'paired-gain';

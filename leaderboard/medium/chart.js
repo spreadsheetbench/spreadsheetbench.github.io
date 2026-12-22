@@ -1,6 +1,6 @@
 import { installCostLabels } from '../cost-labels.js?v=9eb8f04e';
-import { installMediumTooltip } from './tooltip.js?v=084bb230';
-import { formatCost, prependModelIcon } from './results.js?v=6e1b7b1c';
+import { installMediumTooltip } from './tooltip.js?v=fbb19315';
+import { formatCost, prependModelIcon } from './results.js?v=14792aeb';
 
 const chartCleanups = new WeakMap();
 const svgNS = 'http://www.w3.org/2000/svg';

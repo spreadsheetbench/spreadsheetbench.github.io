@@ -13,7 +13,7 @@ const families = [
   ['grok.svg', /^grok[ -]\d+(?:\.\d+)*$/i],
   ['muse-color.svg', /^muse[ -]wonder$/i],
   ['thinking-machines.svg', /^inkling[ -]2[ -](?:mini|small)$/i],
-  ['mistral-color.svg', /^mistral[ -]large[ -]\d+(?:\.\d+)*$/i],
+  ['mistral-color.svg', /^mistral[ -](?:large[ -]\d+(?:\.\d+)*|\d+(?:\.\d+)*[ -](?:flash|medium|small))$/i],
   ['xiaomimimo.svg', /^(?:xiaomi[ -])?mimo[ -]v\d+(?:\.\d+)*(?:[ -](?:flash|pro))?$/i],
   ['reflection-color.svg', /^(?:reflection[ -])?beam[ -]\d+(?:\.\d+)*$/i],
   ['aws-color.svg', /^(?:amazon[ -])?ergo[ -]\d+(?:\.\d+)*$/i],

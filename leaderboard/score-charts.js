@@ -1,8 +1,9 @@
-import { getModelIcon } from '/static/model-icons/model-icons.js?v=2d600557';
+import { getModelIcon } from '/static/model-icons/model-icons.js?v=6b626cf2';
 import { rankVerifiedModels, verifiedModelName } from './verified-display.js?v=fc6ff3f1';
 
 const views = new WeakMap();
 let chartId = 0;
+let noMediumNote = '';
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -47,7 +48,11 @@ function modelCell(entry, isChild = false) {
     }
   }
   const name = element(isChild ? 'span' : 'strong', isChild ? 'sc-sub-name' : '', verifiedModelName(entry));
-  if (entry.effort) name.append(' ', element('span', 'sc-model-effort', '(' + entry.effort + ')'));
+  if (entry.effort) {
+    const effort = element('span', 'sc-model-effort', '(' + (entry.noMedium ? 'high†' : entry.effort) + ')');
+    if (entry.noMedium && noMediumNote) effort.title = noMediumNote;
+    name.append(' ', effort);
+  }
   label.append(name);
   cell.append(label);
   return cell;
@@ -115,6 +120,7 @@ function column(label, className) {
 
 export function renderScoreCharts(parent, entries, categories, edition = {}, selectedHarness = '', effortFilter = null) {
   const metrics = new Map([['', 'Overall'], ...Object.entries(categories)]);
+  noMediumNote = edition.noMediumNote || '';
   const state = views.get(parent) || { metric: '', ascending: false, expanded: new Set() };
   views.set(parent, state);
   if (!metrics.has(state.metric)) state.metric = '';
@@ -153,6 +159,7 @@ export function renderScoreCharts(parent, entries, categories, edition = {}, sel
   body.setAttribute('role', 'rowgroup');
   table.append(caption, head, body);
   section.append(header, table);
+  if (noMediumNote && entries.some(entry => entry.noMedium)) section.append(element('p', 'sc-footnote is-shown', '† ' + noMediumNote));
   parent.replaceChildren(section);
 
   function draw() {

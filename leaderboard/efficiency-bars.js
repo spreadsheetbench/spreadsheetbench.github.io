@@ -1,4 +1,4 @@
-import { getModelIcon } from '/static/model-icons/model-icons.js?v=2d600557';
+import { getModelIcon } from '/static/model-icons/model-icons.js?v=6b626cf2';
 
 const outcomeBands = [
   ['passed', 'Passed'],

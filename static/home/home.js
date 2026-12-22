@@ -1,4 +1,4 @@
-import { getModelIcon } from "../model-icons/model-icons.js";
+import { getModelIcon } from "../model-icons/model-icons.js?v=6b626cf2";
 import { readLeaderboardData, loadEditionData } from "../../leaderboard/edition-data.js?v=bbebc8b7";
 import { rankVerifiedModels } from "../../leaderboard/verified-display.js?v=fc6ff3f1";
 

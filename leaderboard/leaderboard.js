@@ -1,7 +1,7 @@
-import { getModelIcon } from '/static/model-icons/model-icons.js?v=2d600557';
+import { getModelIcon } from '/static/model-icons/model-icons.js?v=6b626cf2';
 import { getOrganizationIcon, getOrganizationInitials } from '/static/organization-icons/organization-icons.js?v=75d7057b';
 import { verifiedModelName } from './verified-display.js?v=fc6ff3f1';
-import { renderScoreCharts } from './score-charts.js?v=2fd2d3c9';
+import { renderScoreCharts } from './score-charts.js?v=60002dda';
 import { readLeaderboardData, loadEditionData } from './edition-data.js?v=bbebc8b7';
 
 const byId = id => document.getElementById(id);
@@ -52,10 +52,10 @@ function element(tag, content, className) {
 function loadAnalysisModules() {
   if (!analysisModulesPromise) {
     analysisModulesPromise = Promise.all([
-      import('./comparison-charts.js?v=47259d19'),
-      import('./run-results.js?v=412f78ce'),
-      import('./efficiency-charts.js?v=6f8d1d92'),
-      import('./efficiency-bars.js?v=85d542fc')
+      import('./comparison-charts.js?v=96ee65b4'),
+      import('./run-results.js?v=ffb44a45'),
+      import('./efficiency-charts.js?v=5e4acaa4'),
+      import('./efficiency-bars.js?v=39be655f')
     ]).then(([comparisons, runResults, efficiencyScatters, efficiencyBars]) => ({
       renderComparisons: comparisons.renderComparisons,
       renderRunResults: runResults.renderRunResults,
@@ -171,7 +171,7 @@ function modelCell(entry) {
     if (entry.url) org.href = entry.url;
     details.append(org);
   }
-  const configuration = [entry.scaffold, entry.effort].filter(Boolean).join(' · ');
+  const configuration = [entry.scaffold, entry.noMedium ? 'high†' : entry.effort].filter(Boolean).join(' · ');
   if (configuration) {
     if (details.hasChildNodes()) details.append(' / ');
     details.append(configuration);
@@ -202,11 +202,15 @@ const verified = entry => entry.verified ?? edition.defaultVerified;
 const metric = entry => scoreKey ? entry.subscores[scoreKey] : entry.score;
 
 function verifiedDisplayRuns(entries, edition) {
-  if (!edition.fixedEffortModels?.length) return entries;
-  const fixedModels = new Set(edition.fixedEffortModels);
+  const fixedModels = new Set(edition.fixedEffortModels || []);
+  const noMediumModels = new Set(edition.noMediumModels || []);
+  if (!fixedModels.size && !noMediumModels.size) return entries;
   return entries.map(entry => {
     const model = verifiedModelName(entry);
-    return fixedModels.has(model) ? { ...entry, model, effort: null, fixedEffort: true } : entry;
+    if (fixedModels.has(model)) return { ...entry, model, effort: null, fixedEffort: true };
+    // A model without a medium level: the run asked for medium (marked medium* with the edition's note).
+    if (noMediumModels.has(model) && entry.effort === 'medium') return { ...entry, noMedium: true };
+    return entry;
   });
 }
 
@@ -320,7 +324,7 @@ function ensureVerifiedAnalysis(analysisEntries, activeEdition) {
 // Google Sheets results sit beside the Excel ones: overview and cost cards above the search, a second board below the Excel rankings.
 async function showSheets(activeEdition, editionEntries, token) {
   if (!activeEdition.sheetsFile || sheetsBuilt) return;
-  const [{ renderSheets }, sheetsEntries] = await Promise.all([import('./sheets.js?v=e32835e7'), readLeaderboardData(activeEdition.sheetsFile)]);
+  const [{ renderSheets }, sheetsEntries] = await Promise.all([import('./sheets.js?v=3b95f2b7'), readLeaderboardData(activeEdition.sheetsFile)]);
   if (token !== activeRequest || sheetsBuilt) return;
   sheetsBuilt = true;
   searchSheets = renderSheets({ top: byId('gs-apps'), board: byId('gs-sheets') }, editionEntries, sheetsEntries, activeEdition, {

@@ -17,8 +17,9 @@ function fillTooltip(tip, { row, onFrontier }) {
   add('Mean cost / task', usd.format(row.cost));
   if (Number.isFinite(row.medianMinutes)) add('Median time / task', row.medianMinutes + ' min');
   if (Number.isFinite(row.medianSteps)) add('Median agent steps / task', String(row.medianSteps));
-  const config = [row.harness, row.fixedEffort ? 'fixed setup' : 'medium effort'].filter(Boolean).join(' · ');
+  const config = [row.harness, row.fixedEffort ? 'fixed setup' : row.noMedium ? 'high effort†' : 'medium effort'].filter(Boolean).join(' · ');
   tip.replaceChildren(element('strong', 'cmp-tip-name', row.model), element('p', 'cmp-tip-meta', config), stats);
+  if (row.noMedium && row.noMediumNote) tip.append(element('p', 'cmp-tip-meta', '† ' + row.noMediumNote));
   if (onFrontier) tip.append(element('p', 'cmp-tip-frontier', 'On the Pareto frontier'));
 }
 

@@ -1,5 +1,5 @@
 // Google Sheets on the V2 Verified leaderboard: the overview cards, the two cost charts and the Sheets board.
-import { getModelIcon } from '/static/model-icons/model-icons.js?v=2d600557';
+import { getModelIcon } from '/static/model-icons/model-icons.js?v=6b626cf2';
 import { verifiedModelName } from './verified-display.js?v=fc6ff3f1';
 import { installCostLabels } from './cost-labels.js?v=9eb8f04e';
 
@@ -72,9 +72,11 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
   const cats = Object.keys(edition.categories);
   const TASKS = { '': edition.tasks, ...edition.categoryTasks };
   const orgs = new Map(excelEntries.filter(e => e.organization).map(e => [verifiedModelName(e), e.organization]));
+  const noMedium = new Set(edition.noMediumModels || []);
+  const NM_NOTE = edition.noMediumNote || 'No medium reasoning level: ran at high.';
   const toRun = (e, extra) => {
     const model = verifiedModelName(e);
-    return { m: model, model, h: e.scaffold, e: e.effort, s: e.score, sub: e.subscores, icon: getModelIcon({ model }),
+    return { m: model, model, h: e.scaffold, e: e.effort, nm: e.effort === 'medium' && noMedium.has(model), s: e.score, sub: e.subscores, icon: getModelIcon({ model }),
       c: e.cost_per_task ?? (e.total_cost_usd ? e.total_cost_usd / edition.tasks : null),
       t: e.minutes_per_task ?? e.median_duration_minutes, org: e.organization || orgs.get(model) || 'Other', ...extra };
   };
@@ -97,7 +99,7 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
   const segmented = (legend, key, options, redraw) => $('fieldset', { class: 'sc-effort' }, $('legend', {}, legend),
     $('div', { class: 'sc-effort-options' }, options.map(([value, label]) => $('label', { class: 'sc-effort-option' },
       $('input', { type: 'radio', name: 'gs-' + key, value, checked: state[key] === value, onchange: () => { state[key] = value; redraw(); } }), $('span', {}, label)))));
-  const note = (...kids) => $('p', { class: 'sc-footnote gs-note' }, kids);
+  const note = (...kids) => $('p', { class: 'sc-footnote gs-note' }, ...kids);
   const hero = (title, text, ...content) => $('section', { class: 'gs-hero' },
     $('div', { class: 'gs-hero-head' }, $('div', {}, $('h2', {}, title), $('p', {}, text))), content);
   const icon = (run, size) => run.icon && $('img', { alt: '', width: size, height: size, src: run.icon });
@@ -110,13 +112,13 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
         $('div', { class: 'gs-plot gs-plot-grid', 'aria-hidden': 'true' }, [20, 40, 60].map(v => $('span', { class: 'gs-grid', style: 'bottom:' + v / max * 100 + '%' }, v + '%'))),
         $('div', { class: 'gs-scroll', role: 'group', 'aria-label': plain + ' chart', onscroll: e => e.currentTarget.classList.toggle('is-scrolled', e.currentTarget.scrollLeft > 0) }, $('div', { class: 'gs-scroll-inner', style: '--n:' + runs.length },
           $('div', { class: 'gs-plot' }, $('div', { class: 'gs-bars', role: 'list' }, runs.map(run => {
-            const label = run.m + (run.via ? ' (' + run.via + ')' : '') + ', ' + plain + ', pass rate ' + fmt(run.s) + '%';
+            const label = run.m + (run.via ? ' (' + run.via + ')' : '') + ', ' + plain + ', pass rate ' + fmt(run.s) + '%' + (run.nm ? '. ' + NM_NOTE : '');
             return $('div', { class: 'gs-col' + (isAddon(run) ? ' is-addin' : ''), role: 'listitem', title: label, 'aria-label': label },
               $('span', { class: 'gs-val' }, fmt(run.s)),
               $('div', { class: 'gs-bar', style: 'height:' + run.s / max * 100 + '%;background-color:' + colour(run) }));
           }))),
           $('div', { class: 'gs-names', 'aria-hidden': 'true' }, runs.map(run => $('div', { class: 'gs-name' + (isAddon(run) ? ' is-addin' : '') },
-            icon(run, 15), $('span', { class: twoLines(shortName(run)).length > 1 ? 'is-two' : '' }, twoLines(shortName(run)).flatMap((line, i) => i ? [$('br'), line] : [line])))))))),
+            icon(run, 15), $('span', { class: twoLines(shortName(run)).length > 1 ? 'is-two' : '' }, twoLines(shortName(run) + (run.nm ? '†' : '')).flatMap((line, i) => i ? [$('br'), line] : [line])))))))),
       $('button', { type: 'button', class: 'gs-card-open', onclick: () => {
         if (id !== 'g') hooks.showExcel?.(id === 'xm' ? 'medium' : '');
         (id === 'g' ? board : hooks.excelBoard || board).scrollIntoView({ behavior: 'smooth' });
@@ -137,7 +139,7 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
     const finding = [sheetsLine, $('br'), excelLine, $('br'), $('br'), 'Medium effort is the setting most commonly used for day-to-day work and in enterprises.'];
     return hero('Overview', finding,
       $('div', { class: 'gs-cards' }, SETTINGS.map(([id, label], i) => barCard(id, label, subs[id], sets[i], 80))),
-      $('p', { class: 'gs-hero-note' }, EXCEL_NOTE),
+      $('p', { class: 'gs-hero-note' }, EXCEL_NOTE, sets.some(runs => runs.some(r => r.nm)) && [$('br'), '† ' + NM_NOTE]),
       source());
   }
   // How the benchmark was built: the release report, who made it, and where the tasks and code live.
@@ -170,7 +172,7 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
     // Only the frontier and the highest-scoring models carry a name; the rest are named on hover.
     const named = new Set([...frontier, ...[...bestOf.values()].sort((a, b) => b.s - a.s).slice(0, 6)]);
     const tick = (axis, at, label) => $('div', { class: 'cmp-tick cmp-tick-' + axis, style: '--at:' + at + '%', 'aria-hidden': 'true' }, $('span', {}, label));
-    const where = r => (setting === 'g' ? 'Google Sheets' : 'Excel') + ' · ' + agentName(r) + ' · ' + r.e + ' effort';
+    const where = r => (setting === 'g' ? 'Google Sheets' : 'Excel') + ' · ' + agentName(r) + ' · ' + (r.nm ? 'high† effort (no medium level)' : r.e + ' effort');
     const points = runs.map(r => $('button', { type: 'button', class: 'cmp-point' + (named.has(r) ? '' : ' gs-pt-quiet'), style: 'left:' + x(r.c) + '%;top:' + y(r.s) + '%;--mark:' + colour(r),
         'aria-label': r.m + ' · ' + where(r) + ' · ' + fmt(r.s) + '% · ' + fmtCost(r.c) + ' per task' },
       r.icon && $('img', { class: 'cmp-model-icon', alt: '', width: 18, height: 18, src: r.icon }),
@@ -244,7 +246,7 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
       return $('tr', { class: 'sc-row' + cls + (isAddon(run) ? ' gs-addin-row' : '') },
         $('td', { class: 'sc-rank' }, rank),
         $('th', { class: 'sc-label' + (child ? ' sc-sub-label' : ''), scope: 'row' }, $('span', { class: 'sc-name' }, !child && icon(run, 20),
-          child ? $('span', { class: 'sc-sub-name' }, run.model) : $('strong', {}, run.model))),
+          child ? $('span', { class: 'sc-sub-name' }, run.model) : $('strong', {}, run.model), run.nm && [' ', $('span', { class: 'sc-model-effort', title: NM_NOTE }, '(high†)')])),
         $('td', { class: 'sc-harness' }, $('span', { class: 'sc-mobile-label' }, 'Agent'), $('div', { class: 'sc-harness-group' },
           $('span', { class: 'sc-config-value' }, run.h), toggle),
           $('small', { class: 'gs-run-meta' }, isAddon(run) && !run.c ? [meta, 'no API price'].filter(Boolean).join(' · ') : meta)),
@@ -296,7 +298,8 @@ export function renderSheets({ top, board }, excelEntries, sheetsEntries, editio
           $('button', { class: 'sc-sort', type: 'button', onclick: () => { state.desc = !state.desc; redrawBoard(); } }, state.desc ? 'Highest first' : 'Lowest first'))),
       $('div', { class: 'gs-band' }, 'Google Sheets', $('span', { class: 'gs-band-key' }, $('span', { class: 'gs-ref-key' }), 'Same model and agent in Excel at medium effort')),
       table,
-      note('The Excel mark on a bar is the same model’s medium-effort Excel run with the same agent; runs without one have no mark. Add-ons ran the named model at Medium effort, as selected in the add-on’s own settings.')));
+      note('The Excel mark on a bar is the same model’s medium-effort Excel run with the same agent; runs without one have no mark. Add-ons ran the named model at Medium effort, as selected in the add-on’s own settings.',
+        sheets.some(r => r.nm) && [$('br'), '† ' + NM_NOTE])));
   }
   // Redrawing replaces the controls, so focus returns to the one that was used.
   function redrawBoard() {
